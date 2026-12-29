@@ -1,0 +1,5 @@
+# AUTO-GENERATED from hardware/wiring.yaml (b2d1cd7e9a99)
+[wokwi]
+version = 1
+firmware = "../firmware/build/esp32s3.merged.bin"
+elf = "../firmware/build/esp32s3.elf"

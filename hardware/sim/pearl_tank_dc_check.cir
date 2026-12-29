@@ -1,0 +1,40 @@
+* Pearl Tank Box B - DC Operating Point Verification
+* Auto-generated from hardware/wiring.yaml (do not edit manually)
+
+* 1) 24V Lighting Circuit - Normal (2A Fuse Closed)
+V24 n24_in 0 DC 24.000
+Rfuse24 n24_in n24_post_fuse 0.1000
+Rind24 n24_post_fuse 0 2400.00
+Rload24 n24_post_fuse 0 28.8000
+
+* 1b) 24V Lighting Circuit - Fuse Blown
+V24b n24b_in 0 DC 24.000
+Rfuse24b n24b_in n24_blown 10000000.0
+Rind24b n24_blown 0 2400.00
+Rload24b n24_blown 0 28.8000
+
+* 2) 12V Logic & ORP Circuit - Normal (2A Fuse Closed)
+V12 n12_in 0 DC 12.000
+Rfuse12 n12_in n12_post_fuse 0.1000
+Rind12 n12_post_fuse 0 1200.00
+Rload12 n12_post_fuse 0 12.0000
+
+* 2b) 12V Logic & ORP Circuit - Fuse Blown
+V12b n12b_in 0 DC 12.000
+Rfuse12b n12b_in n12_blown 10000000.0
+Rind12b n12_blown 0 1200.00
+Rload12b n12_blown 0 12.0000
+
+* 3) pH-4502C 2:1 Voltage Divider -> ADS1115 AIN0 (Worst-case 5.0V)
+Vph n_ph_po 0 DC 5.000
+Rtop n_ph_po n_ain0 10000.00
+Rbot n_ain0 0 10000.00
+Rads n_ain0 0 10000000.0
+
+.op
+.control
+run
+print v(n24_post_fuse) v(n24_blown) v(n12_post_fuse) v(n12_blown) v(n_ain0)
+quit
+.endc
+.end

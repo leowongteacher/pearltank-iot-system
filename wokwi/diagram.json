@@ -1,0 +1,870 @@
+{
+  "version": 1,
+  "author": "Pearl Tank Auto-Generator (wiring.yaml SHA256: b2d1cd7e9a99)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "lbl_banner",
+      "top": -84,
+      "left": -640,
+      "attrs": {
+        "text": "Pearl Tank Box B — Hand-Drawn Layout (Center: ESP32-S3 | Left: Power & 24V LEDs | Top: Ultrasonic | Bottom: Sensors | Right: Relays)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_24v_fuse",
+      "top": 52,
+      "left": -640,
+      "attrs": {
+        "text": "24V 2A Fuse"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_12v_fuse",
+      "top": 232,
+      "left": -640,
+      "attrs": {
+        "text": "12V 2A Fuse"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_bar1",
+      "top": 32,
+      "left": -340,
+      "attrs": {
+        "text": "SW1 + Bar 1"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_bar2",
+      "top": 138,
+      "left": -340,
+      "attrs": {
+        "text": "SW2 + Bar 2"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_ult",
+      "top": -54,
+      "left": 97,
+      "attrs": {
+        "text": "A02YYUW (IO5/6)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_temp",
+      "top": 212,
+      "left": -86,
+      "attrs": {
+        "text": "DS18B20 (IO13)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_esp",
+      "top": 114,
+      "left": 120,
+      "attrs": {
+        "text": "ESP32-S3 N16R8"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_rtc",
+      "top": 414,
+      "left": 24,
+      "attrs": {
+        "text": "RTC (IO8/9, 實物接3.3V)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_ph",
+      "top": 414,
+      "left": 190,
+      "attrs": {
+        "text": "pH Sim (IO1,x2)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_tds",
+      "top": 414,
+      "left": 315,
+      "attrs": {
+        "text": "TDS Sim (IO2)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_k2",
+      "top": 72,
+      "left": 380,
+      "attrs": {
+        "text": "K2 Circ (IO38->NC2: ON)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_k1",
+      "top": 212,
+      "left": 380,
+      "attrs": {
+        "text": "K1 Top-up (IO21->NO1: OFF)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_estop",
+      "top": 312,
+      "left": 535,
+      "attrs": {
+        "text": "LA38 E-Stop"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_fuse_24v",
+      "top": 80,
+      "left": -640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ind24",
+      "top": 107,
+      "left": -545,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ind_24v_sim",
+      "top": 64,
+      "left": -445,
+      "attrs": {
+        "color": "purple",
+        "label": "24V Ind"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_light1_sim",
+      "top": 60,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_bar1",
+      "top": 87,
+      "left": -250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bar1_sim",
+      "top": 44,
+      "left": -145,
+      "attrs": {
+        "color": "white",
+        "label": "Bar 1"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_light2_sim",
+      "top": 165,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_bar2",
+      "top": 192,
+      "left": -250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bar2_sim",
+      "top": 149,
+      "left": -145,
+      "attrs": {
+        "color": "white",
+        "label": "Bar 2"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_fuse_12v",
+      "top": 260,
+      "left": -640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ind12",
+      "top": 287,
+      "left": -545,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ind_12v_sim",
+      "top": 244,
+      "left": -445,
+      "attrs": {
+        "color": "green",
+        "label": "12V Ind"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": 240,
+      "left": -55,
+      "attrs": {
+        "temperature": "24.5"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -30,
+      "left": 97,
+      "attrs": {
+        "distance": "120"
+      }
+    },
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 140,
+      "left": 120,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": 440,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_ph",
+      "top": 440,
+      "left": 190,
+      "attrs": {
+        "value": "500"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_tds",
+      "top": 440,
+      "left": 315,
+      "attrs": {
+        "value": "350"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_circ",
+      "top": 100,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led2",
+      "top": 105,
+      "left": 540,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_circ_nc",
+      "top": 70,
+      "left": 635,
+      "attrs": {
+        "color": "green",
+        "label": "Circ (NC)"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_topup",
+      "top": 240,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led1",
+      "top": 277,
+      "left": 540,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_topup_no",
+      "top": 242,
+      "left": 635,
+      "attrs": {
+        "color": "blue",
+        "label": "Top-up (NO)"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "estop_sw",
+      "top": 336,
+      "left": 540,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "ultrasonic1:ECHO",
+      "esp:5",
+      "#4ade80",
+      [
+        "v22",
+        "h-97",
+        "v122",
+        "h40"
+      ]
+    ],
+    [
+      "ultrasonic1:TRIG",
+      "esp:6",
+      "#16a34a",
+      [
+        "v36",
+        "h-101",
+        "v117.5",
+        "h54"
+      ]
+    ],
+    [
+      "ultrasonic1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v50",
+        "h-105",
+        "v246",
+        "h68"
+      ]
+    ],
+    [
+      "ultrasonic1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v12",
+        "h87",
+        "v94",
+        "h-48"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "relay_circ:GND",
+      "black",
+      [
+        "h84",
+        "v-28",
+        "h70"
+      ]
+    ],
+    [
+      "relay_circ:GND",
+      "relay_topup:GND",
+      "black",
+      [
+        "h-70",
+        "v140",
+        "h70"
+      ]
+    ],
+    [
+      "esp:38",
+      "relay_circ:IN",
+      "#0f766e",
+      [
+        "h100",
+        "v-97.5",
+        "h54"
+      ]
+    ],
+    [
+      "esp:21",
+      "relay_topup:IN",
+      "teal",
+      [
+        "h116",
+        "v-33.5",
+        "h38"
+      ]
+    ],
+    [
+      "relay_circ:NC",
+      "r_led2:1",
+      "#10b981",
+      [
+        "h36"
+      ]
+    ],
+    [
+      "r_led2:2",
+      "led_circ_nc:A",
+      "#10b981",
+      [
+        "h18",
+        "v30",
+        "h34",
+        "v-22"
+      ]
+    ],
+    [
+      "relay_topup:NO",
+      "r_led1:1",
+      "cyan",
+      [
+        "h36"
+      ]
+    ],
+    [
+      "r_led1:2",
+      "led_topup_no:A",
+      "cyan",
+      [
+        "h18",
+        "v30",
+        "h34",
+        "v-22"
+      ]
+    ],
+    [
+      "relay_circ:GND",
+      "led_circ_nc:C",
+      "black",
+      [
+        "h-24",
+        "v-76",
+        "h334",
+        "v104",
+        "h-30",
+        "v-36"
+      ]
+    ],
+    [
+      "relay_topup:GND",
+      "led_topup_no:C",
+      "black",
+      [
+        "h-24",
+        "v126",
+        "h304",
+        "v-102"
+      ]
+    ],
+    [
+      "esp:5V",
+      "relay_topup:VCC",
+      "red",
+      [
+        "h-26",
+        "v60",
+        "h200",
+        "v-154",
+        "h86"
+      ]
+    ],
+    [
+      "relay_topup:VCC",
+      "relay_circ:VCC",
+      "red",
+      [
+        "h-86",
+        "v-140",
+        "h86"
+      ]
+    ],
+    [
+      "relay_circ:VCC",
+      "relay_circ:COM",
+      "red",
+      [
+        "h-86",
+        "v-28",
+        "h228",
+        "v44",
+        "h-18"
+      ]
+    ],
+    [
+      "relay_topup:VCC",
+      "estop_sw:1",
+      "red",
+      [
+        "h-86",
+        "v154",
+        "h258",
+        "v-36"
+      ]
+    ],
+    [
+      "estop_sw:2",
+      "relay_topup:COM",
+      "brown",
+      [
+        "v12",
+        "h-41",
+        "v-114",
+        "h-18"
+      ]
+    ],
+    [
+      "esp:5V",
+      "sw_fuse_24v:1",
+      "red",
+      [
+        "h-782",
+        "v-206",
+        "h34",
+        "v-26"
+      ]
+    ],
+    [
+      "sw_fuse_24v:1",
+      "sw_fuse_12v:1",
+      "red",
+      [
+        "v26",
+        "h-34",
+        "v180",
+        "h34",
+        "v-26"
+      ]
+    ],
+    [
+      "sw_fuse_24v:2",
+      "r_ind24:1",
+      "purple",
+      [
+        "h72"
+      ]
+    ],
+    [
+      "r_ind24:2",
+      "led_ind_24v_sim:A",
+      "purple",
+      [
+        "h13",
+        "v26",
+        "h44",
+        "v-26"
+      ]
+    ],
+    [
+      "sw_fuse_24v:2",
+      "sw_light1_sim:1",
+      "purple",
+      [
+        "v28",
+        "h253",
+        "v-30",
+        "h36",
+        "v-18"
+      ]
+    ],
+    [
+      "sw_fuse_24v:2",
+      "sw_light2_sim:1",
+      "purple",
+      [
+        "v28",
+        "h253",
+        "v74",
+        "h36",
+        "v-17"
+      ]
+    ],
+    [
+      "sw_light1_sim:2",
+      "r_bar1:1",
+      "#a855f7",
+      [
+        "h67"
+      ]
+    ],
+    [
+      "r_bar1:2",
+      "led_bar1_sim:A",
+      "#a855f7",
+      [
+        "h12",
+        "v26",
+        "h50",
+        "v-26"
+      ]
+    ],
+    [
+      "sw_light2_sim:2",
+      "r_bar2:1",
+      "#a855f7",
+      [
+        "h67"
+      ]
+    ],
+    [
+      "r_bar2:2",
+      "led_bar2_sim:A",
+      "#a855f7",
+      [
+        "h12",
+        "v26",
+        "h50",
+        "v-26"
+      ]
+    ],
+    [
+      "sw_fuse_12v:2",
+      "r_ind12:1",
+      "#b45309",
+      [
+        "h72"
+      ]
+    ],
+    [
+      "r_ind12:2",
+      "led_ind_12v_sim:A",
+      "#d97706",
+      [
+        "h13",
+        "v26",
+        "h44",
+        "v-26"
+      ]
+    ],
+    [
+      "led_ind_24v_sim:C",
+      "led_ind_12v_sim:C",
+      "black",
+      [
+        "v30",
+        "h36",
+        "v178",
+        "h-36",
+        "v-28"
+      ]
+    ],
+    [
+      "led_ind_12v_sim:C",
+      "temp1:GND",
+      "black",
+      [
+        "v28",
+        "h36",
+        "v44",
+        "h335",
+        "v-86"
+      ]
+    ],
+    [
+      "led_bar1_sim:C",
+      "led_bar2_sim:C",
+      "black",
+      [
+        "v24",
+        "h28",
+        "v104",
+        "h-28",
+        "v-23"
+      ]
+    ],
+    [
+      "led_bar2_sim:C",
+      "temp1:GND",
+      "black",
+      [
+        "v23",
+        "h28",
+        "v144",
+        "h43",
+        "v-86"
+      ]
+    ],
+    [
+      "temp1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v86",
+        "h131",
+        "v-10.5",
+        "h38"
+      ]
+    ],
+    [
+      "temp1:DQ",
+      "esp:13",
+      "green",
+      [
+        "v47",
+        "h159"
+      ]
+    ],
+    [
+      "esp:3V3.1",
+      "temp1:VCC",
+      "orange",
+      [
+        "h-82",
+        "v146",
+        "h-67",
+        "v-22"
+      ]
+    ],
+    [
+      "rtc1:SDA",
+      "esp:8",
+      "blue",
+      [
+        "h-16",
+        "v-217.5",
+        "h96"
+      ]
+    ],
+    [
+      "rtc1:SCL",
+      "esp:9",
+      "#1e3a8a",
+      [
+        "h-30",
+        "v-199",
+        "h110"
+      ]
+    ],
+    [
+      "rtc1:5V",
+      "esp:5V",
+      "red",
+      [
+        "h-44",
+        "v-122",
+        "h124"
+      ]
+    ],
+    [
+      "rtc1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-58",
+        "v-102.5",
+        "h138"
+      ]
+    ],
+    [
+      "pot_ph:SIG",
+      "esp:1",
+      "gold",
+      [
+        "v14",
+        "h43",
+        "v-353.5",
+        "h-46"
+      ]
+    ],
+    [
+      "pot_tds:SIG",
+      "esp:2",
+      "#f59e0b",
+      [
+        "v28",
+        "h-72",
+        "v-358",
+        "h-56"
+      ]
+    ],
+    [
+      "temp1:VCC",
+      "pot_ph:VCC",
+      "orange",
+      [
+        "v22",
+        "h-49",
+        "v264",
+        "h322",
+        "v-42"
+      ]
+    ],
+    [
+      "pot_ph:VCC",
+      "pot_tds:VCC",
+      "orange",
+      [
+        "v42",
+        "h125",
+        "v-42"
+      ]
+    ],
+    [
+      "rtc1:GND",
+      "pot_ph:GND",
+      "black",
+      [
+        "h-58",
+        "v122",
+        "h232",
+        "v-56"
+      ]
+    ],
+    [
+      "pot_ph:GND",
+      "pot_tds:GND",
+      "black",
+      [
+        "v56",
+        "h125",
+        "v-56"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

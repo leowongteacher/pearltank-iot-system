@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+
+# Firmware / Build / Wokwi cache & logs
+firmware/build/
+firmware/selftest/build/
+wokwi/.wokwi/
+wokwi/*.log
+hardware/sim/*.log
+*.tmp
+
+# Secrets & local overrides
+.env
+*.local
+wokwi.token
+
+# Private / Local School Proposals, Excel BOM & Historical Archive
+proposal/*.docx
+*.xlsx
+archive/
+
+# Backups (if added later)
+backups/

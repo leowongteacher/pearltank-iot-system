@@ -1,0 +1,10 @@
+# AUTO-GENERATED Wokwi CLI automated test scenario (b2d1cd7e9a99)
+name: Pearl Tank Box B Fail-Safe & Pinout Check
+version: 1
+steps:
+  - wait-serial: "[PASS] Compile guard: GPIO35/36/37 (PSRAM) forbidden"
+  - wait-serial: "[PASS] Boot fail-safe: Top-up (NO)=OFF, Circulation (NC)=ON"
+  - wait-serial: "[PASS] 1-Wire pin GPIO13 configured (DS18B20)"
+  - wait-serial: "[PASS] Ultrasonic sim pin GPIO5/GPIO6 active"
+  - wait-serial: "[PASS] I2C bus active"
+  - wait-serial: "[READY] Wokwi simulation complete."

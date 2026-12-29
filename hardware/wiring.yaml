@@ -1,0 +1,732 @@
+# ==============================================================================
+# 香港浸信會呂明才中學 · 淡水珍珠養殖缸 IoT 系統（Pearl Tank）
+# 工程單一真相來源（Single Source of Truth, SSOT）
+# 修訂日期：2026-12-25（安全修訂定案版）
+#
+# 重要守則：
+# 1. 所有硬體、引腳、電壓、接地域與接線改動只可修改本檔。
+# 2. 修改後必須執行 scripts/verify_wiring.py、scripts/run_spice_check.py、scripts/generate_all.py。
+# 3. 嚴禁參考 archive/ 內的舊版檔案。
+# ==============================================================================
+
+metadata:
+  project: "浸信會呂明才中學 · 淡水珍珠養殖缸 IoT 系統（Pearl Tank）"
+  revision: "2026-12-29"
+  box: "盒 B：水質監測、水泵安全繼電器與 24V 防水燈光控制"
+  enclosure:
+    size_mm: "300×300×170"
+    rating: "IP65 阻燃 ABS 透明門防水箱（連金屬底板）"
+    ventilation: "M12×1.5 圓頭鋁合金防水透氣閥（牙長 7mm，平衡氣壓防冷凝）"
+    usable_rail_width_mm: 250.0
+    usable_wago_zone_width_mm: 255.0
+    usable_depth_mm: 130.0
+    end_clamp_total_mm: 16.0
+  allow_multi_wire_pins:
+    - "esp32_s3.GPIO8"      # 2×22AWG I2C SDA — 用 E1508（紅）雙壓直接取代 TE0508
+    - "esp32_s3.GPIO9"      # 2×22AWG I2C SCL — 用 E1508（紅）雙壓直接取代 TE0508
+    - "pump1_topup.POS"     # 1N5408 續流二極管反向並聯節點
+    - "pump1_topup.NEG"     # 1N5408 續流二極管反向並聯節點
+    - "pump2_circ.POS"      # 1N5408 續流二極管反向並聯節點
+    - "pump2_circ.NEG"      # 1N5408 續流二極管反向並聯節點
+  canvas:
+    width: 1280
+    height: 820
+    box_rect: { x: 235, y: 125, w: 785, h: 615 }
+    din_rail: { x: 260, y: 175, w: 735, h: 145 }
+    wago_zone: { x: 260, y: 332, w: 735, h: 72 }
+    backplate: { x: 260, y: 420, w: 735, h: 300 }
+  forbidden_components:
+    - "DDR-15G-3.3"
+    - "熱氣溶膠"
+    - "導軌滅火"
+    - "aerosol"
+    - "門縫風扇"
+    - "door_fan"
+    - "UKK80A"
+    - "UKK 80A"
+  forbidden_gpios: [35, 36, 37]
+  locked_pinout:
+    I2C_SDA: 8
+    I2C_SCL: 9
+    ONEWIRE: 13
+    UART1_RX: 5
+    UART1_TX: 6
+    UART2_TX: 14
+    UART2_RX: 15
+    RELAY_IN1: 21
+    RELAY_IN2: 38
+
+gnd_domains:
+  gnd_24v_light:
+    label: "24V 獨立燈光地"
+    isolated: true
+    is_ground_domain: true
+    description: "GST36B24-P1J 獨立 SELV 24V 燈光負極迴路，與邏輯完全電氣分離"
+  gnd_12v_in:
+    label: "12V 主電源 / ORP 地"
+    isolated: true
+    is_ground_domain: true
+    description: "GST25B12-P1J 獨立 SELV 12V 負極（供 ORP 電極及 DDR-15G-5 輸入側）"
+  gnd_logic:
+    label: "統一邏輯星形地 (5V+3.3V)"
+    isolated: true
+    is_ground_domain: true
+    description: "DDR-15G-5 隔離次級輸出 GND，經 221-415 端子星形共地，所有 5V 與板載 3.3V 模組共用"
+  gnd_pump1:
+    label: "12V 補水泵獨立地"
+    isolated: true
+    is_ground_domain: true
+    description: "自動補水泵原有獨立 12V 火牛負極（經繼電器第 1 路光耦乾接點隔離）"
+  gnd_pump2:
+    label: "24V 循環泵獨立地"
+    isolated: true
+    is_ground_domain: true
+    description: "主循環泵原有獨立 24V 火牛負極（經繼電器第 2 路光耦乾接點隔離）"
+  rs485_diff:
+    label: "RS485 隔離差分匯流排"
+    isolated: true
+    is_ground_domain: false
+    description: "ORP 電極 Modbus-RTU 差分雙絞線（A/B），與 ESP32 邏輯側電氣隔離"
+
+layers:
+  light_24v:
+    label: "24V 燈光"
+    color: "#7c3aed"
+  power_12v:
+    label: "12V 電源 / ORP"
+    color: "#b45309"
+  power_logic:
+    label: "5V + 3.3V 邏輯"
+    color: "#dc2626"
+  pumps:
+    label: "水泵繼電器"
+    color: "#0f766e"
+  signals:
+    label: "感測訊號"
+    color: "#2563eb"
+
+components:
+  # ----------------------------------------------------------------------------
+  # 24V 獨立燈光迴路
+  # ----------------------------------------------------------------------------
+  psu_24v_light:
+    name: "GST36B24-P1J 24V 火牛"
+    part_number: "GST36B24-P1J (24V 1.50A / 36W, Class II)"
+    layer: light_24v
+    mounting: external
+    safety_role: psu_24v_light
+    params: { vout_v: 24.0, rated_a: 1.50, iout_max_a: 1.50 }
+    layout: { x: 24, y: 150, w: 168, h: 78 }
+    notes: "香港正規代理 Class II（配淘寶 B13 BS 1363→C7 電源線），24V 1.50A / 36W 專供兩支 35cm 10W 防水燈棒（總負載 20W / 56.2%，餘裕充足，毋須升級 GST60B24）。"
+    pins:
+      V_POS: { voltage: 24.0, max_voltage: 26.4, direction: source, gnd_domain: gnd_24v_light }
+      V_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_24v_light }
+
+  fuse_24v:
+    name: "24V 保險絲座 (2A)"
+    part_number: "RT18-32X (10×38 mm) + 2A 陶瓷熔芯"
+    layer: light_24v
+    mounting: din_rail
+    safety_role: fuse_24v
+    params: { rating_a: 2.0, r_on_ohm: 0.1, width_mm: 18.0, depth_mm: 61.0 }
+    layout: { x: 276, y: 196, w: 74, h: 104 }
+    notes: "安裝於上排 35 mm DIN 導軌；過流熔斷後下游並聯指示燈立即熄滅。輸出端單孔只接 1 條線至 wago_24v_pos。"
+    pins:
+      IN:  { voltage: 24.0, max_voltage: 30.0, direction: sink,   gnd_domain: gnd_24v_light }
+      OUT: { voltage: 24.0, max_voltage: 30.0, direction: source, gnd_domain: gnd_24v_light }
+
+  wago_24v_pos:
+    name: "221 (24V+)"
+    part_number: "221-415 免螺絲端子 (5 孔)"
+    layer: light_24v
+    mounting: wago_zone
+    params: { max_ports: 5, connector_type: "wago_221_415", width_mm: 30.0, depth_mm: 18.8 }
+    layout: { x: 356, y: 344, w: 72, h: 50 }
+    notes: "24V 保險絲輸出分線排（中排平貼固定，BOM B30 已購第 7/10 顆；4 條線 ≤ 5 孔，一孔一線）：並聯分送 24V 指示燈與兩路微動開關。"
+    pins:
+      BUS: { voltage: 24.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_24v_light }
+
+  led_ind_24v:
+    name: "24V 導軌指示燈"
+    part_number: "35mm DIN 圓形 LED 指示燈 (AC/DC 24V 紅色)"
+    layer: light_24v
+    mounting: din_rail
+    safety_role: indicator_24v
+    params: { r_eq_ohm: 2400.0, width_mm: 18.0, depth_mm: 60.0 }
+    layout: { x: 364, y: 196, w: 66, h: 104 }
+    notes: "必須「並聯」接於 2A Fuse 輸出端（經 wago_24v_pos）與 24V 負極之間：正常亮、斷 Fuse 熄，嚴禁串聯。"
+    pins:
+      POS: { voltage: 24.0, max_voltage: 28.0, direction: sink, gnd_domain: gnd_24v_light }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_24v_light }
+
+  wago_24v_neg:
+    name: "221 (24V−)"
+    part_number: "221-415 免螺絲端子 (5 孔)"
+    layer: light_24v
+    mounting: wago_zone
+    params: { max_ports: 5, connector_type: "wago_221_415", width_mm: 30.0, depth_mm: 18.8 }
+    layout: { x: 444, y: 344, w: 72, h: 50 }
+    notes: "24V 燈光迴路獨立負極匯流排（中排平貼固定，4 條線 ≤ 5 孔，一孔一線），不可與 12V 或邏輯 GND 相連。"
+    pins:
+      BUS: { voltage: 0.0, max_voltage: 0.0, direction: gnd, gnd_domain: gnd_24v_light }
+
+  sw_light_1:
+    name: "磁吹微動開關 1"
+    part_number: "LXW20-11M 藍色磁吹微動開關 (DC 250V 5A, 6.3mm 底插片)"
+    layer: light_24v
+    mounting: external
+    layout: { x: 24, y: 256, w: 168, h: 52 }
+    notes: "底櫃門控採常閉 NC 接法（開門亮燈、關門壓住熄燈）：+24V 進底部 22(+) 插片、21(-) 插片出往緩啟動器進線 V+（嚴守 DC 磁吹極性，須配 6.3mm 帶護套母插簧端子）。"
+    pins:
+      NC22_POS: { voltage: 24.0, max_voltage: 30.0, direction: sink,   gnd_domain: gnd_24v_light }
+      NC21_NEG: { voltage: 24.0, max_voltage: 30.0, direction: source, gnd_domain: gnd_24v_light }
+
+  sw_light_2:
+    name: "磁吹微動開關 2"
+    part_number: "LXW20-11M 藍色磁吹微動開關 (DC 250V 5A, 6.3mm 底插片)"
+    layer: light_24v
+    mounting: external
+    layout: { x: 24, y: 318, w: 168, h: 52 }
+    notes: "底櫃門控採常閉 NC 接法（開門亮燈、關門壓住熄燈）：+24V 進底部 22(+) 插片、21(-) 插片出往緩啟動器進線 V+（嚴守 DC 磁吹極性，須配 6.3mm 帶護套母插簧端子）。"
+    pins:
+      NC22_POS: { voltage: 24.0, max_voltage: 30.0, direction: sink,   gnd_domain: gnd_24v_light }
+      NC21_NEG: { voltage: 24.0, max_voltage: 30.0, direction: source, gnd_domain: gnd_24v_light }
+
+  soft_start_1:
+    name: "24V 緩啟動器 1"
+    part_number: "ZXL-H12 DC 12/24V 燈帶緩啟動器 (39×29×12mm, 1/3/5/8秒四檔)"
+    layer: light_24v
+    mounting: external
+    layout: { x: 24, y: 392, w: 168, h: 50 }
+    notes: "第 1 路燈棒漸亮軟啟動（底部 4 線左→右：進線 V- 黑 | 進線 V+ 紅 | 出線 V+ 紅 | 出線 V- 黑），減低開燈湧浪電流並防驚嚇珍珠蚌。"
+    pins:
+      VIN_POS:  { voltage: 24.0, max_voltage: 28.0, direction: sink,   gnd_domain: gnd_24v_light }
+      VIN_NEG:  { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_24v_light }
+      VOUT_POS: { voltage: 24.0, max_voltage: 28.0, direction: source, gnd_domain: gnd_24v_light }
+      VOUT_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_24v_light }
+
+  soft_start_2:
+    name: "24V 緩啟動器 2"
+    part_number: "ZXL-H12 DC 12/24V 燈帶緩啟動器 (39×29×12mm, 1/3/5/8秒四檔)"
+    layer: light_24v
+    mounting: external
+    layout: { x: 24, y: 452, w: 168, h: 50 }
+    notes: "第 2 路燈棒漸亮軟啟動（底部 4 線左→右：進線 V- 黑 | 進線 V+ 紅 | 出線 V+ 紅 | 出線 V- 黑），減低開燈湧浪電流並防驚嚇珍珠蚌。"
+    pins:
+      VIN_POS:  { voltage: 24.0, max_voltage: 28.0, direction: sink,   gnd_domain: gnd_24v_light }
+      VIN_NEG:  { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_24v_light }
+      VOUT_POS: { voltage: 24.0, max_voltage: 28.0, direction: source, gnd_domain: gnd_24v_light }
+      VOUT_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_24v_light }
+
+  led_bar_1:
+    name: "24V 防水燈棒 1 (35cm)"
+    part_number: "24V 雙排強磁防水 LED 燈棒 (35cm, 10W)"
+    layer: light_24v
+    mounting: external
+    params: { r_eq_ohm: 57.6 }
+    layout: { x: 24, y: 524, w: 168, h: 46 }
+    notes: "近水專用 IP67 雙排強磁防水燈棒（35cm，10W/支），直接磁吸於底櫃鋁架供底濾照明（已取消 B28 亞克力燈架）。"
+    pins:
+      POS: { voltage: 24.0, max_voltage: 28.0, direction: sink, gnd_domain: gnd_24v_light }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_24v_light }
+
+  led_bar_2:
+    name: "24V 防水燈棒 2 (35cm)"
+    part_number: "24V 雙排強磁防水 LED 燈棒 (35cm, 10W)"
+    layer: light_24v
+    mounting: external
+    params: { r_eq_ohm: 57.6 }
+    layout: { x: 24, y: 578, w: 168, h: 46 }
+    notes: "近水專用 IP67 雙排強磁防水燈棒（35cm，10W/支），直接磁吸於底櫃鋁架供底濾照明（已取消 B28 亞克力燈架）。"
+    pins:
+      POS: { voltage: 24.0, max_voltage: 28.0, direction: sink, gnd_domain: gnd_24v_light }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_24v_light }
+
+  # ----------------------------------------------------------------------------
+  # 12V 獨立邏輯與 ORP 電源迴路
+  # ----------------------------------------------------------------------------
+  psu_12v_main:
+    name: "GST25B12-P1J 12V 火牛"
+    part_number: "GST25B12-P1J (12V 2.08A / 25W, Class II)"
+    layer: power_12v
+    mounting: external
+    safety_role: psu_12v_main
+    params: { vout_v: 12.0, rated_a: 2.08, iout_max_a: 2.08 }
+    layout: { x: 24, y: 650, w: 168, h: 78 }
+    notes: "香港正規代理 Class II（配淘寶 B13 BS 1363→C7 電源線），12V 2.08A / 25W 供給 ORP 電極及 DDR-15G-5 降壓輸入（峰值約 1.51A / 73%，餘裕充裕）。"
+    pins:
+      V_POS: { voltage: 12.0, max_voltage: 14.0, direction: source, gnd_domain: gnd_12v_in }
+      V_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_12v_in }
+
+  fuse_12v:
+    name: "12V 保險絲座 (2A)"
+    part_number: "RT18-32X (10×38 mm) + 2A 陶瓷熔芯"
+    layer: power_12v
+    mounting: din_rail
+    safety_role: fuse_12v
+    params: { rating_a: 2.0, r_on_ohm: 0.1, width_mm: 18.0, depth_mm: 61.0 }
+    layout: { x: 536, y: 196, w: 74, h: 104 }
+    notes: "保護 12V 邏輯與 ORP 電源總輸入；熔斷時並聯指示燈立即熄滅。"
+    pins:
+      IN:  { voltage: 12.0, max_voltage: 30.0, direction: sink,   gnd_domain: gnd_12v_in }
+      OUT: { voltage: 12.0, max_voltage: 30.0, direction: source, gnd_domain: gnd_12v_in }
+
+  led_ind_12v:
+    name: "12V 導軌指示燈"
+    part_number: "35mm DIN 圓形 LED 指示燈 (AC/DC 12V 綠色)"
+    layer: power_12v
+    mounting: din_rail
+    safety_role: indicator_12v
+    params: { r_eq_ohm: 1200.0, width_mm: 18.0, depth_mm: 60.0 }
+    layout: { x: 622, y: 196, w: 66, h: 104 }
+    notes: "必須「並聯」接於 2A Fuse 輸出端與 12V 負極之間：正常亮、斷 Fuse 熄，嚴禁串聯。"
+    pins:
+      POS: { voltage: 12.0, max_voltage: 15.0, direction: sink, gnd_domain: gnd_12v_in }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_12v_in }
+
+  wago_12v_pos:
+    name: "221 (12V+)"
+    part_number: "221-415 免螺絲端子 (5 孔)"
+    layer: power_12v
+    mounting: wago_zone
+    params: { max_ports: 5, connector_type: "wago_221_415", width_mm: 30.0, depth_mm: 18.8 }
+    layout: { x: 700, y: 344, w: 64, h: 50 }
+    notes: "12V 保險絲輸出匯流排（中排平貼固定，4 條線 ≤ 5 孔，一孔一線）：並聯分送 12V 指示燈、DDR-15G-5 與 ORP 電極。"
+    pins:
+      BUS: { voltage: 12.0, max_voltage: 15.0, direction: passive, gnd_domain: gnd_12v_in }
+
+  wago_12v_neg:
+    name: "221 (12V−)"
+    part_number: "221-415 免螺絲端子 (5 孔)"
+    layer: power_12v
+    mounting: wago_zone
+    params: { max_ports: 5, connector_type: "wago_221_415", width_mm: 30.0, depth_mm: 18.8 }
+    layout: { x: 774, y: 344, w: 64, h: 50 }
+    notes: "12V 輸入側獨立負極匯流排（中排平貼固定，4 條線 ≤ 5 孔，一孔一線），與 DDR-15G-5 隔離次級邏輯地分開。"
+    pins:
+      BUS: { voltage: 0.0, max_voltage: 0.0, direction: gnd, gnd_domain: gnd_12v_in }
+
+  ddr_15g_5:
+    name: "DDR-15G-5 隔離降壓"
+    part_number: "DDR-15G-5 (隔離型 12V→5V 3A)"
+    layer: power_logic
+    mounting: din_rail
+    safety_role: dcdc_5v
+    params:
+      vin_v: 12.0
+      vout_v: 5.0
+      iout_max_a: 3.0
+      r_load_eq_ohm: 12.0
+      width_mm: 17.5
+      depth_mm: 54.5
+      terminal_layout: "top_output_bottom_input"
+      pin1_top_left: "VOUT_POS"
+      pin2_top_right: "VOUT_NEG"
+      pin3_bottom_left: "VIN_NEG"
+      pin4_bottom_right: "VIN_POS"
+    layout: { x: 852, y: 192, w: 128, h: 112 }
+    notes: "【原廠下入上出】頂部為 5V 輸出（Pin1 左 +Vo、Pin2 右 -Vo）；底部為 12V 輸入（Pin3 左 -Vin、Pin4 右 +Vin）。嚴禁倒接！全系統僅保留 1 顆隔離型 DC-DC（帶 OVP）。"
+    pins:
+      VIN_POS:  { voltage: 12.0, max_voltage: 36.0, direction: sink,   gnd_domain: gnd_12v_in }
+      VIN_NEG:  { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_12v_in }
+      VOUT_POS: { voltage: 5.0,  max_voltage: 5.5,  direction: source, gnd_domain: gnd_logic }
+      VOUT_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_logic }
+
+  orp_sensor:
+    name: "在線 ORP 電極 (RS485)"
+    part_number: "工業級 Modbus-RTU ORP 電極 (12V)"
+    layer: power_12v
+    mounting: external
+    safety_role: orp_sensor
+    params: { baud: 9600, parity: "N", stopbits: 1, slave_id: 1 }
+    layout: { x: 1068, y: 638, w: 184, h: 82 }
+    notes: "由 12V 主電源直供，經 TTL TO RS485 (C) 雙隔離模組通訊（9600 8N1）。⚠️ 上電前必核對供應商 4 芯線色對照與 Modbus 暫存器手冊。"
+    pins:
+      VCC_12V: { voltage: 12.0, max_voltage: 24.0, direction: sink,  gnd_domain: gnd_12v_in }
+      GND_12V: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,   gnd_domain: gnd_12v_in }
+      RS485_A: { voltage: 5.0,  max_voltage: 12.0, direction: bidir, gnd_domain: rs485_diff, signal: RS485_A }
+      RS485_B: { voltage: 5.0,  max_voltage: 12.0, direction: bidir, gnd_domain: rs485_diff, signal: RS485_B }
+
+  # ----------------------------------------------------------------------------
+  # 邏輯電源匯流排（嚴格一孔一線）
+  # ----------------------------------------------------------------------------
+  wago_5v:
+    name: "221-415 (+5V 匯流排)"
+    part_number: "221-415 免螺絲端子 (5 孔)"
+    layer: power_logic
+    mounting: wago_zone
+    params: { max_ports: 5, connector_type: "wago_221_415", width_mm: 30.0, depth_mm: 18.8 }
+    layout: { x: 292, y: 344, w: 158, h: 50 }
+    notes: "統一 +5V 分配（中排平貼固定，1 入 4 出共 5/5 線，剛好一孔一線、0 餘孔）：ESP32-S3 5V、pH-4502C、TDS SEN0244 及繼電器線圈。"
+    pins:
+      BUS: { voltage: 5.0, max_voltage: 5.5, direction: passive, gnd_domain: gnd_logic }
+
+  wago_gnd_logic:
+    name: "CMK420 GND (20孔)"
+    part_number: "CMK420 藍色雙排免螺絲導軌端子×10（20孔＋紅色 10 位連接條＋端擋）"
+    layer: power_logic
+    mounting: din_rail
+    params: { max_ports: 20, connector_type: "din_gnd_busbar", width_mm: 68.0, depth_mm: 40.0 }
+    layout: { x: 484, y: 344, w: 186, h: 50 }
+    notes: "所有 5V 與板載 3.3V 邏輯模組之星形共地匯流排（CMK420 灰色單體＋上下藍色手柄 10 只 20 孔＋中央紅色 10 位連接條＋兩端灰色固定件；上排 10 孔接箱內線、下排 10 孔接出箱線，共 11/20 孔一孔一線，餘 9 孔備用）；PH-4502C 雙 G 針於排針側並聯共地。"
+    pins:
+      BUS: { voltage: 0.0, max_voltage: 0.0, direction: gnd, gnd_domain: gnd_logic }
+
+  wago_3v3:
+    name: "221-415×2 (+3.3V 8孔)"
+    part_number: "221-415 × 2（並聯過橋，可用 8 孔）"
+    layer: power_logic
+    mounting: wago_zone
+    params: { max_ports: 8, connector_type: "wago_221_415_x2_bridged", width_mm: 60.0, depth_mm: 18.8 }
+    layout: { x: 704, y: 344, w: 168, h: 50 }
+    notes: "中排平貼固定，由 ESP32-S3 板載 3V3 腳供電（6 條線 ≤ 8 可用孔，兩顆 5 孔 221-415 中間跳線過橋跳過左5/右1，嚴格一孔一線）。"
+    pins:
+      BUS: { voltage: 3.3, max_voltage: 3.6, direction: passive, gnd_domain: gnd_logic }
+
+  # ----------------------------------------------------------------------------
+  # 主控 ESP32-S3 與底板感測模組
+  # ----------------------------------------------------------------------------
+  esp32_s3:
+    name: "ESP32-S3 N16R8 端子板"
+    part_number: "ESP32-S3 DevKitC-1 N16R8 (44-pin 螺絲端子)"
+    layer: power_logic
+    mounting: backplate
+    safety_role: mcu
+    layout: { x: 454, y: 440, w: 212, h: 186 }
+    notes: "嚴禁使用 PSRAM 佔用腳 GPIO35/36/37；板載 SGM2212 3.3V LDO 剩餘 ~400mA 足供外部 3.3V 模組（~50mA）；⚠️ v1.1 的 GPIO38 內連板載 WS2812 RGB LED，韌體嚴禁呼叫 neopixelWrite/rgbLedWrite/FastLED；GPIO8/9 併接 2×22AWG I²C 可用 E1508（紅）雙壓直接取代 TE0508。"
+    pins:
+      VIN_5V:      { voltage: 5.0, max_voltage: 5.5, direction: sink,   gnd_domain: gnd_logic }
+      GND:         { voltage: 0.0, max_voltage: 0.0, direction: gnd,    gnd_domain: gnd_logic }
+      PIN_3V3_OUT: { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic }
+      GPIO5:       { voltage: 3.3, max_voltage: 3.6, direction: sink,   gnd_domain: gnd_logic, gpio: 5,  signal: UART1_RX }
+      GPIO6:       { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, gpio: 6,  signal: UART1_TX }
+      GPIO8:       { voltage: 3.3, max_voltage: 3.6, direction: bidir,  gnd_domain: gnd_logic, gpio: 8,  signal: I2C_SDA }
+      GPIO9:       { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, gpio: 9,  signal: I2C_SCL }
+      GPIO13:      { voltage: 3.3, max_voltage: 3.6, direction: bidir,  gnd_domain: gnd_logic, gpio: 13, signal: ONEWIRE }
+      GPIO14:      { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, gpio: 14, signal: UART2_TX }
+      GPIO15:      { voltage: 3.3, max_voltage: 3.6, direction: sink,   gnd_domain: gnd_logic, gpio: 15, signal: UART2_RX }
+      GPIO21:      { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, gpio: 21, signal: RELAY_IN1 }
+      GPIO38:      { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, gpio: 38, signal: RELAY_IN2 }
+
+  ads1115:
+    name: "ADS1115 16-bit ADC"
+    part_number: "ADS1115 I²C 0x48 (3.3V 供電)"
+    layer: signals
+    mounting: backplate
+    safety_role: adc
+    params: { i2c_addr: "0x48", pga_v: 4.096, r_in_ohm: 10000000.0, ch_ph: 0, ch_tds: 1 }
+    layout: { x: 278, y: 540, w: 142, h: 86 }
+    notes: "必須改接 3.3V 供電防 I²C 5V 倒灌；PGA 設 ±4.096V。AIN0 接 pH 分壓後訊號，AIN1 接 TDS。"
+    pins:
+      VDD:  { voltage: 3.3, max_voltage: 3.6, direction: sink,  gnd_domain: gnd_logic }
+      GND:  { voltage: 0.0, max_voltage: 0.0, direction: gnd,   gnd_domain: gnd_logic }
+      SDA:  { voltage: 3.3, max_voltage: 3.6, direction: bidir, gnd_domain: gnd_logic, signal: I2C_SDA }
+      SCL:  { voltage: 3.3, max_voltage: 3.6, direction: sink,  gnd_domain: gnd_logic, signal: I2C_SCL }
+      AIN0: { voltage: 0.0, max_voltage: 3.3, direction: sink,  gnd_domain: gnd_logic, signal: ANALOG_PH_DIV }
+      AIN1: { voltage: 0.0, max_voltage: 3.3, direction: sink,  gnd_domain: gnd_logic, signal: ANALOG_TDS }
+
+  ds3231:
+    name: "DS3231 RTC 時鐘模組"
+    part_number: "DS3231 I²C 0x68 (3.3V 供電)"
+    layer: signals
+    mounting: backplate
+    safety_role: rtc
+    params: { i2c_addr: "0x68", optional: false }
+    layout: { x: 278, y: 440, w: 142, h: 78 }
+    notes: "正式納入離線時鐘模組（防校網擋 NTP／假期斷網漂移）；接 3.3V 供電共地，天然避免 ZS-042 充電電路向 CR2032 反向充電風險（若改接 5V 必先焊除板載充電電阻）。"
+    pins:
+      VCC: { voltage: 3.3, max_voltage: 3.6, direction: sink,  gnd_domain: gnd_logic }
+      GND: { voltage: 0.0, max_voltage: 0.0, direction: gnd,   gnd_domain: gnd_logic }
+      SDA: { voltage: 3.3, max_voltage: 3.6, direction: bidir, gnd_domain: gnd_logic, signal: I2C_SDA }
+      SCL: { voltage: 3.3, max_voltage: 3.6, direction: sink,  gnd_domain: gnd_logic, signal: I2C_SCL }
+
+  ds18b20:
+    name: "DS18B20 防水溫度"
+    part_number: "DS18B20 不鏽鋼探頭 + 內置 4.7kΩ 上拉模組"
+    layer: signals
+    mounting: external
+    safety_role: temp_sensor
+    layout: { x: 325, y: 24, w: 185, h: 66 }
+    notes: "改用板載 3.3V 供電；模組內置 4.7kΩ 上拉電阻，直連 GPIO13（1-Wire）。"
+    pins:
+      VCC: { voltage: 3.3, max_voltage: 3.6, direction: sink,  gnd_domain: gnd_logic }
+      GND: { voltage: 0.0, max_voltage: 0.0, direction: gnd,   gnd_domain: gnd_logic }
+      DQ:  { voltage: 3.3, max_voltage: 3.6, direction: bidir, gnd_domain: gnd_logic, signal: ONEWIRE }
+
+  a02yyuw:
+    name: "A02YYUW 超聲波液位"
+    part_number: "A02YYUW IP67 UART 防水超聲波 (3.3V)"
+    layer: signals
+    mounting: external
+    safety_role: level_sensor
+    params: { baud: 9600 }
+    layout: { x: 540, y: 24, w: 190, h: 66 }
+    notes: "改接 3.3V 供電防止 TX 5V 倒灌燒毀 ESP32 RX；四色線：紅=VCC(3.3V) / 黃(或綠)=TX→GPIO5 / 白(或藍)=RX←GPIO6（閒置 HIGH=300ms 穩定輸出）/ 黑=GND。"
+    pins:
+      VCC: { voltage: 3.3, max_voltage: 3.6, direction: sink,   gnd_domain: gnd_logic }
+      GND: { voltage: 0.0, max_voltage: 0.0, direction: gnd,    gnd_domain: gnd_logic }
+      TX:  { voltage: 3.3, max_voltage: 3.6, direction: source, gnd_domain: gnd_logic, signal: UART1_RX }
+      RX:  { voltage: 3.3, max_voltage: 3.6, direction: sink,   gnd_domain: gnd_logic, signal: UART1_TX }
+
+  rs485_mod:
+    name: "TTL TO RS485 (C)"
+    part_number: "TTL TO RS485 (C) (一體電源+數字雙隔離)"
+    layer: signals
+    mounting: backplate
+    safety_role: rs485_transceiver
+    params:
+      isolated: true
+      model: "TTL TO RS485 (C)"
+      power_iso: true
+      signal_iso: true
+      auto_direction: true
+      tvs_w: 200
+      esd_kv: 6
+      term_resistor_default: "open"
+    layout: { x: 698, y: 568, w: 148, h: 62 }
+    notes: "已確實 TTL TO RS485 (C)：一體電源+數字信號雙隔離、3.3V/5V 自動流向、200W TVS、6kV ESD；左排上→下 VCC/TXD/RXD/GND、右排 A+/B-/PE（可選隔離地）；板載 120Ω 終端電阻預設斷開（須焊點選啟）。邏輯側必接 3.3V，實測無回應優先對調 TXD/RXD。"
+    pins:
+      VCC:     { voltage: 3.3, max_voltage: 3.6,  direction: sink,   gnd_domain: gnd_logic }
+      GND:     { voltage: 0.0, max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_logic }
+      TXD:     { voltage: 3.3, max_voltage: 3.6,  direction: sink,   gnd_domain: gnd_logic, signal: UART2_TX }
+      RXD:     { voltage: 3.3, max_voltage: 3.6,  direction: source, gnd_domain: gnd_logic, signal: UART2_RX }
+      RS485_A: { voltage: 5.0, max_voltage: 12.0, direction: bidir,  gnd_domain: rs485_diff, signal: RS485_A }
+      RS485_B: { voltage: 5.0, max_voltage: 12.0, direction: bidir,  gnd_domain: rs485_diff, signal: RS485_B }
+
+  ph_4502c:
+    name: "pH-4502C 變送板"
+    part_number: "pH-4502C + BNC 可充探頭 (5V)"
+    layer: signals
+    mounting: external
+    safety_role: ph_sensor
+    params:
+      pin_order: ["V+", "G", "G", "Po", "Do", "To"]
+    layout: { x: 454, y: 648, w: 142, h: 58 }
+    notes: "外部元件（探頭入水；5V 變送小板須 90° 垂直安裝於箱外乾燥 B42 防濺小盒 F2：158×90×60mm IP67，嚴禁碰水）；實物 6-pin 為 V+/G/G/Po/Do/To（兩支 G 並聯共地，Po 為第 4 針，切勿錯接第 3 針！）；Po 最高 5V，必經 10kΩ+10kΩ 2:1 分壓器。"
+    pins:
+      VCC: { voltage: 5.0, max_voltage: 5.5, direction: sink,   gnd_domain: gnd_logic }
+      GND: { voltage: 0.0, max_voltage: 0.0, direction: gnd,    gnd_domain: gnd_logic }
+      PO:  { voltage: 5.0, max_voltage: 5.0, direction: source, gnd_domain: gnd_logic, signal: ANALOG_PH_RAW }
+
+  ph_divider:
+    name: "pH 2:1 電阻分壓器"
+    part_number: "10kΩ + 10kΩ (1% 金屬膜)"
+    layer: signals
+    mounting: backplate
+    safety_role: voltage_divider
+    params: { r_top_ohm: 10000.0, r_bottom_ohm: 10000.0, ratio: 0.5, vin_worst_v: 5.0 }
+    layout: { x: 278, y: 648, w: 142, h: 58 }
+    notes: "將 pH PO（最高 5.0V）分壓為 ≤2.50V 後輸入 ADS1115 AIN0；韌體須將讀數 × 2。"
+    pins:
+      IN:  { voltage: 5.0, max_voltage: 5.5, direction: sink,   gnd_domain: gnd_logic, signal: ANALOG_PH_RAW }
+      OUT: { voltage: 2.5, max_voltage: 3.3, direction: source, gnd_domain: gnd_logic, signal: ANALOG_PH_DIV }
+      GND: { voltage: 0.0, max_voltage: 0.0, direction: gnd,    gnd_domain: gnd_logic }
+
+  tds_sen0244:
+    name: "TDS 模組 SEN0244"
+    part_number: "SEN0244 TDS 模組 (5V, 0–2.3V 輸出)"
+    layer: signals
+    mounting: external
+    safety_role: tds_sensor
+    layout: { x: 614, y: 648, w: 142, h: 58 }
+    notes: "外部元件（僅金屬探針入水，上方膠套須離水面 ≥2cm；5V 轉接小板須 90° 垂直安裝於箱外乾燥 B42 防濺小盒 F2：158×90×60mm IP67，嚴禁碰水）；類比輸出上限 2.3V（< 3.3V），可安全直入 ADS1115 AIN1。"
+    pins:
+      VCC:  { voltage: 5.0, max_voltage: 5.5, direction: sink,   gnd_domain: gnd_logic }
+      GND:  { voltage: 0.0, max_voltage: 0.0, direction: gnd,    gnd_domain: gnd_logic }
+      AOUT: { voltage: 2.3, max_voltage: 3.3, direction: source, gnd_domain: gnd_logic, signal: ANALOG_TDS }
+
+  # ----------------------------------------------------------------------------
+  # 水泵繼電器與安全預設（K1=NO 補水泵, K2=NC 主循環泵）
+  # ----------------------------------------------------------------------------
+  relay_2ch:
+    name: "5V 2路光耦繼電器"
+    part_number: "5V 2路光耦隔離 H/L 可選款 (10A 30VDC, 設 H 高電平)"
+    layer: pumps
+    mounting: backplate
+    safety_role: relay_module
+    params:
+      trigger_mode: "active_high"
+      pulldown_ohm: 10000
+      selectable_hl: true
+    layout: { x: 698, y: 440, w: 148, h: 112 }
+    notes: "已確實：H/L 可選款設高電平觸發 (H) ＋ GPIO21/38 各加 10kΩ 下拉電阻至邏輯 GND（若用低電平款必拔除 JD-VCC 跳帽分供 3.3V/5V）。第 1 路補水泵必接 NO1 常開；第 2 路循環泵必接 NC2 常閉。"
+    pins:
+      VCC_5V: { voltage: 5.0,  max_voltage: 5.5,  direction: sink,    gnd_domain: gnd_logic }
+      GND:    { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,     gnd_domain: gnd_logic }
+      IN1:    { voltage: 3.3,  max_voltage: 5.5,  direction: sink,    gnd_domain: gnd_logic, signal: RELAY_IN1 }
+      IN2:    { voltage: 3.3,  max_voltage: 5.5,  direction: sink,    gnd_domain: gnd_logic, signal: RELAY_IN2 }
+      COM1:   { voltage: 12.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump1 }
+      NO1:    { voltage: 12.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump1 }
+      NC1:    { voltage: 12.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump1 }
+      COM2:   { voltage: 24.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump2 }
+      NC2:    { voltage: 24.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump2 }
+      NO2:    { voltage: 24.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump2 }
+
+  estop_la38:
+    name: "LA38 急停按鈕"
+    part_number: "LA38-11ZS 60mm 蘑菇頭（NC 紅座 11/12）"
+    layer: pumps
+    mounting: backplate
+    safety_role: estop
+    layout: { x: 874, y: 444, w: 108, h: 98 }
+    notes: "必須接背面 NC 紅座常閉觸點（11/12），切勿誤接綠座 NO（23/24）。僅可串接於第 1 路自動補水泵防淹水，嚴禁切斷第 2 路主循環泵。"
+    pins:
+      IN:  { voltage: 12.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump1 }
+      OUT: { voltage: 12.0, max_voltage: 30.0, direction: passive, gnd_domain: gnd_pump1 }
+
+  psu_pump1:
+    name: "補水泵獨立火牛 (12V)"
+    part_number: "水泵原廠 12V DC 1A 火牛"
+    layer: pumps
+    mounting: external
+    layout: { x: 1068, y: 140, w: 184, h: 64 }
+    notes: "12V 補水泵專用獨立電源，與邏輯 GND 完全隔離。"
+    pins:
+      V_POS: { voltage: 12.0, max_voltage: 14.0, direction: source, gnd_domain: gnd_pump1 }
+      V_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_pump1 }
+
+  pump1_topup:
+    name: "12V 自動補水泵"
+    part_number: "12V DC 1A 補水泵（NO 常開）"
+    layer: pumps
+    mounting: external
+    safety_role: topup_pump
+    layout: { x: 1068, y: 222, w: 184, h: 66 }
+    notes: "安全預設：接繼電器 NO（常開），ESP32 當機／斷電即刻停泵，防止走廊水浸。"
+    pins:
+      POS: { voltage: 12.0, max_voltage: 15.0, direction: sink, gnd_domain: gnd_pump1 }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_pump1 }
+
+  diode_d1:
+    name: "D1 續流二極管"
+    part_number: "1N5408 (3A 1000V)"
+    layer: pumps
+    mounting: external
+    safety_role: flyback_pump1
+    layout: { x: 1068, y: 304, w: 184, h: 46 }
+    notes: "反向並聯於補水泵兩端（陰極接 +、陽極接 −），吸收關泵感性突波。"
+    pins:
+      CATHODE: { voltage: 12.0, max_voltage: 1000.0, direction: passive, gnd_domain: gnd_pump1 }
+      ANODE:   { voltage: 0.0,  max_voltage: 1000.0, direction: passive, gnd_domain: gnd_pump1 }
+
+  psu_pump2:
+    name: "循環泵獨立火牛 (24V)"
+    part_number: "水泵原廠 24V DC 1.5A 火牛"
+    layer: pumps
+    mounting: external
+    layout: { x: 1068, y: 386, w: 184, h: 64 }
+    notes: "24V 主循環泵專用獨立電源，與邏輯 GND 完全隔離。"
+    pins:
+      V_POS: { voltage: 24.0, max_voltage: 26.4, direction: source, gnd_domain: gnd_pump2 }
+      V_NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,    gnd_domain: gnd_pump2 }
+
+  pump2_circ:
+    name: "24V 主循環泵"
+    part_number: "24V DC 1.5A 循環泵（NC 常閉）"
+    layer: pumps
+    mounting: external
+    safety_role: circulation_pump
+    layout: { x: 1068, y: 468, w: 184, h: 66 }
+    notes: "安全預設：接繼電器 NC（常閉），ESP32 斷電或離線時保持循環保三角帆蚌溶氧。"
+    pins:
+      POS: { voltage: 24.0, max_voltage: 28.0, direction: sink, gnd_domain: gnd_pump2 }
+      NEG: { voltage: 0.0,  max_voltage: 0.0,  direction: gnd,  gnd_domain: gnd_pump2 }
+
+  diode_d2:
+    name: "D2 續流二極管"
+    part_number: "1N5408 (3A 1000V)"
+    layer: pumps
+    mounting: external
+    safety_role: flyback_pump2
+    layout: { x: 1068, y: 550, w: 184, h: 46 }
+    notes: "反向並聯於主循環泵兩端（陰極接 +、陽極接 −），吸收關泵感性突波。"
+    pins:
+      CATHODE: { voltage: 24.0, max_voltage: 1000.0, direction: passive, gnd_domain: gnd_pump2 }
+      ANODE:   { voltage: 0.0,  max_voltage: 1000.0, direction: passive, gnd_domain: gnd_pump2 }
+
+# ==============================================================================
+# 接線總表（W 表）— 單一真相來源
+# ==============================================================================
+wires:
+  # --- 24V 獨立燈光迴路 ---
+  - { id: W01, layer: light_24v, from: "psu_24v_light.V_POS", to: "fuse_24v.IN",          color_zh: "紫",   color_hex: "#7c3aed", awg: "18 AWG", notes: "24V 火牛正極入 2A 保險絲" }
+  - { id: W02, layer: light_24v, from: "fuse_24v.OUT",        to: "wago_24v_pos.BUS",     color_zh: "紫",   color_hex: "#7c3aed", awg: "18 AWG", notes: "24V Fuse 輸出單線進 221-415 24V+ 分線排" }
+  - { id: W03, layer: light_24v, from: "led_ind_24v.NEG",     to: "wago_24v_neg.BUS",     color_zh: "黑粗", color_hex: "#1f2937", awg: "20 AWG", notes: "24V 指示燈負極回 24V 負極匯流排" }
+  - { id: W04, layer: light_24v, from: "psu_24v_light.V_NEG", to: "wago_24v_neg.BUS",     color_zh: "黑粗", color_hex: "#1f2937", awg: "18 AWG", notes: "24V 火牛負極至獨立負極匯流排" }
+  - { id: W05, layer: light_24v, from: "wago_24v_pos.BUS",    to: "sw_light_1.NC22_POS",  color_zh: "紫",   color_hex: "#7c3aed", awg: "18 AWG", notes: "並聯分路 1：+24V 進微動開關 1 底部 22(+) 插片（NC 常閉）" }
+  - { id: W06, layer: light_24v, from: "wago_24v_pos.BUS",    to: "sw_light_2.NC22_POS",  color_zh: "紫",   color_hex: "#7c3aed", awg: "18 AWG", notes: "並聯分路 2：+24V 進微動開關 2 底部 22(+) 插片（NC 常閉）" }
+  - { id: W73, layer: light_24v, from: "wago_24v_pos.BUS",    to: "led_ind_24v.POS",      color_zh: "紫",   color_hex: "#7c3aed", awg: "20 AWG", notes: "24V 指示燈正極（並聯於 Fuse 輸出端後之 24V+ 分線排）" }
+  - { id: W07, layer: light_24v, from: "sw_light_1.NC21_NEG", to: "soft_start_1.VIN_POS", color_zh: "紫",   color_hex: "#8b5cf6", awg: "18 AWG", notes: "微動開關 1 底部 21(-) 插片出往緩啟動器 1 進線 V+（開門亮燈）" }
+  - { id: W08, layer: light_24v, from: "sw_light_2.NC21_NEG", to: "soft_start_2.VIN_POS", color_zh: "紫",   color_hex: "#8b5cf6", awg: "18 AWG", notes: "微動開關 2 底部 21(-) 插片出往緩啟動器 2 進線 V+（開門亮燈）" }
+  - { id: W09, layer: light_24v, from: "soft_start_1.VIN_NEG", to: "wago_24v_neg.BUS",    color_zh: "黑",   color_hex: "#374151", awg: "18 AWG", notes: "緩啟動器 1 負極回 24V 負極匯流排" }
+  - { id: W10, layer: light_24v, from: "soft_start_2.VIN_NEG", to: "wago_24v_neg.BUS",    color_zh: "黑",   color_hex: "#374151", awg: "18 AWG", notes: "緩啟動器 2 負極回 24V 負極匯流排" }
+  - { id: W11, layer: light_24v, from: "soft_start_1.VOUT_POS", to: "led_bar_1.POS",      color_zh: "紫",   color_hex: "#a855f7", awg: "18 AWG", notes: "燈棒 1 正極（軟啟輸出）" }
+  - { id: W12, layer: light_24v, from: "soft_start_1.VOUT_NEG", to: "led_bar_1.NEG",      color_zh: "黑",   color_hex: "#374151", awg: "18 AWG", notes: "燈棒 1 負極" }
+  - { id: W13, layer: light_24v, from: "soft_start_2.VOUT_POS", to: "led_bar_2.POS",      color_zh: "紫",   color_hex: "#a855f7", awg: "18 AWG", notes: "燈棒 2 正極（軟啟輸出）" }
+  - { id: W14, layer: light_24v, from: "soft_start_2.VOUT_NEG", to: "led_bar_2.NEG",      color_zh: "黑",   color_hex: "#374151", awg: "18 AWG", notes: "燈棒 2 負極" }
+
+  # --- 12V 主電源與 ORP 電極 ---
+  - { id: W15, layer: power_12v, from: "psu_12v_main.V_POS",  to: "fuse_12v.IN",          color_zh: "棕",   color_hex: "#b45309", awg: "18 AWG", notes: "12V 火牛正極入 2A 保險絲" }
+  - { id: W16, layer: power_12v, from: "fuse_12v.OUT",        to: "wago_12v_pos.BUS",     color_zh: "棕",   color_hex: "#b45309", awg: "18 AWG", notes: "12V Fuse 輸出進 221-415 12V+ 分線排" }
+  - { id: W17, layer: power_12v, from: "psu_12v_main.V_NEG",  to: "wago_12v_neg.BUS",     color_zh: "黑粗", color_hex: "#1f2937", awg: "18 AWG", notes: "12V 火牛負極進 12V 負極匯流排" }
+  - { id: W18, layer: power_12v, from: "wago_12v_pos.BUS",    to: "led_ind_12v.POS",      color_zh: "棕",   color_hex: "#b45309", awg: "20 AWG", notes: "12V 指示燈正極（並聯於 Fuse 輸出端）" }
+  - { id: W19, layer: power_12v, from: "led_ind_12v.NEG",     to: "wago_12v_neg.BUS",     color_zh: "黑",   color_hex: "#1f2937", awg: "20 AWG", notes: "12V 指示燈負極回 12V 負極匯流排" }
+  - { id: W20, layer: power_12v, from: "wago_12v_pos.BUS",    to: "ddr_15g_5.VIN_POS",    color_zh: "棕",   color_hex: "#d97706", awg: "18 AWG", notes: "支路 B：12V 供 DDR-15G-5 輸入" }
+  - { id: W21, layer: power_12v, from: "ddr_15g_5.VIN_NEG",   to: "wago_12v_neg.BUS",     color_zh: "黑",   color_hex: "#1f2937", awg: "18 AWG", notes: "DDR-15G-5 輸入負極（與次級隔離）" }
+  - { id: W22, layer: power_12v, from: "wago_12v_pos.BUS",    to: "orp_sensor.VCC_12V",   color_zh: "棕",   color_hex: "#d97706", awg: "20 AWG", notes: "支路 A：12V 直供在線 ORP 電極" }
+  - { id: W23, layer: power_12v, from: "orp_sensor.GND_12V",  to: "wago_12v_neg.BUS",     color_zh: "黑",   color_hex: "#1f2937", awg: "20 AWG", notes: "ORP 電極 12V 負極（與邏輯側隔離）" }
+
+  # --- 5V 與 3.3V 邏輯供電及星形共地 ---
+  - { id: W24, layer: power_logic, from: "ddr_15g_5.VOUT_POS",   to: "wago_5v.BUS",        color_zh: "紅", color_hex: "#dc2626", awg: "20 AWG", notes: "DDR-15G-5 隔離輸出 +5V 至匯流排" }
+  - { id: W25, layer: power_logic, from: "ddr_15g_5.VOUT_NEG",   to: "wago_gnd_logic.BUS", color_zh: "黑", color_hex: "#111827", awg: "20 AWG", notes: "DDR-15G-5 次級輸出邏輯星形 GND" }
+  - { id: W26, layer: power_logic, from: "wago_5v.BUS",          to: "esp32_s3.VIN_5V",    color_zh: "紅", color_hex: "#dc2626", awg: "20 AWG", notes: "ESP32-S3 5V 主供電" }
+  - { id: W27, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "esp32_s3.GND",       color_zh: "黑", color_hex: "#111827", awg: "20 AWG", notes: "ESP32-S3 邏輯 GND" }
+  - { id: W28, layer: power_logic, from: "esp32_s3.PIN_3V3_OUT", to: "wago_3v3.BUS",       color_zh: "橙", color_hex: "#ea580c", awg: "22 AWG", notes: "板載 3V3 腳輸出至 3.3V 匯流排（天然共地）" }
+  - { id: W29, layer: power_logic, from: "wago_5v.BUS",          to: "ph_4502c.VCC",       color_zh: "紅", color_hex: "#dc2626", awg: "22 AWG", notes: "pH-4502C 變送板 5V 供電" }
+  - { id: W30, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "ph_4502c.GND",       color_zh: "黑", color_hex: "#111827", awg: "22 AWG", notes: "pH-4502C 邏輯 GND" }
+  - { id: W31, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "ph_divider.GND",     color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "pH 2:1 分壓電阻下端接地" }
+  - { id: W32, layer: power_logic, from: "wago_5v.BUS",          to: "tds_sen0244.VCC",    color_zh: "紅", color_hex: "#dc2626", awg: "22 AWG", notes: "TDS SEN0244 5V 供電" }
+  - { id: W33, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "tds_sen0244.GND",    color_zh: "黑", color_hex: "#111827", awg: "22 AWG", notes: "TDS SEN0244 邏輯 GND" }
+  - { id: W34, layer: power_logic, from: "wago_5v.BUS",          to: "relay_2ch.VCC_5V",   color_zh: "紅", color_hex: "#dc2626", awg: "22 AWG", notes: "5V 2路繼電器線圈供電" }
+  - { id: W35, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "relay_2ch.GND",      color_zh: "黑", color_hex: "#111827", awg: "22 AWG", notes: "繼電器邏輯控制共地" }
+  - { id: W36, layer: power_logic, from: "wago_3v3.BUS",         to: "ads1115.VDD",        color_zh: "橙", color_hex: "#ea580c", awg: "24 AWG", notes: "ADS1115 改 3.3V 供電（防 5V 上拉倒灌）" }
+  - { id: W37, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "ads1115.GND",        color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "ADS1115 邏輯 GND" }
+  - { id: W38, layer: power_logic, from: "wago_3v3.BUS",         to: "ds3231.VCC",         color_zh: "橙", color_hex: "#ea580c", awg: "24 AWG", notes: "DS3231 改 3.3V 供電" }
+  - { id: W39, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "ds3231.GND",         color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "DS3231 邏輯 GND" }
+  - { id: W40, layer: power_logic, from: "wago_3v3.BUS",         to: "ds18b20.VCC",        color_zh: "橙", color_hex: "#ea580c", awg: "24 AWG", notes: "DS18B20 改 3.3V 供電" }
+  - { id: W41, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "ds18b20.GND",        color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "DS18B20 邏輯 GND" }
+  - { id: W42, layer: power_logic, from: "wago_3v3.BUS",         to: "a02yyuw.VCC",        color_zh: "橙", color_hex: "#ea580c", awg: "24 AWG", notes: "A02YYUW 超聲波改 3.3V 供電（防 TX 倒灌）" }
+  - { id: W43, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "a02yyuw.GND",        color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "A02YYUW 邏輯 GND" }
+  - { id: W44, layer: power_logic, from: "wago_3v3.BUS",         to: "rs485_mod.VCC",      color_zh: "橙", color_hex: "#ea580c", awg: "24 AWG", notes: "TTL TO RS485 (C) 雙隔離模組改 3.3V 供電" }
+  - { id: W45, layer: power_logic, from: "wago_gnd_logic.BUS",   to: "rs485_mod.GND",      color_zh: "黑", color_hex: "#111827", awg: "24 AWG", notes: "TTL-RS485 邏輯側 GND" }
+
+  # --- 感測與通訊訊號 ---
+  - { id: W46, layer: signals, from: "esp32_s3.GPIO8",  to: "ads1115.SDA",        color_zh: "藍",   color_hex: "#2563eb", awg: "24 AWG", notes: "I²C SDA ↔ SDA（嚴禁反接）" }
+  - { id: W47, layer: signals, from: "esp32_s3.GPIO9",  to: "ads1115.SCL",        color_zh: "深藍", color_hex: "#1e3a8a", awg: "24 AWG", notes: "I²C SCL ↔ SCL（嚴禁反接）" }
+  - { id: W48, layer: signals, from: "esp32_s3.GPIO8",  to: "ds3231.SDA",         color_zh: "藍",   color_hex: "#2563eb", awg: "24 AWG", notes: "I²C SDA ↔ DS3231（與 ADS1115 共用匯流排）" }
+  - { id: W49, layer: signals, from: "esp32_s3.GPIO9",  to: "ds3231.SCL",         color_zh: "深藍", color_hex: "#1e3a8a", awg: "24 AWG", notes: "I²C SCL ↔ DS3231（與 ADS1115 共用匯流排）" }
+  - { id: W50, layer: signals, from: "esp32_s3.GPIO13", to: "ds18b20.DQ",         color_zh: "翠綠",   color_hex: "#15803d", awg: "24 AWG", notes: "1-Wire 資料線（模組內置 4.7kΩ 上拉）" }
+  - { id: W51, layer: signals, from: "a02yyuw.TX",      to: "esp32_s3.GPIO5",     color_zh: "天藍",   color_hex: "#0284c7", awg: "24 AWG", notes: "UART1 交叉：超聲波 TX → ESP32 GPIO5 (RX)" }
+  - { id: W52, layer: signals, from: "esp32_s3.GPIO6",  to: "a02yyuw.RX",         color_zh: "紫羅蘭", color_hex: "#9333ea", awg: "24 AWG", notes: "UART1 交叉：ESP32 GPIO6 (TX) → 超聲波 RX" }
+  - { id: W53, layer: signals, from: "esp32_s3.GPIO14", to: "rs485_mod.TXD",      color_zh: "青藍",   color_hex: "#0e7490", awg: "24 AWG", notes: "UART2 TX → RS485 TXD（硬件自動流向）" }
+  - { id: W54, layer: signals, from: "rs485_mod.RXD",   to: "esp32_s3.GPIO15",    color_zh: "洋紅",   color_hex: "#c026d3", awg: "24 AWG", notes: "RS485 RXD → ESP32 GPIO15 (UART2 RX)" }
+  - { id: W55, layer: signals, from: "rs485_mod.RS485_A", to: "orp_sensor.RS485_A", color_zh: "棗紅A", color_hex: "#be123c", awg: "24 AWG", notes: "屏蔽雙絞線 A↔A（極性不可反）" }
+  - { id: W56, layer: signals, from: "rs485_mod.RS485_B", to: "orp_sensor.RS485_B", color_zh: "靛藍B", color_hex: "#4338ca", awg: "24 AWG", notes: "屏蔽雙絞線 B↔B（極性不可反）" }
+  - { id: W57, layer: signals, from: "ph_4502c.PO",     to: "ph_divider.IN",      color_zh: "黃",   color_hex: "#ca8a04", awg: "24 AWG", notes: "pH 原始輸出（最高 5V）進入 2:1 分壓器" }
+  - { id: W58, layer: signals, from: "ph_divider.OUT",  to: "ads1115.AIN0",       color_zh: "黃",   color_hex: "#eab308", awg: "24 AWG", notes: "分壓後（≤2.5V）進 ADS1115 AIN0，韌體 ×2" }
+  - { id: W59, layer: signals, from: "tds_sen0244.AOUT", to: "ads1115.AIN1",      color_zh: "黃橙", color_hex: "#f59e0b", awg: "24 AWG", notes: "TDS 輸出 0–2.3V 安全直入 ADS1115 AIN1" }
+
+  # --- 水泵繼電器控制與獨立迴路（K1=NO 補水, K2=NC 循環）---
+  - { id: W60, layer: pumps, from: "esp32_s3.GPIO21",  to: "relay_2ch.IN1",       color_zh: "品紅",   color_hex: "#db2777", awg: "24 AWG", notes: "IN1 控制第 1 路補水泵繼電器（NO 常開）" }
+  - { id: W61, layer: pumps, from: "esp32_s3.GPIO38",  to: "relay_2ch.IN2",       color_zh: "靛紫",   color_hex: "#6366f1", awg: "24 AWG", notes: "IN2 控制第 2 路循環泵繼電器（NC 常閉）" }
+  - { id: W62, layer: pumps, from: "psu_pump1.V_POS",  to: "estop_la38.IN",       color_zh: "深橙",   color_hex: "#ea580c", awg: "18 AWG", notes: "補水泵 12V 正極先經 LA38 急停按鈕（NC）" }
+  - { id: W63, layer: pumps, from: "estop_la38.OUT",   to: "relay_2ch.COM1",      color_zh: "亮橙",   color_hex: "#f97316", awg: "18 AWG", notes: "急停按鈕輸出至繼電器 COM1" }
+  - { id: W64, layer: pumps, from: "relay_2ch.NO1",    to: "pump1_topup.POS",     color_zh: "琥珀橙", color_hex: "#d97706", awg: "18 AWG", notes: "★ 安全預設：補水泵必接 NO1 常開（斷電即停）" }
+  - { id: W65, layer: pumps, from: "pump1_topup.NEG",  to: "psu_pump1.V_NEG",     color_zh: "黑粗",   color_hex: "#1f2937", awg: "18 AWG", notes: "補水泵獨立 12V 負極（不與邏輯共地）" }
+  - { id: W66, layer: pumps, from: "diode_d1.CATHODE", to: "pump1_topup.POS",     color_zh: "紅環",   color_hex: "#e11d48", awg: "20 AWG", notes: "1N5408 續流二極管陰極（白環）接補水泵 +" }
+  - { id: W67, layer: pumps, from: "diode_d1.ANODE",   to: "pump1_topup.NEG",     color_zh: "黑環",   color_hex: "#374151", awg: "20 AWG", notes: "1N5408 續流二極管陽極接補水泵 −" }
+  - { id: W68, layer: pumps, from: "psu_pump2.V_POS",  to: "relay_2ch.COM2",      color_zh: "深藍",   color_hex: "#1d4ed8", awg: "18 AWG", notes: "主循環泵 24V 正極直入繼電器 COM2（不經急停）" }
+  - { id: W69, layer: pumps, from: "relay_2ch.NC2",    to: "pump2_circ.POS",      color_zh: "天藍",   color_hex: "#0284c7", awg: "18 AWG", notes: "★ 安全預設：主循環泵必接 NC2 常閉（斷電續轉）" }
+  - { id: W70, layer: pumps, from: "pump2_circ.NEG",   to: "psu_pump2.V_NEG",     color_zh: "黑粗", color_hex: "#1f2937", awg: "18 AWG", notes: "主循環泵獨立 24V 負極（不與邏輯共地）" }
+  - { id: W71, layer: pumps, from: "diode_d2.CATHODE", to: "pump2_circ.POS",      color_zh: "紅環", color_hex: "#e11d48", awg: "20 AWG", notes: "1N5408 續流二極管陰極（白環）接循環泵 +" }
+  - { id: W72, layer: pumps, from: "diode_d2.ANODE",   to: "pump2_circ.NEG",      color_zh: "黑環", color_hex: "#374151", awg: "20 AWG", notes: "1N5408 續流二極管陽極接循環泵 −" }
