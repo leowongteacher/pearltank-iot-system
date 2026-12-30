@@ -429,10 +429,10 @@ BOM_TAB_CSS = """
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 14px 16px 24px;
+    padding: 16px 20px 28px;
     background: #f8fafc;
     scrollbar-width: thin;
-    scrollbar-color: #94a3b8 transparent;
+    scrollbar-color: #cbd5e1 transparent;
   }
   .bom-stage.active {
     display: block;
@@ -440,7 +440,7 @@ BOM_TAB_CSS = """
   .bom-kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 12px;
   }
   @media (max-width: 1120px) {
@@ -448,45 +448,80 @@ BOM_TAB_CSS = """
   }
   .bom-kpi-card {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 13px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .bom-kpi-card.highlight {
-    border-color: #0f6b7a;
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    border-color: #99f6e4;
+    border-top: 3px solid #0f766e;
+    background: linear-gradient(145deg, #f0fdfa 0%, #ffffff 65%);
   }
+  .bom-kpi-card.accent-blue { border-top-color: #2563eb; }
+  .bom-kpi-card.accent-emerald { border-top-color: #059669; }
+  .bom-kpi-card.accent-slate { border-top-color: #475569; }
   .bom-kpi-label {
-    font-size: 11px;
+    font-size: 11.2px;
     font-weight: 700;
     color: #475569;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
+  }
+  .bom-kpi-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
   }
   .bom-kpi-val {
     font-family: var(--font-mono);
-    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
     font-weight: 800;
     color: #0f172a;
-    margin-top: 3px;
+    margin-top: 5px;
+    letter-spacing: -0.02em;
   }
+  .bom-kpi-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .bom-kpi-mini {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  .bom-kpi-mini span { display: block; font-size: 10px; color: #64748b; font-weight: 600; }
+  .bom-kpi-mini strong { font-family: var(--font-mono); font-size: 13.5px; color: #0f172a; }
   .bom-kpi-sub {
-    font-size: 10.8px;
+    font-size: 11px;
     color: #64748b;
-    margin-top: 2px;
+    margin-top: 5px;
   }
   .bom-meter {
     height: 7px;
     background: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
-    margin-top: 6px;
+    margin-top: 7px;
   }
   .bom-meter > div {
     height: 100%;
-    background: linear-gradient(90deg, #0f6b7a, #16a34a);
+    background: linear-gradient(90deg, #0f766e, #16a34a);
+    border-radius: 999px;
     transition: width 0.25s ease;
   }
   .bom-meter > div.over {
@@ -498,23 +533,24 @@ BOM_TAB_CSS = """
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 12px;
-    margin-bottom: 10px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
     font-size: 11.4px;
-    color: #1e3a8a;
+    color: #0c4a6e;
   }
   .bom-toolbar {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 11px 14px;
     margin-bottom: 10px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
   .bom-toolbar-row {
     display: flex;
@@ -524,13 +560,19 @@ BOM_TAB_CSS = """
     gap: 8px;
   }
   .bom-search {
-    flex: 1 1 260px;
+    flex: 1 1 280px;
     min-width: 220px;
-    padding: 6px 10px;
+    padding: 7px 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 12px;
+    border-radius: 8px;
+    font-size: 12.2px;
     font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .bom-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
   }
   .bom-filter-group {
     display: inline-flex;
@@ -539,22 +581,24 @@ BOM_TAB_CSS = """
     align-items: center;
   }
   .bom-filter-label {
-    font-size: 10.8px;
+    font-size: 11px;
     font-weight: 700;
     color: #475569;
-    margin-right: 2px;
+    margin-right: 3px;
   }
   .bom-pill-btn {
-    padding: 4px 9px;
+    padding: 4px 10px;
     font-size: 11.2px;
+    font-weight: 500;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
-    color: #1e293b;
+    color: #334155;
     cursor: pointer;
     font-family: var(--font-body);
+    transition: all 0.14s ease;
   }
-  .bom-pill-btn:hover { border-color: var(--accent); background: #f1f5f9; }
+  .bom-pill-btn:hover { border-color: var(--accent); background: #f0fdfa; color: var(--accent); }
   .bom-pill-btn.active {
     background: var(--accent);
     border-color: var(--accent);
@@ -567,16 +611,16 @@ BOM_TAB_CSS = """
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 11.4px;
-    color: #334155;
-    padding: 2px 2px 6px;
+    font-size: 11.6px;
+    color: #475569;
+    padding: 2px 4px 8px;
   }
   .bom-table-wrap {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     overflow-x: visible;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.04);
   }
   @media (max-width: 1180px) {
     .bom-table-wrap { overflow-x: auto; }
@@ -585,28 +629,31 @@ BOM_TAB_CSS = """
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 11.4px;
-    line-height: 1.42;
+    font-size: 11.6px;
+    line-height: 1.48;
     table-layout: fixed;
   }
   table.bom-table thead th {
     position: sticky;
-    top: -14px;
+    top: -16px;
     z-index: 4;
     background: #0f172a;
     color: #f8fafc;
     font-weight: 700;
-    padding: 8px 7px;
+    font-size: 11.2px;
+    letter-spacing: 0.02em;
+    padding: 10px 8px;
     text-align: left;
-    border-bottom: 2px solid #0f6b7a;
+    border-bottom: 2px solid #0f766e;
     white-space: nowrap;
   }
-  table.bom-table thead th:first-child { border-top-left-radius: 9px; }
-  table.bom-table thead th:last-child { border-top-right-radius: 9px; }
+  table.bom-table thead th:first-child { border-top-left-radius: 11px; }
+  table.bom-table thead th:last-child { border-top-right-radius: 11px; }
   table.bom-table th.num,
   table.bom-table td.num {
     text-align: right;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   table.bom-table th.ctr,
@@ -614,62 +661,67 @@ BOM_TAB_CSS = """
     text-align: center;
   }
   table.bom-table tbody tr {
-    transition: background 0.1s ease;
+    transition: background 0.12s ease;
   }
   table.bom-table tbody tr td {
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #eef2f6;
   }
   table.bom-table tbody tr:nth-child(even) {
-    background: #f8fafc;
+    background: #fafbfc;
   }
   table.bom-table tbody tr:hover {
-    background: #e0f2fe;
+    background: #f0fdfa;
   }
   table.bom-table tbody tr.bom-row-hk {
     background: #f0f9ff;
+  }
+  table.bom-table tbody tr.bom-row-hk td:first-child {
+    box-shadow: inset 3px 0 0 #0284c7;
   }
   table.bom-table tbody tr.bom-row-hk:hover {
     background: #e0f2fe;
   }
   table.bom-table tbody tr.bom-row-received {
-    opacity: 0.68;
+    opacity: 0.62;
   }
   table.bom-table tbody tr.bom-row-received .bom-name {
     text-decoration: line-through;
   }
   table.bom-table td {
-    padding: 7px 7px;
+    padding: 9px 8px;
     vertical-align: top;
     word-break: break-word;
   }
   table.bom-table tfoot td {
     background: #f1f5f9;
-    border-top: 2px solid #94a3b8;
+    border-top: 2px solid #cbd5e1;
     font-weight: 700;
-    padding: 8px 7px;
+    padding: 9px 8px;
     color: #0f172a;
   }
   table.bom-table tfoot tr.bom-grand-row td {
     background: #0f172a;
     color: #f8fafc;
-    border-top: 2px solid #0f6b7a;
-    font-size: 12.2px;
+    border-top: 2px solid #0f766e;
+    font-size: 12.4px;
   }
+  table.bom-table tfoot tr.bom-grand-row td:first-child { border-bottom-left-radius: 11px; }
+  table.bom-table tfoot tr.bom-grand-row td:last-child { border-bottom-right-radius: 11px; }
   .bom-id-pill {
     display: inline-block;
     font-family: var(--font-mono);
     font-weight: 800;
-    font-size: 10.6px;
-    padding: 2px 6px;
-    border-radius: 5px;
+    font-size: 10.8px;
+    padding: 2px 7px;
+    border-radius: 6px;
     background: #e2e8f0;
     color: #0f172a;
   }
   .bom-box-tag {
     display: inline-block;
-    font-size: 10px;
+    font-size: 10.2px;
     font-weight: 700;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 999px;
   }
   .bom-box-tag.boxA { background: #dbeafe; color: #1e40af; }
@@ -677,22 +729,65 @@ BOM_TAB_CSS = """
   .bom-name {
     font-weight: 700;
     color: #0f172a;
-    font-size: 11.8px;
+    font-size: 12px;
   }
   .bom-cat {
-    font-size: 10px;
+    font-size: 10.2px;
     color: #64748b;
     margin-top: 2px;
   }
   .bom-spec {
     color: #1e293b;
-    font-size: 11px;
+    font-size: 11.4px;
+    font-weight: 500;
   }
   .bom-notes {
+    color: #64748b;
+    font-size: 10.5px;
+    margin-top: 4px;
+    line-height: 1.42;
+  }
+  .bom-note-details {
+    margin-top: 4px;
+    font-size: 10.5px;
     color: #475569;
-    font-size: 10.3px;
-    margin-top: 3px;
-    line-height: 1.38;
+  }
+  .bom-note-details summary {
+    cursor: pointer;
+    color: #0f766e;
+    font-weight: 600;
+    list-style: none;
+    display: block;
+    padding: 1px 0;
+    line-height: 1.42;
+  }
+  .bom-note-details summary::-webkit-details-marker { display: none; }
+  .bom-note-details summary::before {
+    content: "▸";
+    display: inline-block;
+    font-size: 10px;
+    margin-right: 4px;
+    transition: transform 0.15s ease;
+  }
+  .bom-note-details[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .bom-note-preview {
+    color: #64748b;
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .bom-note-details[open] .bom-note-preview {
+    display: none;
+  }
+  .bom-note-full {
+    margin-top: 4px;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #334155;
+    line-height: 1.45;
   }
   .bom-shop {
     font-weight: 600;
@@ -957,27 +1052,30 @@ function renderBomKpis() {
 
   grid.innerHTML = `
     <div class="bom-kpi-card highlight">
-      <div class="bom-kpi-label"><span>全計劃預算（含集運預留）</span><span>${esc(bom.snapshot_date)}</span></div>
+      <div class="bom-kpi-label"><span>全計劃預算（含集運預留）</span><span class="bom-kpi-pill">${esc(bom.snapshot_date)}</span></div>
       <div class="bom-kpi-val">${fmtHkd(s.grand_total_hkd)}</div>
       <div class="bom-kpi-sub">物料 ${fmtHkd(s.items_hkd)} ＋ 集運預留 ${fmtHkd(s.shipping_hkd)}</div>
       <div class="bom-meter"><div class="${over ? "over" : ""}" style="width:${pct.toFixed(1)}%"></div></div>
-      <div class="bom-kpi-sub" style="font-weight:700;color:${over ? "#b91c1c" : "#0f6b7a"}">${remText}</div>
+      <div class="bom-kpi-sub" style="font-weight:700;color:${over ? "#b91c1c" : "#0f766e"}">${remText}（${pct.toFixed(1)}%）</div>
     </div>
-    <div class="bom-kpi-card">
-      <div class="bom-kpi-label"><span>盒 A／盒 B 分項（不含集運）</span><span>共 ${s.total_count} 項</span></div>
-      <div class="bom-kpi-val" style="font-size:16.5px;line-height:1.45">盒 A：${fmtHkd(s.box_a_hkd)}<br>盒 B：${fmtHkd(s.box_b_hkd)}</div>
-      <div class="bom-kpi-sub">盒 A ${s.box_a_count} 項 · 盒 B ${s.box_b_count} 項（不含已取消）</div>
+    <div class="bom-kpi-card accent-blue">
+      <div class="bom-kpi-label"><span>盒 A／盒 B 物料分項</span><span class="bom-kpi-pill">共 ${s.total_count} 項</span></div>
+      <div class="bom-kpi-split">
+        <div class="bom-kpi-mini"><span>盒 A（${s.box_a_count} 項）</span><strong>${fmtHkd(s.box_a_hkd)}</strong></div>
+        <div class="bom-kpi-mini"><span>盒 B（${s.box_b_count} 項）</span><strong>${fmtHkd(s.box_b_hkd)}</strong></div>
+      </div>
+      <div class="bom-kpi-sub">不含集運預留及已取消項目</div>
     </div>
-    <div class="bom-kpi-card">
-      <div class="bom-kpi-label"><span>採購進度（已確認有效項）</span><span>HK ${s.hk_count} · 淘寶 ${s.taobao_count}</span></div>
-      <div class="bom-kpi-val">${s.ordered_count} <span style="font-size:13px;color:#475569;font-weight:600">/ ${s.total_count} 已下單／付款</span></div>
+    <div class="bom-kpi-card accent-emerald">
+      <div class="bom-kpi-label"><span>採購進度（已確認有效項）</span><span class="bom-kpi-pill">HK ${s.hk_count} · 淘寶 ${s.taobao_count}</span></div>
+      <div class="bom-kpi-val">${s.ordered_count} <span style="font-size:13px;color:#64748b;font-weight:600">/ ${s.total_count} 已下單／付款</span></div>
       <div class="bom-kpi-sub">待補單／待報價：<strong style="color:${s.pending_count ? "#b45309" : "#166534"}">${s.pending_count}</strong> 項 · 校內借用：${s.borrowed_count} 項</div>
     </div>
-    <div class="bom-kpi-card">
-      <div class="bom-kpi-label"><span>本機到貨勾選進度</span><span>${recvPct}%</span></div>
-      <div class="bom-kpi-val">${recvCnt} <span style="font-size:13px;color:#475569;font-weight:600">/ ${s.total_count} 已收貨</span></div>
+    <div class="bom-kpi-card accent-slate">
+      <div class="bom-kpi-label"><span>本機到貨勾選進度</span><span class="bom-kpi-pill">${recvPct}%</span></div>
+      <div class="bom-kpi-val">${recvCnt} <span style="font-size:13px;color:#64748b;font-weight:600">/ ${s.total_count} 已收貨</span></div>
       <div class="bom-meter"><div style="width:${recvPct}%"></div></div>
-      <div class="bom-kpi-sub">自動存於瀏覽器 · 支援 JSON 備份還原</div>
+      <div class="bom-kpi-sub">自動存於瀏覽器 · 支援 JSON 匯出匯入</div>
     </div>
   `;
 }
@@ -1014,9 +1112,15 @@ function renderBomTab() {
         checked ? "bom-row-received" : ""
       ].filter(Boolean).join(" ");
       const chCls = item.source_group === "hk" ? "hk" : (item.source_group === "school" ? "school" : "");
-      const notesHtml = item.notes
-        ? `<div class="bom-notes">${esc(item.notes)}</div>`
-        : "";
+      let notesHtml = "";
+      if (item.notes) {
+        if (item.notes.length > 64) {
+          const preview = item.notes.slice(0, 48).replace(/[，、；;｜|\\s]+$/, "") + "…";
+          notesHtml = `<details class="bom-note-details"><summary>備註詳情<span class="bom-note-preview">：${esc(preview)}</span></summary><div class="bom-note-full">${esc(item.notes)}</div></details>`;
+        } else {
+          notesHtml = `<div class="bom-notes">${esc(item.notes)}</div>`;
+        }
+      }
       const linkHtml = item.url
         ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="bom-link">🔗 參考連結</a>`
         : `<span class="bom-search-only-tag">僅關鍵字搜尋</span>`;

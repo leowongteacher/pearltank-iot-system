@@ -19,25 +19,35 @@ from __future__ import annotations
 
 THREE_TAB_CSS = """
   .view-tabs {
-    display: flex;
-    gap: 6px;
+    display: inline-flex;
+    gap: 4px;
     align-items: center;
     flex-wrap: wrap;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 10px;
   }
   .view-tab {
     padding: 5px 12px;
     border-radius: 7px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--ink);
+    border: 1px solid transparent;
+    background: transparent;
+    color: #334155;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .view-tab:hover {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: transparent;
+    color: #0f172a;
   }
   .view-tab.active {
     background: #0f172a;
-    color: #fff;
+    color: #ffffff;
     border-color: #0f172a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
   }
   .stage-3d {
     display: none;

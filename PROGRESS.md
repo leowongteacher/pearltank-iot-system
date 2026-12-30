@@ -380,3 +380,20 @@
   - 新增根目錄與 `docs/.nojekyll` 及入口跳轉頁 [`docs/index.html`](./docs/index.html)（相對路徑、零外部 CDN）。
   - 全面同步 [`README.md`](./README.md)、[`PROJECT_SPEC.md`](./PROJECT_SPEC.md)、[`DESIGN.md`](./DESIGN.md)、[`AGENTS.md`](./AGENTS.md)、[`proposal/08-decisions.md`](./proposal/08-decisions.md)（6 分頁、`38/73`、`300×300×170 mm`、33 張 WebP、最新採購狀態）。
 - **驗證結果**：見隨後交付報告（`run_full_audit.py`、`test_browser_e2e.py`、`deploy-check.mjs` 與公開斷鏈／私隱掃描）。
+
+### [2026-12-30 14:20] 雙向同步 ai-skills PR #12 ＋ 互動工程手冊現代化 UI/BOM 重設計 ＋ 雙語 README 發布 — Antigravity — DONE
+- **ai-skills 雙向同步（`leowongteacher/ai-skills`）**：
+  - 本機 `~/.gemini/config/skills/` 已補齊 GitHub 端缺少的 **14 個 skills**。
+  - 開分支 `add-electronics-and-pages-skills` 發起 **PR #12**（推送新增之 `electronics-ssot-safety-qa`、`threejs-electronics-qa`、`offline-html-guide-qa` 及去敏更新之 `deploy-gh-pages`、`update-ai-skills`，同步註冊於 `README.md` 與 `AGENTS.md`，`validate_skills.py` **19/19 OK**）。
+- **公開檔案二次私隱稽核**：
+  - 掃描 `git ls-files` 全數 **81 個**追蹤檔，確認 0 訂單號／PO／Ref／token／私密檔案；並將 [`scripts/render_wokwi_tab.py`](./scripts/render_wokwi_tab.py) 內僅餘的一處本機使用者路徑改為 `%USERPROFILE%\.wokwi\bin\wokwi-cli.exe`。
+- **互動工程手冊現代化 UI 與 BOM 排版（[`scripts/render_schematic.py`](./scripts/render_schematic.py)、[`scripts/render_3d_tab.py`](./scripts/render_3d_tab.py)、[`scripts/render_bom_tab.py`](./scripts/render_bom_tab.py)）**：
+  - 頂部 Header 瘦身為精簡漸層單行導覽列；將「圖層篩選與縮放工具列」收歸僅於 **2D / 3D** 分頁顯示（切至 BOM / 安全 / Wokwi / 導覽自動隱藏並釋放全視窗高度）。
+  - 升級現代潔淨工程風格（柔和層次陰影、膠囊式分頁切換列、改善右側解說與清單面板間距與輸入框聚焦質感）。
+  - 重整 BOM 分頁：強化頂部 4 張預算儀表卡（彩色頂線、盒 A／B 雙欄分卡、預算百分比進度）、將 >64 字長採購備註折疊為原生 `<details>` 展開詳情（保留全文即時搜尋），提升掃讀效率。
+- **雙語現代化 [`README.md`](./README.md)**：新增顯眼 GitHub Pages 線上互動網頁按鈕、狀態徽章、繁體中文與 English 雙語導覽及架構總覽。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（HTML `533,842 B`、0 警告）。
+  - `python scripts/test_browser_e2e.py`：**7/7 ALL PASS**（0 Console / JS / 離線資源 / 貼圖警告；已實看 `_e2e_tab0_bom_top.png`、`_e2e_tab0_bom_scrolled.png`、`_e2e_tab1_2d.png`、`_e2e_tab2_3d_clean.png`、`_e2e_tab3_safety.png`、`_e2e_tab4_wokwi.png`）。
+  - `node deploy-check.mjs`（`docs/`）：**PASS**（0 缺失／大小寫錯誤、0 絕對路徑、`assets/` 0.47 MB、`.nojekyll: true`）。
+- **下一步**：① 跟進香港 e絡盟 `A6`（`SC1154`）併單與本地 `B35` 校準液／`CR2032`；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。

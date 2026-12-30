@@ -356,15 +356,17 @@ def generate_interactive_html(
     --font-body: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
     --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 
-    --bg: #eef2f6;
+    --bg: #f1f5f9;
     --paper: #ffffff;
     --surface-alt: #f8fafc;
-    --border: #cbd5e1;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
     --ink: #0f172a;
-    --muted: #475569;
-    --accent: #0f6b7a;
-    --accent-soft: #e0f2f1;
-    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --muted: #64748b;
+    --accent: #0f766e;
+    --accent-hover: #0d625b;
+    --accent-soft: #f0fdfa;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.06);
   }}
 
   * {{ box-sizing: border-box; }}
@@ -374,88 +376,105 @@ def generate_interactive_html(
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-body);
-    line-height: 1.45;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }}
 
   header {{
-    background: #0f172a;
-    color: #fff;
-    padding: 12px 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #16243b 100%);
+    color: #f8fafc;
+    padding: 9px 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-bottom: 3px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }}
+  .header-brand {{
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
   }}
   header h1 {{
     margin: 0;
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 15.5px;
     font-weight: 700;
+    letter-spacing: 0.01em;
   }}
   header .sub {{
-    font-size: 11.5px;
-    color: #cbd5e1;
-    font-family: var(--font-mono);
-    margin-top: 2px;
-  }}
-  .header-badges {{ display: flex; gap: 6px; flex-wrap: wrap; }}
-  .badge {{
     font-size: 11px;
-    padding: 3px 9px;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    margin: 0;
+  }}
+  .header-badges {{ display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }}
+  .badge {{
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 9px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
   }}
 
   .toolbar {{
-    background: var(--paper);
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--border);
-    padding: 9px 18px;
+    padding: 7px 18px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
   }}
+  .toolbar.hidden-tab {{
+    display: none;
+  }}
   .btn-group {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
   button {{
     font-family: var(--font-body);
     font-size: 12px;
+    font-weight: 500;
     padding: 5px 11px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
     background: var(--paper);
     color: var(--ink);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.14s ease;
+    transition: all 0.15s ease;
   }}
-  button:hover {{ border-color: var(--accent); background: var(--surface-alt); }}
-  button.active {{ background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }}
-  button .dot {{ width: 9px; height: 9px; border-radius: 50%; display: inline-block; }}
+  button:hover {{ border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }}
+  button.active {{ background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }}
+  button .dot {{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }}
 
   .workspace {{
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 370px;
-    gap: 12px;
-    padding: 10px 14px;
+    grid-template-columns: minmax(0, 1fr) 375px;
+    gap: 14px;
+    padding: 12px 16px;
     max-width: 2520px;
     margin: 0 auto;
   }}
   /* 24" Full HD (1920x1080) & 27" QHD/4K (2560x1440) full-viewport layout */
   @media (min-width: 1440px) {{
     .workspace {{
-      grid-template-columns: minmax(0, 1fr) 390px;
-      height: calc(100vh - 104px);
+      grid-template-columns: minmax(0, 1fr) 396px;
+      height: calc(100vh - 94px);
       min-height: 700px;
+    }}
+    body.toolbar-hidden .workspace {{
+      height: calc(100vh - 48px);
     }}
     .canvas-card {{ min-height: 0; height: 100%; }}
     .side-panel {{ height: 100%; min-height: 0; overflow: hidden; }}
-    #sideInspectorPanel {{ flex: 0 1 auto; max-height: 46%; }}
+    #sideInspectorPanel {{ flex: 0 1 auto; max-height: 48%; }}
     .side-panel.tab-guide #sideGuidePanel {{ flex: 0 1 56%; max-height: 58%; min-height: 180px; }}
     .side-panel.tab-guide #sideInspectorPanel {{ flex: 1 1 0; max-height: none; min-height: 160px; }}
     #sideChecklistPanel {{ flex: 1 1 0; min-height: 180px; }}
@@ -468,8 +487,11 @@ def generate_interactive_html(
     .workspace {{
       grid-template-columns: minmax(0, 1fr) 440px;
       gap: 16px;
-      padding: 12px 18px;
-      height: calc(100vh - 108px);
+      padding: 14px 20px;
+      height: calc(100vh - 98px);
+    }}
+    body.toolbar-hidden .workspace {{
+      height: calc(100vh - 50px);
     }}
     .view-tab {{ font-size: 13px; padding: 6px 14px; }}
     .wire-row {{ font-size: 12.5px; }}
@@ -481,7 +503,7 @@ def generate_interactive_html(
   .canvas-card {{
     background: var(--paper);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: var(--shadow);
     overflow: hidden;
     display: flex;
@@ -494,7 +516,7 @@ def generate_interactive_html(
     height: 100vh;
   }}
   .canvas-head {{
-    padding: 7px 14px;
+    padding: 8px 14px;
     background: var(--surface-alt);
     border-bottom: 1px solid var(--border);
     font-size: 11.5px;
@@ -503,7 +525,7 @@ def generate_interactive_html(
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
   }}
   .svg-stage {{
     position: relative;
@@ -566,11 +588,11 @@ def generate_interactive_html(
   }}
   @keyframes flow {{ to {{ stroke-dashoffset: -13; }} }}
 
-  .side-panel {{ display: flex; flex-direction: column; gap: 12px; min-height: 0; }}
+  .side-panel {{ display: flex; flex-direction: column; gap: 14px; min-height: 0; }}
   .panel {{
     background: var(--paper);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: var(--shadow);
     overflow: hidden;
     display: flex;
@@ -579,11 +601,12 @@ def generate_interactive_html(
   }}
   .panel-title {{
     flex: 0 0 auto;
-    padding: 9px 13px;
+    padding: 10px 14px;
     background: var(--surface-alt);
     border-bottom: 1px solid var(--border);
     font-weight: 700;
     font-size: 13px;
+    letter-spacing: 0.01em;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -593,73 +616,82 @@ def generate_interactive_html(
     min-height: 0;
     max-height: 360px;
     overflow-y: auto;
-    padding: 11px 13px;
+    padding: 13px 15px;
     font-size: 12.5px;
+    line-height: 1.55;
     scrollbar-width: thin;
-    scrollbar-color: #94a3b8 transparent;
+    scrollbar-color: #cbd5e1 transparent;
   }}
   .checklist-list,
   .side-guide-panel,
   .wk-guide-body {{
     scrollbar-width: thin;
-    scrollbar-color: #94a3b8 transparent;
+    scrollbar-color: #cbd5e1 transparent;
   }}
-  .kv {{ display: grid; grid-template-columns: 78px 1fr; gap: 3px 8px; font-size: 11.5px; margin: 7px 0; }}
-  .kv dt {{ color: var(--muted); }}
+  .kv {{ display: grid; grid-template-columns: 78px 1fr; gap: 4px 10px; font-size: 11.8px; margin: 8px 0; }}
+  .kv dt {{ color: var(--muted); font-weight: 600; }}
   .kv dd {{ margin: 0; font-family: var(--font-mono); word-break: break-word; }}
   .note-box {{
-    margin-top: 7px;
-    padding: 7px 9px;
-    border-radius: 7px;
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
     background: #fefce8;
     border: 1px solid #fde047;
-    font-size: 11.5px;
+    font-size: 11.8px;
     color: #713f12;
   }}
-  .pin-table {{ width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 7px; }}
-  .pin-table th, .pin-table td {{ border: 1px solid #e2e8f0; padding: 2px 5px; text-align: left; }}
-  .pin-table th {{ background: #f8fafc; }}
+  .pin-table {{ width: 100%; border-collapse: collapse; font-size: 10.8px; margin-top: 8px; }}
+  .pin-table th, .pin-table td {{ border: 1px solid #e2e8f0; padding: 3px 6px; text-align: left; }}
+  .pin-table th {{ background: #f8fafc; font-weight: 700; color: #334155; }}
   .rel-wire {{
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 10.5px;
-    padding: 2px 6px;
-    margin: 2px 3px 2px 0;
-    border-radius: 5px;
+    padding: 2px 7px;
+    margin: 2px 4px 2px 0;
+    border-radius: 6px;
     background: #f1f5f9;
     border: 1px solid #cbd5e1;
     cursor: pointer;
+    transition: all 0.12s ease;
   }}
-  .rel-wire:hover {{ background: var(--accent-soft); border-color: var(--accent); }}
+  .rel-wire:hover {{ background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }}
 
   .checklist-controls {{
-    padding: 9px 11px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }}
   .search-input {{
     width: 100%;
-    padding: 6px 9px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
     font-size: 12px;
     font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }}
+  .search-input:focus {{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
   }}
   .progress-wrap {{ height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
-  .progress-bar {{ height: 100%; width: 0%; background: linear-gradient(90deg, #0f6b7a, #16a34a); transition: width 0.2s ease; }}
-  .checklist-list {{ max-height: 410px; overflow-y: auto; padding: 5px; }}
+  .progress-bar {{ height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #16a34a); transition: width 0.2s ease; }}
+  .checklist-list {{ max-height: 410px; overflow-y: auto; padding: 6px 8px; }}
   .wire-row {{
     display: grid;
     grid-template-columns: 20px 44px 1fr;
-    gap: 6px;
+    gap: 7px;
     align-items: start;
-    padding: 5px 7px;
-    border-radius: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
     border: 1px solid transparent;
     cursor: pointer;
     font-size: 11.5px;
+    transition: background 0.12s ease, border-color 0.12s ease;
   }}
   .wire-row:hover {{ background: var(--surface-alt); border-color: var(--border); }}
   .wire-row.active {{ background: var(--accent-soft); border-color: var(--accent); }}
@@ -692,18 +724,18 @@ def generate_interactive_html(
 </head>
 <body>
 <header>
-  <div>
-    <h1>{meta['project']} — 工程原理與接線圖（盒 B）</h1>
-    <div class="sub">SSOT: hardware/wiring.yaml (rev {meta['revision']} · sha256:{sha[:12]}) · 風格參考：手繪清晰分層原理圖</div>
+  <div class="header-brand">
+    <h1>{meta['project']} — 互動式工程手冊（盒 B）</h1>
+    <div class="sub">SSOT rev {meta['revision']} · sha256:{sha[:12]}</div>
   </div>
   <div class="header-badges">
-    <span class="badge">自動生成（切勿手改）</span>
-    <span class="badge">單一 DDR-15G-5 + 板載 3.3V</span>
+    <span class="badge">SSOT 自動生成</span>
+    <span class="badge">DDR-15G-5 + 3.3V 共地</span>
     <span class="badge">補水 NO / 循環 NC</span>
   </div>
 </header>
 
-<div class="toolbar">
+<div class="toolbar" id="mainToolbar">
   <div class="btn-group" id="layerFilters"></div>
   <div class="btn-group">
     <button type="button" id="btnZoomOut">－ 縮小</button>
@@ -1529,6 +1561,10 @@ switchViewTab = function(tab) {{
   const sideGd = document.getElementById("sideGuidePanel");
   const sidePanelEl = document.querySelector(".side-panel");
   const workspaceEl = document.querySelector(".workspace");
+  const mainTb = document.getElementById("mainToolbar");
+  const showToolbar = (tab === "2d" || tab === "3d");
+  if (mainTb) mainTb.classList.toggle("hidden-tab", !showToolbar);
+  document.body.classList.toggle("toolbar-hidden", !showToolbar);
   if (workspaceEl) {{
     workspaceEl.classList.toggle("tab-bom", tab === "bom");
   }}

@@ -421,7 +421,7 @@ WOKWI_TAB_HTML = r"""
         <div class="wk-term" id="wkTerm"></div>
         <div class="wk-cli-note">
           <span>註：上方畫布為離線互動模擬（零延遲、與 <code>wokwi/diagram.json</code> 同源）。</span>
-          <span>真實 Xtensa 驗證指令：<code>C:\Users\User\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code></span>
+          <span>真實 Xtensa 驗證指令：<code>%USERPROFILE%\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code></span>
         </div>
       </div>
     </div>
