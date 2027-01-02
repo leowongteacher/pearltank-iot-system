@@ -38,6 +38,13 @@ SAFETY_TAB_CSS = """
     border-radius: 10px;
     padding: 14px 18px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .safety-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .safety-card h2 {
     margin: 0 0 8px;
@@ -165,6 +172,20 @@ SAFETY_TAB_CSS = """
     background: #bae6fd;
     border-color: #0284c7;
   }
+  @media (max-width: 1120px) {
+    .stage-safety { padding: 14px 14px 24px; }
+  }
+  @media (max-width: 640px) {
+    .stage-safety { padding: 10px 10px 20px; }
+    .safety-card { padding: 12px 13px; border-radius: 9px; }
+    .safety-card h2 { font-size: 14px; line-height: 1.4; }
+    .alert-warn { font-size: 11.8px; line-height: 1.5; padding: 9px 11px; }
+    .safety-table { min-width: 520px; font-size: 11.2px; }
+    .guide-cta-card { padding: 12px 13px; border-radius: 10px; }
+    .guide-cta-head h2 { font-size: 14.5px; line-height: 1.4; }
+    .guide-cta-main-btn { width: 100%; justify-content: center; font-size: 12.8px; }
+    .guide-cta-steps { grid-template-columns: 1fr; }
+  }
 """
 
 SAFETY_TAB_HTML = """
@@ -181,6 +202,7 @@ SAFETY_TAB_HTML = """
             2. <strong>ESP32-S3 v1.1 <code>GPIO38</code>（已確實）：</strong>內連板載 WS2812 RGB LED，韌體<strong>嚴禁呼叫 <code>neopixelWrite</code> / <code>rgbLedWrite</code> / <code>FastLED</code></strong>，以免干擾主循環泵繼電器 <code>IN2</code>。
           </div>
 
+          <div class="safety-table-wrap">
           <table class="safety-table">
             <thead>
               <tr>
@@ -241,6 +263,7 @@ SAFETY_TAB_HTML = """
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="guide-cta-card">
@@ -264,6 +287,7 @@ SAFETY_TAB_HTML = """
         <div class="safety-card">
           <h2>三、為何 Wokwi 模擬器只有部分元件？38/38 全覆蓋四層驗證架構</h2>
           <p>業界正規硬體工程不會只靠單一模擬器（像 Wokwi 這類教學模擬器本身不包含工業火牛、導軌保險絲、RS485 ORP 探頭或實體防水水泵）。本專案已改用 <strong>4 層互補驗證</strong>，確保 <strong>38 個元件與 73 條連線 100% 受控</strong>：</p>
+          <div class="safety-table-wrap">
           <table class="safety-table">
             <thead>
               <tr>
@@ -300,6 +324,7 @@ SAFETY_TAB_HTML = """
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="safety-card">

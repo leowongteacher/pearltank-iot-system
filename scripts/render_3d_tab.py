@@ -348,6 +348,76 @@ THREE_TAB_CSS = """
     .hud-3d-tip { display: none; }
     .hud-3d-lab { left: 10px; right: 10px; justify-content: center; }
   }
+  @media (max-width: 1120px) {
+    .stage-3d { min-height: 460px; height: 62vh; max-height: 680px; }
+    .hud-3d { top: 8px; left: 8px; right: 8px; gap: 5px; }
+    .hud-3d-group button, .hud-3d-lab button { min-height: 30px; }
+  }
+  @media (max-width: 640px) {
+    .view-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+    }
+    .view-tabs::-webkit-scrollbar { display: none; }
+    .view-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+    .stage-3d { min-height: 360px; height: 56vh; max-height: 520px; }
+    .hud-3d {
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .hud-3d-group {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .hud-3d-group::-webkit-scrollbar { display: none; }
+    .hud-3d-group button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 10.5px;
+      padding: 4px 7px;
+      min-height: 28px;
+    }
+    .hud-3d-lab {
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .hud-3d-lab::-webkit-scrollbar { display: none; }
+    .hud-3d-lab .lab-title { flex: 0 0 auto; white-space: nowrap; }
+    .hud-3d-lab button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 10.5px;
+      padding: 4px 7px;
+      min-height: 28px;
+    }
+    .callout-3d { max-width: min(230px, calc(100vw - 28px)); }
+    .fault-banner-3d { top: 82px; padding: 8px 10px; font-size: 11px; width: calc(100% - 16px); }
+  }
   /* ── Clean 3D View: tour/modal moved to Tab 5 ── */
 """
 
@@ -2971,7 +3041,9 @@ function init3DViewer() {
   function resize() {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 640;
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = aspect < 1 ? Math.min(58, 38 / Math.max(0.65, aspect)) : 38;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     updateCalloutAndArrows();

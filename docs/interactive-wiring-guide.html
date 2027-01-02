@@ -75,15 +75,198 @@
     color: #e2e8f0;
   }
 
+  /* Primary Top Navigation Bar (above toolbar, impossible to miss) */
+  .primary-nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .primary-nav .view-tabs {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .primary-nav .view-tab {
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .primary-nav .view-tab:hover {
+    background: #f0fdfa;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .primary-nav .view-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+  }
+  .tab-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #0f172a;
+    flex: 0 0 auto;
+  }
+  .primary-nav .view-tab.active .tab-step {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+  .nav-help-btn {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .nav-help-btn:hover {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  /* Beginner Onboarding Flow Strip */
+  .onboarding-bar {
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border-bottom: 1px solid #bae6fd;
+    padding: 10px 18px;
+  }
+  .onboarding-bar.collapsed { display: none; }
+  .onboarding-inner {
+    max-width: 2520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .onboarding-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .onboarding-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .onboarding-title span {
+    font-weight: 500;
+    color: #334155;
+    margin-left: 6px;
+  }
+  .onboarding-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .onboarding-start-btn {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 7px;
+  }
+  .onboarding-start-btn:hover { background: #0369a1; border-color: #0369a1; color: #fff; }
+  .onboarding-close-btn {
+    background: #fff;
+    border-color: #cbd5e1;
+    color: #475569;
+    font-size: 11.2px;
+    padding: 4px 9px;
+    border-radius: 7px;
+  }
+  .onboarding-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ob-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    min-width: 0;
+  }
+  .ob-step:hover {
+    border-color: var(--accent);
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+  }
+  .ob-step strong {
+    font-size: 11.4px;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .ob-step small {
+    font-size: 10.2px;
+    color: #475569;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
   .toolbar {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(248, 250, 252, 0.96);
     border-bottom: 1px solid var(--border);
-    padding: 7px 18px;
+    padding: 6px 18px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
+  }
+  .toolbar-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    margin-right: 4px;
+    white-space: nowrap;
   }
   .toolbar.hidden-tab {
     display: none;
@@ -120,11 +303,17 @@
   @media (min-width: 1440px) {
     .workspace {
       grid-template-columns: minmax(0, 1fr) 396px;
-      height: calc(100vh - 94px);
-      min-height: 700px;
+      height: calc(100vh - 150px);
+      min-height: 620px;
     }
     body.toolbar-hidden .workspace {
-      height: calc(100vh - 48px);
+      height: calc(100vh - 102px);
+    }
+    body.onboarding-collapsed .workspace {
+      height: calc(100vh - 144px);
+    }
+    body.onboarding-collapsed.toolbar-hidden .workspace {
+      height: calc(100vh - 96px);
     }
     .canvas-card { min-height: 0; height: 100%; }
     .side-panel { height: 100%; min-height: 0; overflow: hidden; }
@@ -149,9 +338,6 @@
     }
     .view-tab { font-size: 13px; padding: 6px 14px; }
     .wire-row { font-size: 12.5px; }
-  }
-  @media (max-width: 1120px) {
-    .workspace { grid-template-columns: 1fr; }
   }
 
   .canvas-card {
@@ -191,6 +377,9 @@
     justify-content: center;
     padding: 8px;
     cursor: default;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .svg-stage.panning { cursor: grabbing !important; }
   svg#diagram {
@@ -202,6 +391,8 @@
     border: 1px solid #cbd5e1;
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
   }
   .hud-2d-tip {
     position: absolute;
@@ -369,6 +560,69 @@
     color: var(--muted);
     padding: 8px 14px 18px;
   }
+  @media (max-width: 1120px) {
+    .primary-nav { padding: 7px 12px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .primary-nav::-webkit-scrollbar { display: none; }
+    .primary-nav .view-tabs { flex-wrap: nowrap; flex-shrink: 0; }
+    .onboarding-bar { padding: 9px 12px; }
+    .onboarding-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .workspace {
+      grid-template-columns: 1fr;
+      padding: 10px 12px;
+      gap: 12px;
+    }
+    .canvas-card { min-height: 0; }
+    .svg-stage { flex: 0 0 auto; min-height: 420px; height: 56vh; max-height: 620px; }
+    .inspector-body { max-height: 320px; }
+    .checklist-list { max-height: 360px; }
+  }
+  @media (max-width: 640px) {
+    header { padding: 8px 12px; gap: 6px; }
+    header h1 { font-size: 13.8px; line-height: 1.3; }
+    header .sub { font-size: 10px; }
+    .header-badges { gap: 4px; }
+    .badge { font-size: 9.8px; padding: 1.5px 7px; }
+    .primary-nav { padding: 6px 8px; gap: 6px; }
+    .primary-nav .view-tab { padding: 6px 10px; font-size: 11.6px; border-radius: 8px; }
+    .tab-step { width: 16px; height: 16px; font-size: 9.8px; }
+    .nav-help-btn { font-size: 10.8px; padding: 5px 9px; }
+    .onboarding-bar { padding: 8px 10px; }
+    .onboarding-title { font-size: 11.8px; }
+    .onboarding-title span { display: block; margin: 2px 0 0; font-size: 10.8px; }
+    .onboarding-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .ob-step { padding: 6px 8px; }
+    .ob-step strong { font-size: 11px; }
+    .ob-step small { font-size: 9.8px; }
+    .toolbar {
+      padding: 6px 10px;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .toolbar::-webkit-scrollbar { display: none; }
+    .toolbar .btn-group { flex-wrap: nowrap; flex-shrink: 0; }
+    button { min-height: 32px; font-size: 11.5px; padding: 5px 9px; white-space: nowrap; }
+    .workspace { padding: 8px; gap: 10px; }
+    .canvas-card { border-radius: 10px; min-height: 0; }
+    .canvas-head {
+      padding: 6px 10px;
+      gap: 4px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #statusSummary { font-size: 10.5px; padding: 0 2px; }
+    .svg-stage { flex: 0 0 auto; min-height: 290px; height: 48vh; max-height: 420px; padding: 4px; }
+    .hud-2d-tip { display: none; }
+    .panel { border-radius: 10px; }
+    .panel-title { padding: 8px 12px; font-size: 12.5px; }
+    .inspector-body { padding: 10px 12px; max-height: 280px; }
+    .checklist-list { max-height: 320px; }
+    .kv { grid-template-columns: 70px 1fr; font-size: 11.4px; }
+    footer { font-size: 10.2px; padding: 6px 10px 14px; }
+  }
 
   /* ---- Tab 0: Purchasing List (BOM) ---- */
   .workspace.tab-bom {
@@ -398,6 +652,29 @@
   }
   @media (max-width: 1120px) {
     .bom-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bom-stage { padding: 12px 14px 22px; }
+  }
+  @media (max-width: 640px) {
+    .bom-stage { padding: 10px 10px 20px; }
+    .bom-kpi-grid { grid-template-columns: 1fr; gap: 8px; }
+    .bom-kpi-card { padding: 10px 12px; border-radius: 10px; }
+    .bom-kpi-val { font-size: 19px; }
+    .bom-banner { padding: 8px 10px; font-size: 11px; }
+    .bom-toolbar { padding: 9px 10px; gap: 7px; border-radius: 10px; }
+    .bom-search { min-width: 0; width: 100%; flex: 1 1 100%; font-size: 14px; }
+    .bom-filter-group {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .bom-filter-group::-webkit-scrollbar { display: none; }
+    .bom-filter-label { flex: 0 0 auto; white-space: nowrap; }
+    .bom-pill-btn { flex: 0 0 auto; white-space: nowrap; min-height: 30px; }
+    .bom-meta-bar { font-size: 10.8px; }
+    .bom-table-wrap { border-radius: 10px; }
   }
   .bom-kpi-card {
     background: #ffffff;
@@ -575,8 +852,106 @@
     overflow-x: visible;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.04);
   }
-  @media (max-width: 1180px) {
-    .bom-table-wrap { overflow-x: auto; }
+  @media (max-width: 1360px) and (min-width: 769px) {
+    .bom-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.bom-table { min-width: 1200px; }
+  }
+  @media (max-width: 768px) {
+    .bom-table-wrap {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow-x: visible;
+    }
+    table.bom-table,
+    table.bom-table tbody,
+    table.bom-table tfoot {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    table.bom-table thead { display: none; }
+    table.bom-table tbody tr {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      grid-template-areas:
+        "cb id box status"
+        "name name name name"
+        "spec spec spec spec"
+        "shop shop qty total"
+        "act act act act";
+      gap: 6px 8px;
+      align-items: center;
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+    table.bom-table tbody tr.bom-row-hk {
+      background: #f0f9ff !important;
+      border-left: 4px solid #0284c7;
+    }
+    table.bom-table tbody tr.bom-row-hk td:first-child { box-shadow: none; }
+    table.bom-table tbody tr td {
+      display: block;
+      border: none;
+      padding: 0;
+      text-align: left !important;
+      white-space: normal;
+      min-width: 0;
+    }
+    table.bom-table tbody td:nth-child(1) { grid-area: cb; }
+    table.bom-table tbody td:nth-child(2) { grid-area: id; }
+    table.bom-table tbody td:nth-child(3) { grid-area: box; }
+    table.bom-table tbody td:nth-child(4) { grid-area: name; padding-top: 2px; }
+    table.bom-table tbody td:nth-child(5) { grid-area: spec; }
+    table.bom-table tbody td:nth-child(6) { grid-area: shop; }
+    table.bom-table tbody td:nth-child(7) { grid-area: qty; text-align: right !important; font-size: 11px; color: #475569; }
+    table.bom-table tbody td:nth-child(8) { display: none; }
+    table.bom-table tbody td:nth-child(9) { grid-area: total; text-align: right !important; font-size: 13px; color: #0f172a; }
+    table.bom-table tbody td:nth-child(10) { grid-area: status; justify-self: end; }
+    table.bom-table tbody td:nth-child(11) {
+      grid-area: act;
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .bom-actions-cell {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .bom-kw-preview { flex: 1 1 100%; }
+    table.bom-table tfoot tr {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 10px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+    }
+    table.bom-table tfoot tr.bom-grand-row {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #0f766e;
+    }
+    table.bom-table tfoot td {
+      display: inline-block;
+      border: none;
+      padding: 0;
+      background: transparent !important;
+      text-align: left !important;
+      border-radius: 0 !important;
+    }
+    table.bom-table tfoot td.num { margin-left: auto; font-size: 13.5px; }
+    table.bom-table tfoot td:last-child { flex: 1 1 100%; font-size: 10.5px; opacity: 0.85; }
+    .bom-empty { display: block; width: 100%; text-align: center !important; padding: 20px 10px !important; }
   }
   table.bom-table {
     width: 100%;
@@ -713,6 +1088,9 @@
     display: block;
     padding: 1px 0;
     line-height: 1.42;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .bom-note-details summary::-webkit-details-marker { display: none; }
   .bom-note-details summary::before {
@@ -1164,6 +1542,76 @@
     .hud-3d-tip { display: none; }
     .hud-3d-lab { left: 10px; right: 10px; justify-content: center; }
   }
+  @media (max-width: 1120px) {
+    .stage-3d { min-height: 460px; height: 62vh; max-height: 680px; }
+    .hud-3d { top: 8px; left: 8px; right: 8px; gap: 5px; }
+    .hud-3d-group button, .hud-3d-lab button { min-height: 30px; }
+  }
+  @media (max-width: 640px) {
+    .view-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+    }
+    .view-tabs::-webkit-scrollbar { display: none; }
+    .view-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+    .stage-3d { min-height: 360px; height: 56vh; max-height: 520px; }
+    .hud-3d {
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .hud-3d-group {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .hud-3d-group::-webkit-scrollbar { display: none; }
+    .hud-3d-group button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 10.5px;
+      padding: 4px 7px;
+      min-height: 28px;
+    }
+    .hud-3d-lab {
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .hud-3d-lab::-webkit-scrollbar { display: none; }
+    .hud-3d-lab .lab-title { flex: 0 0 auto; white-space: nowrap; }
+    .hud-3d-lab button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 10.5px;
+      padding: 4px 7px;
+      min-height: 28px;
+    }
+    .callout-3d { max-width: min(230px, calc(100vw - 28px)); }
+    .fault-banner-3d { top: 82px; padding: 8px 10px; font-size: 11px; width: calc(100% - 16px); }
+  }
   /* ── Clean 3D View: tour/modal moved to Tab 5 ── */
 
 
@@ -1191,6 +1639,13 @@
     border-radius: 10px;
     padding: 14px 18px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .safety-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .safety-card h2 {
     margin: 0 0 8px;
@@ -1317,6 +1772,20 @@
   .guide-cta-step-btn:hover {
     background: #bae6fd;
     border-color: #0284c7;
+  }
+  @media (max-width: 1120px) {
+    .stage-safety { padding: 14px 14px 24px; }
+  }
+  @media (max-width: 640px) {
+    .stage-safety { padding: 10px 10px 20px; }
+    .safety-card { padding: 12px 13px; border-radius: 9px; }
+    .safety-card h2 { font-size: 14px; line-height: 1.4; }
+    .alert-warn { font-size: 11.8px; line-height: 1.5; padding: 9px 11px; }
+    .safety-table { min-width: 520px; font-size: 11.2px; }
+    .guide-cta-card { padding: 12px 13px; border-radius: 10px; }
+    .guide-cta-head h2 { font-size: 14.5px; line-height: 1.4; }
+    .guide-cta-main-btn { width: 100%; justify-content: center; font-size: 12.8px; }
+    .guide-cta-steps { grid-template-columns: 1fr; }
   }
 
 
@@ -1519,14 +1988,31 @@
   .wk-term .t-live { color: #38bdf8; }
   .wk-term .t-dim  { color: #64748b; }
   .wk-cli-note {
-    font-size: 10.5px;
+    font-size: 10.6px;
     color: #94a3b8;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 6px;
   }
   .wk-cli-note code { color: #bae6fd; font-family: var(--font-mono); }
+  .wk-cli-details summary {
+    cursor: pointer;
+    color: #7dd3fc;
+    font-weight: 600;
+    list-style: none;
+  }
+  .wk-cli-details summary::-webkit-details-marker { display: none; }
+  .wk-cli-details code {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    word-break: break-all;
+  }
   .side-wokwi-panel {
     display: none;
     flex: 1 1 0;
@@ -1564,6 +2050,24 @@
   }
   @media (min-width: 1440px) {
     .side-wokwi-panel .wk-guide-body { max-height: none; }
+  }
+  @media (max-width: 1120px) {
+    .stage-wokwi { min-height: 0; }
+    .wk-canvas-wrap { min-height: 320px; height: 48vh; max-height: 480px; }
+    .side-wokwi-panel { overflow: visible; }
+    .side-wokwi-panel > .panel:first-child { max-height: none; }
+  }
+  @media (max-width: 640px) {
+    .wk-topbar { padding: 6px 10px; gap: 6px; }
+    .wk-brand { font-size: 12.5px; gap: 6px; }
+    .wk-clock { font-size: 11.5px; padding: 3px 8px; }
+    .wk-canvas-wrap { min-height: 250px; height: 42vh; max-height: 360px; }
+    .wk-canvas-hint { display: none; }
+    .wk-tune-bar { padding: 7px 10px; gap: 8px; font-size: 11px; }
+    .wk-slider-item { flex: 1 1 100%; justify-content: space-between; }
+    .wk-slider-item input[type="range"] { flex: 1; width: auto; max-width: 165px; }
+    .wk-dock { padding: 8px 10px 10px; max-height: none; }
+    .wk-term { height: 140px; font-size: 10.5px; }
   }
   .wk-guide-prog {
     font-family: var(--font-mono);
@@ -1770,6 +2274,46 @@
   }
   @media (max-width: 1280px) {
     .guide-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1120px) {
+    .stage-guide { height: auto; overflow-y: auto; padding: 10px; }
+    .guide-main-grid { overflow: visible; }
+    .guide-stepper { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .guide-stage-3d { min-height: 380px; height: 52vh; max-height: 560px; }
+    .side-guide-panel { max-height: none; overflow-y: visible; }
+  }
+  @media (max-width: 640px) {
+    .stage-guide { padding: 8px; }
+    .guide-hero { padding: 8px 10px; gap: 6px; border-radius: 10px; }
+    .guide-hero-title h2 { font-size: 13.8px; }
+    .guide-hero-title p { font-size: 10.6px; }
+    .guide-stepper {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px;
+      padding-bottom: 3px;
+    }
+    .guide-stepper::-webkit-scrollbar { display: none; }
+    .guide-step-chip { flex: 0 0 112px; padding: 6px 8px; }
+    .guide-card { padding: 8px 10px; border-radius: 10px; }
+    .guide-visual-head { gap: 5px; }
+    .guide-visual-head h3 { font-size: 12px; }
+    .guide-cam-btns {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .guide-cam-btns::-webkit-scrollbar { display: none; }
+    .guide-cam-btn { flex: 0 0 auto; white-space: nowrap; min-height: 30px; font-size: 10.8px; }
+    .guide-stage-3d { min-height: 300px; height: 48vh; max-height: 430px; }
+    .guide-3d-hud { display: none; }
+    .guide-3d-badge { font-size: 10px; padding: 3px 8px; max-width: calc(100% - 16px); }
+    .guide-caption { font-size: 11px; padding: 6px 8px; }
   }
   .guide-step-chip {
     display: flex;
@@ -2022,8 +2566,40 @@
   </div>
 </header>
 
+<nav class="primary-nav" aria-label="主要功能分頁">
+  <div class="view-tabs" role="tablist">
+    <button type="button" class="view-tab" data-tab="bom" role="tab"><span class="tab-step">1</span>採購清單</button>
+    <button type="button" class="view-tab active" data-tab="2d" role="tab"><span class="tab-step">2</span>2D 原理圖</button>
+    <button type="button" class="view-tab" data-tab="3d" role="tab"><span class="tab-step">3</span>3D 裝箱圖</button>
+    <button type="button" class="view-tab" data-tab="safety" role="tab"><span class="tab-step">4</span>安全核對</button>
+    <button type="button" class="view-tab" data-tab="guide" role="tab"><span class="tab-step">5</span>施工導覽</button>
+    <button type="button" class="view-tab" data-tab="wokwi" role="tab"><span class="tab-step">6</span>模擬測試</button>
+  </div>
+  <button type="button" class="nav-help-btn" id="btnToggleOnboarding">？新手導覽</button>
+</nav>
+
+<section class="onboarding-bar" id="onboardingBar" aria-label="新手 6 步導覽">
+  <div class="onboarding-inner">
+    <div class="onboarding-head">
+      <div class="onboarding-title">👋 第一次使用？<span>照著 1 → 6 順序看最快上手，點擊任一步即可切換：</span></div>
+      <div class="onboarding-actions">
+        <button type="button" class="onboarding-start-btn" id="btnObStart">由第 1 步開始 →</button>
+        <button type="button" class="onboarding-close-btn" id="btnObClose">收起導覽</button>
+      </div>
+    </div>
+    <div class="onboarding-steps">
+      <button type="button" class="ob-step" data-ob-tab="bom"><strong>1. 採購清單 (BOM)</strong><small>核對買咩零件、價錢與收貨勾選</small></button>
+      <button type="button" class="ob-step" data-ob-tab="2d"><strong>2. 2D 原理圖</strong><small>看懂電源與訊號點樣接線</small></button>
+      <button type="button" class="ob-step" data-ob-tab="3d"><strong>3. 3D 裝箱圖</strong><small>對照控制箱內實物擺位與走線</small></button>
+      <button type="button" class="ob-step" data-ob-tab="safety"><strong>4. 安全核對</strong><small>上電前必讀：電阻、分壓與量電 SOP</small></button>
+      <button type="button" class="ob-step" data-ob-tab="guide"><strong>5. 施工導覽</strong><small>跟住圖解步驟逐件裝箱驗收</small></button>
+      <button type="button" class="ob-step" data-ob-tab="wokwi"><strong>6. 模擬測試</strong><small>無硬體都可試開關與斷電保護</small></button>
+    </div>
+  </div>
+</section>
+
 <div class="toolbar" id="mainToolbar">
-  <div class="btn-group" id="layerFilters"></div>
+  <div class="btn-group" id="layerFilters"><span class="toolbar-label">圖層篩選：</span></div>
   <div class="btn-group">
     <button type="button" id="btnZoomOut">－ 縮小</button>
     <button type="button" id="btnZoomReset">100%</button>
@@ -2036,14 +2612,7 @@
 <main class="workspace">
   <section class="canvas-card" id="canvasCard">
     <div class="canvas-head">
-      <div class="view-tabs">
-        <button type="button" class="view-tab" data-tab="bom">🛒 採購清單 (BOM)</button>
-        <button type="button" class="view-tab active" data-tab="2d">📐 2D 工程原理圖</button>
-        <button type="button" class="view-tab" data-tab="3d">📦 3D 實體裝箱接線圖（Three.js）</button>
-        <button type="button" class="view-tab" data-tab="safety">🛡️ 電阻、保護與安全指南</button>
-        <button type="button" class="view-tab" data-tab="wokwi">⚡ Wokwi 模擬與終端機</button>
-        <button type="button" class="view-tab" data-tab="guide">🔧 互動施工導覽</button>
-      </div>
+      <span id="currentTabLabel" style="font-weight:700;color:#0f172a;font-size:12px">📐 2D 工程原理圖 · 點選零件或電線查看說明</span>
       <span id="statusSummary"></span>
     </div>
     <div class="bom-stage" id="stageBom">
@@ -2124,7 +2693,7 @@
 
     <div class="svg-stage" id="svgStage">
       <svg id="diagram" viewBox="0 0 1620 900" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="hud-2d-tip">操作：<strong>左鍵點擊選取</strong> · <strong>滾輪中鍵／右鍵拖曳平移</strong> · <strong>滾輪游標縮放</strong> · 中鍵雙擊重置</div>
+      <div class="hud-2d-tip">操作：<strong>左鍵／點一下選取</strong> · <strong>中鍵／右鍵／單指拖曳平移</strong> · <strong>滾輪／雙指捏合縮放</strong> · 中鍵雙擊重置</div>
     </div>
 
     <div class="stage-3d" id="stage3d">
@@ -2184,6 +2753,7 @@
             2. <strong>ESP32-S3 v1.1 <code>GPIO38</code>（已確實）：</strong>內連板載 WS2812 RGB LED，韌體<strong>嚴禁呼叫 <code>neopixelWrite</code> / <code>rgbLedWrite</code> / <code>FastLED</code></strong>，以免干擾主循環泵繼電器 <code>IN2</code>。
           </div>
 
+          <div class="safety-table-wrap">
           <table class="safety-table">
             <thead>
               <tr>
@@ -2244,6 +2814,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="guide-cta-card">
@@ -2267,6 +2838,7 @@
         <div class="safety-card">
           <h2>三、為何 Wokwi 模擬器只有部分元件？38/38 全覆蓋四層驗證架構</h2>
           <p>業界正規硬體工程不會只靠單一模擬器（像 Wokwi 這類教學模擬器本身不包含工業火牛、導軌保險絲、RS485 ORP 探頭或實體防水水泵）。本專案已改用 <strong>4 層互補驗證</strong>，確保 <strong>38 個元件與 73 條連線 100% 受控</strong>：</p>
+          <div class="safety-table-wrap">
           <table class="safety-table">
             <thead>
               <tr>
@@ -2303,6 +2875,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="safety-card">
@@ -2326,7 +2899,7 @@
       <div class="wk-topbar">
         <div class="wk-brand">
           <span class="wk-logo">WOKWi</span>
-          <span>Simulator（手繪排版：ESP32-S3 置中）</span>
+          <span>互動模擬器（ESP32-S3 置中）</span>
         </div>
         <div class="wk-sim-btns">
           <button type="button" class="wk-circle-btn green" id="wkBtnRestart" title="重啟模擬與開機自檢">⟳</button>
@@ -2346,7 +2919,7 @@
 
       <div class="wk-canvas-wrap">
         <svg id="wkCanvasSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="wk-canvas-hint">CAD 操作：滾輪以游標為中心縮放 · 右鍵／中鍵拖曳平移 · 左鍵點擊開關互動 · 雙擊空白處重置視角（讀取 <code>wokwi/diagram.json</code>）</div>
+        <div class="wk-canvas-hint">滾輪縮放 · 右鍵／中鍵平移 · 點擊開關互動 · 雙擊重置</div>
       </div>
 
       <div class="wk-tune-bar">
@@ -2377,8 +2950,11 @@
         </div>
         <div class="wk-term" id="wkTerm"></div>
         <div class="wk-cli-note">
-          <span>註：上方畫布為離線互動模擬（零延遲、與 <code>wokwi/diagram.json</code> 同源）。</span>
-          <span>真實 Xtensa 驗證指令：<code>%USERPROFILE%\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code></span>
+          <span>離線互動模擬（與 <code>wokwi/diagram.json</code> 同源）。</span>
+          <details class="wk-cli-details">
+            <summary>進階：本機 CLI 指令 ▾</summary>
+            <code>%USERPROFILE%\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code>
+          </details>
         </div>
       </div>
     </div>
@@ -2449,27 +3025,26 @@
     <div class="side-wokwi-panel" id="sideWokwiPanel">
       <section class="panel">
         <div class="panel-title">
-          <span>✅ Wokwi 可 Double-Check 甚麼？</span>
-          <span style="font-size:10.5px;color:#0f6b7a;font-family:var(--font-mono)">6 大範圍</span>
+          <span>✅ 模擬重點（5 項）</span>
+          <span style="font-size:10.5px;color:#0f6b7a;font-family:var(--font-mono)">快覽</span>
         </div>
         <div class="wk-guide-body">
           <ul class="wk-guide-list">
-            <li><strong>腳位與禁區衝突：</strong>確認無誤用 PSRAM 腳位（<code>GPIO35–37</code>）或 I²C（<code>GPIO8/9</code>）位址衝突。</li>
-            <li><strong>繼電器安全極性：</strong>驗證補水泵接 <code>NO1</code>（斷電停泵防淹水）、循環泵接 <code>NC2</code>（斷電續轉防缺氧）。</li>
-            <li><strong>開機與斷電 Fail-Safe：</strong>確認開機瞬間與 ESP32 斷電時兩路泵浦皆符合生物安全紅線。</li>
-            <li><strong>保護與急停連動：</strong>測試 <code>24V/12V Fuse</code> 與 <code>LA38</code> 急停是否確實切斷受保護迴路。</li>
-            <li><strong>分壓與水位邏輯：</strong>驗證 pH 原始 0–5V 經 <code>10k+10k</code> 分壓後 ≤2.50V 及 <code>A02YYUW</code> 水位讀數。</li>
-            <li><strong>韌體回歸斷言：</strong>搭配 <code>wokwi-cli</code> 跑真實 Xtensa 編譯檔與 <code>test_scenario.yaml</code> 6/6 檢查。</li>
+            <li><strong>腳位安全：</strong>避開 <code>GPIO35–37</code> 與 I²C 位址衝突。</li>
+            <li><strong>水泵極性：</strong>補水 <code>NO1</code>（斷電停）、循環 <code>NC2</code>（斷電轉）。</li>
+            <li><strong>保護連動：</strong>測試 <code>24V/12V Fuse</code> 與 <code>LA38</code> 急停。</li>
+            <li><strong>pH 分壓：</strong>確認原始 0–5V 降壓後 ≤ <code>2.50V</code>。</li>
+            <li><strong>水位感測：</strong>拖曳滑桿確認終端機數值即時更新。</li>
           </ul>
           <div class="wk-guide-warn">
-            ⚠️ <strong>無法替代實機檢查：</strong>220V 市電 / 30mA RCD、IP65 防水與 U 型滴水彎、線徑溫升、<code>1N5408</code> 突波、真實水質電位與 RS485 實體 TX/RX 極性（上電前仍須依 <strong>Tab 3</strong> 萬用表實測）。
+            ⚠️ <strong>仍須實機量電：</strong>市電 RCD、防水滴水彎、二極管方向及 RS485 極性，請依 <strong>「4. 安全核對」</strong> 實測。
           </div>
         </div>
       </section>
 
       <section class="panel">
         <div class="panel-title">
-          <span>🧪 Step-by-Step 檢查指南</span>
+          <span>🧪 建議測試步驟</span>
           <div style="display:flex;align-items:center;gap:6px">
             <span class="wk-guide-prog" id="wkGuideProg">0 / 8 已檢查</span>
             <button type="button" id="wkGuideReset" style="padding:2px 7px;font-size:11px">重設</button>
@@ -2477,14 +3052,14 @@
         </div>
         <div class="wk-guide-body">
           <div class="wk-check-list" id="wkCheckList">
-            <div class="wk-check-item"><input type="checkbox" id="wkChk1" data-wk-chk="1"><div class="wk-check-content"><label class="wk-check-label" for="wkChk1"><strong>Step 1 開機綠燈：</strong>按<span class="wk-loc-tag">上方列</span>綠色「⟳」重啟自檢，確認 6 枚徽章全綠。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkBtnRestart">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="1">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk2" data-wk-chk="2"><div class="wk-check-content"><label class="wk-check-label" for="wkChk2"><strong>Step 2 補水泵（K1 / NO1）：</strong>按<span class="wk-loc-tag">上方列</span>「K1 補水 OFF」→ ON 確認補水燈亮，再按回 OFF 停泵。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="2">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk3" data-wk-chk="3"><div class="wk-check-content"><label class="wk-check-label" for="wkChk3"><strong>Step 3 循環泵（K2 / NC2）：</strong>按<span class="wk-loc-tag">上方列</span>「K2 停循環 OFF」→ ON 確認循環燈滅，再按回 OFF 續轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK2">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="3">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk4" data-wk-chk="4"><div class="wk-check-content"><label class="wk-check-label" for="wkChk4"><strong>Step 4 斷電 Fail-Safe（必測）：</strong>先開<span class="wk-loc-tag">上方列</span> <code>K1</code> 與 <code>K2</code> 再按「⚡ 模擬斷電」→ <strong>NO1 停泵、NC2 續轉</strong>！</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1,wkK2,wkPowerBtn">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="4">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk5" data-wk-chk="5"><div class="wk-check-content"><label class="wk-check-label" for="wkChk5"><strong>Step 5 保險絲與急停：</strong>點<span class="wk-loc-tag">下方列</span> <code>24V Fuse</code>（只關燈）、<code>12V Fuse</code>（ESP32＋Sensor 斷電、NO1 停、NC2 續轉）與 <code>LA38</code>（只停補水）。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkFuse24,wkFuse12,wkEstop">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="5">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk6" data-wk-chk="6"><div class="wk-check-content"><label class="wk-check-label" for="wkChk6"><strong>Step 6 pH 2:1 分壓：</strong>拖曳<span class="wk-loc-tag">下方列</span>「pH 原始」至 <code>5.00V</code>，確認分壓徽章 ≤ <code>2.50V</code>（安全 ≤3.3V）。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkPhWrap,wkB_ph">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="6">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk7" data-wk-chk="7"><div class="wk-check-content"><label class="wk-check-label" for="wkChk7"><strong>Step 7 TDS 與超聲波：</strong>拖曳<span class="wk-loc-tag">下方列</span>「TDS」與「A02YYUW 水位」滑桿，確認終端即時更新無 NaN。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkTdsWrap,wkDistWrap">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="7">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk8" data-wk-chk="8"><div class="wk-check-content"><label class="wk-check-label" for="wkChk8"><strong>Step 8（選用）VS Code 真實 Wokwi / CLI：</strong>在 VS Code Wokwi Terminal 點一下按 <code>1</code>（切 K1 補水）、<code>2</code>（切 K2 循環）、<code>s</code>（讀感測器）、<code>r</code>（復位），或於 PowerShell 跑 <code>wokwi-cli.exe</code> 驗 6/6 PASS。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" id="wkCopyCliBtn">📋 複製 CLI 指令</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk1" data-wk-chk="1"><div class="wk-check-content"><label class="wk-check-label" for="wkChk1"><strong>1. 開機自檢：</strong>按「⟳」確認 6 枚徽章全綠。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkBtnRestart">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="1">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk2" data-wk-chk="2"><div class="wk-check-content"><label class="wk-check-label" for="wkChk2"><strong>2. 補水泵 (K1)：</strong>切 ON 確認亮燈，再切回 OFF。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="2">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk3" data-wk-chk="3"><div class="wk-check-content"><label class="wk-check-label" for="wkChk3"><strong>3. 循環泵 (K2)：</strong>切 ON 確認滅燈，再切回 OFF 續轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK2">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="3">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk4" data-wk-chk="4"><div class="wk-check-content"><label class="wk-check-label" for="wkChk4"><strong>4. 斷電保護：</strong>開 K1/K2 後按「模擬斷電」→ NO1 停、NC2 轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1,wkK2,wkPowerBtn">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="4">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk5" data-wk-chk="5"><div class="wk-check-content"><label class="wk-check-label" for="wkChk5"><strong>5. 保險絲／急停：</strong>點 24V/12V Fuse 與 LA38 觀察斷路。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkFuse24,wkFuse12,wkEstop">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="5">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk6" data-wk-chk="6"><div class="wk-check-content"><label class="wk-check-label" for="wkChk6"><strong>6. pH 分壓：</strong>拖至 <code>5.00V</code>，確認輸出 ≤ <code>2.50V</code>。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkPhWrap,wkB_ph">找滑桿</button><button type="button" class="wk-mini-btn demo" data-wk-demo="6">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk7" data-wk-chk="7"><div class="wk-check-content"><label class="wk-check-label" for="wkChk7"><strong>7. TDS／水位：</strong>拖曳滑桿確認終端機數值即時更新。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkTdsWrap,wkDistWrap">找滑桿</button><button type="button" class="wk-mini-btn demo" data-wk-demo="7">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk8" data-wk-chk="8"><div class="wk-check-content"><label class="wk-check-label" for="wkChk8"><strong>8. 進階 CLI（選用）：</strong>本機執行 <code>wokwi-cli.exe</code> 驗證。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" id="wkCopyCliBtn">📋 複製指令</button></div></div></div>
           </div>
         </div>
       </section>
@@ -2735,39 +3310,56 @@ function renderDiagram() {
       el("line", { x1: b.x + 71, y1: b.y + 68, x2: b.x + 71, y2: b.y + b.h, stroke: "#0f172a", "stroke-width": 1.4 }, g);
     } else {
       const isBus = cid.startsWith("wago_");
+      const hasBottomBadge = ["ds18b20", "ads1115", "rs485_mod", "ph_4502c", "ddr_15g_5"].includes(cid);
       const titleText = isBus ? c.name.replace("221-415 端子 ", "221 ") : c.name;
-      const baseTitleFs = isBus ? 9.5 : (b.w < 105 ? 9.8 : 11.2);
+      const baseTitleFs = isBus ? 9.2 : (b.w < 105 ? 9.8 : 11.2);
       const titleUnits = [...titleText].reduce((acc, ch) => acc + (ch.charCodeAt(0) > 127 ? 1.75 : 1.0), 0);
       const titleFontSize = Math.max(7.5, Math.min(baseTitleFs, +((b.w - 10) / (titleUnits * 0.59)).toFixed(1)));
-      const titleY = isBus ? b.y + 16 : (cid === "esp32_s3" ? b.y + 38 : (b.h < 50 ? b.y + 25 : b.y + 22));
-      el("text", {
+      const titleY = isBus ? b.y + 16 : (cid === "esp32_s3" ? b.y + 38 : (cid === "ds18b20" ? b.y + 17 : (b.h < 50 ? b.y + 25 : b.y + 22)));
+      const titleAttrs = {
         x: b.x + b.w / 2,
         y: titleY,
         "text-anchor": "middle",
         fill: "#0f172a",
         "font-size": titleFontSize,
         "font-weight": 700
-      }, g).textContent = titleText;
+      };
+      if (isBus) {
+        titleAttrs["paint-order"] = "stroke";
+        titleAttrs.stroke = "#ffffff";
+        titleAttrs["stroke-width"] = 3.2;
+        titleAttrs["stroke-linejoin"] = "round";
+      }
+      el("text", titleAttrs, g).textContent = titleText;
 
       if (!isBus && b.h >= 54) {
-        const subFontSize = b.w < 120 ? 7.2 : 7.6;
-        const maxUnits = (b.w - 12) / (subFontSize * 0.60);
+        const subFontSize = b.w < 120 ? 7.2 : 7.5;
+        const maxUnits = (b.w - 14) / (subFontSize * 0.60);
         const lines = [];
         let cur = "";
         let curU = 0;
+        let truncated = false;
         for (const ch of c.part_number) {
           const u = ch.charCodeAt(0) > 127 ? 1.75 : 1.0;
-          if (curU + u > maxUnits && cur.length > 0 && lines.length < 1) {
-            lines.push(cur);
-            cur = ch;
-            curU = u;
-          } else {
-            cur += ch;
-            curU += u;
+          if (curU + u > maxUnits && cur.length > 0) {
+            if (hasBottomBadge) {
+              truncated = true;
+              break;
+            }
+            if (lines.length < 1) {
+              lines.push(cur);
+              cur = ch;
+              curU = u;
+              continue;
+            }
+            truncated = true;
+            break;
           }
+          cur += ch;
+          curU += u;
         }
-        if (cur) lines.push(cur);
-        const subY = cid === "esp32_s3" ? b.y + 52 : b.y + 34;
+        if (cur) lines.push(truncated ? cur.slice(0, Math.max(1, cur.length - 1)) + "…" : cur);
+        const subY = cid === "esp32_s3" ? b.y + 52 : (cid === "ds18b20" ? b.y + 29 : b.y + 34);
         const subEl = el("text", {
           x: b.x + b.w / 2, y: subY, "text-anchor": "middle",
           fill: "#475569", "font-size": subFontSize, "font-family": "var(--font-mono)"
@@ -2813,10 +3405,10 @@ function renderDiagram() {
     if (cid === "ph_divider") {
       el("text", { x: b.x + 6, y: 726, "text-anchor": "start", fill: "#b45309", "font-size": 7.6, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }, g).textContent = "pH PO";
       el("text", { x: b.x + b.w - 6, y: 723, "text-anchor": "end", fill: "#0f766e", "font-size": 7.6, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }, g).textContent = "OUT→AIN0";
-      el("text", { x: b.x + b.w / 2, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.9, "font-family": "var(--font-mono)", "font-weight": 700 }, g).textContent = "GND";
-      el("text", { x: b.x + b.w / 2, y: b.y + b.h + 12, "text-anchor": "middle", fill: "#b91c1c", "font-size": 8.6, "font-weight": 700 }, g).textContent = "外接 10kΩ+10kΩ 1% 1/4W";
+      el("text", { x: b.x + b.w / 2, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.9, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }, g).textContent = "GND";
+      el("text", { x: b.x + b.w / 2, y: b.y + b.h + 13, "text-anchor": "middle", fill: "#b91c1c", "font-size": 8.6, "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 4, "stroke-linejoin": "round" }, g).textContent = "外接 10kΩ+10kΩ 1% 1/4W";
     } else if (cid === "ds18b20") {
-      el("text", { x: b.x + b.w / 2, y: b.y + b.h - 20, "text-anchor": "middle", fill: "#166534", "font-size": 8.0, "font-weight": 700 }, g).textContent = "內置 4.7kΩ 上拉";
+      el("text", { x: b.x + b.w / 2, y: b.y + 42, "text-anchor": "middle", fill: "#166534", "font-size": 8.0, "font-weight": 700 }, g).textContent = "內置 4.7kΩ 上拉";
       el("text", { x: 712, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#b45309", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }, g).textContent = "VCC";
       el("text", { x: 754, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }, g).textContent = "GND";
       el("text", { x: b.x + b.w - 6, y: 307, "text-anchor": "end", fill: "#166534", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }, g).textContent = "DQ";
@@ -2839,15 +3431,19 @@ function renderDiagram() {
       el("text", { x: b.x + b.w / 2, y: b.y + 76, "text-anchor": "middle", "font-size": 6.9, fill: "#92400e", "font-weight": 700 }, g).textContent = "實物:頂+Vo/-Vo 底-Vin/+Vin";
     }
 
-    // Draw terminal dots
-    for (const [pid, pd] of Object.entries(c.pins)) {
-      const [px, py] = getPinXY(`${cid}.${pid}`);
-      const dot = el("circle", {
-        cx: px, cy: py, r: 2.8,
-        fill: pd.direction === "gnd" ? "#0f172a" : lc,
-        stroke: "#fff", "stroke-width": 0.9
-      }, g);
-      el("title", {}, dot).textContent = `${cid}.${pid} (${pd.voltage}V / max ${pd.max_voltage}V / ${pd.gnd_domain})`;
+    // Draw terminal dots (skip center overlay dot on WAGO busbars so labels stay crisp)
+    if (!cid.startsWith("wago_")) {
+      for (const [pid, pd] of Object.entries(c.pins)) {
+        const [px, py] = getPinXY(`${cid}.${pid}`);
+        const dot = el("circle", {
+          cx: px, cy: py, r: 2.8,
+          fill: pd.direction === "gnd" ? "#0f172a" : lc,
+          stroke: "#fff", "stroke-width": 0.9
+        }, g);
+        el("title", {}, dot).textContent = `${cid}.${pid} (${pd.voltage}V / max ${pd.max_voltage}V / ${pd.gnd_domain})`;
+      }
+    } else {
+      el("title", {}, g).textContent = `${c.name}（匯流排節點）`;
     }
 
     g.addEventListener("mouseenter", () => { if (!selectedComp && !selectedWire) highlightComp(cid, false); });
@@ -3158,7 +3754,20 @@ function setupControls() {
     zoom2dAt(factor, e.clientX, e.clientY);
   }, { passive: false });
 
-  // Middle (button 1) & Right (button 2) drag = PAN; double middle-click = RESET
+  // Mouse (Middle/Right drag = PAN, double middle-click = RESET) + Touch (1-finger drag = PAN, 2-finger pinch = ZOOM + PAN)
+  const active2dTouches = new Map();
+  let touch2dMoved = false, touch2dMulti = false, touch2dPinchDist = 0, touch2dMidX = 0, touch2dMidY = 0;
+  function get2dTouchPair() {
+    const pts = Array.from(active2dTouches.values());
+    const dx = pts[1].x - pts[0].x;
+    const dy = pts[1].y - pts[0].y;
+    return {
+      dist: Math.hypot(dx, dy),
+      midX: (pts[0].x + pts[1].x) * 0.5,
+      midY: (pts[0].y + pts[1].y) * 0.5,
+    };
+  }
+
   stage.addEventListener("contextmenu", e => e.preventDefault());
   stage.addEventListener("auxclick", e => {
     if (e.button === 1) {
@@ -3172,6 +3781,21 @@ function setupControls() {
     if (e.button === 1) e.preventDefault();
   });
   stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") {
+      active2dTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (active2dTouches.size === 1) {
+        touch2dMoved = false;
+        touch2dMulti = false;
+      } else if (active2dTouches.size >= 2) {
+        e.preventDefault();
+        touch2dMulti = true;
+        const m = get2dTouchPair();
+        touch2dPinchDist = m.dist;
+        touch2dMidX = m.midX;
+        touch2dMidY = m.midY;
+      }
+      return;
+    }
     if (e.button === 1 || e.button === 2) {
       e.preventDefault();
       pan2d = {
@@ -3183,10 +3807,43 @@ function setupControls() {
         moved: false,
       };
       stage.classList.add("panning");
-      stage.setPointerCapture?.(e.pointerId);
+      try { stage.setPointerCapture?.(e.pointerId); } catch (_) {}
     }
   });
   stage.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (!active2dTouches.has(e.pointerId)) return;
+      const prev = active2dTouches.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      active2dTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const rect = svg.getBoundingClientRect();
+      const uniformScale = Math.max(vb2d.w / Math.max(1, rect.width), vb2d.h / Math.max(1, rect.height));
+      if (active2dTouches.size === 1 && !touch2dMulti) {
+        if (Math.abs(dx) + Math.abs(dy) > 4) touch2dMoved = true;
+        if (touch2dMoved) {
+          e.preventDefault();
+          vb2d.x -= dx * uniformScale;
+          vb2d.y -= dy * uniformScale;
+          apply2dViewBox();
+        }
+      } else if (active2dTouches.size >= 2) {
+        e.preventDefault();
+        touch2dMulti = true;
+        const m = get2dTouchPair();
+        if (touch2dPinchDist > 1 && m.dist > 1) {
+          zoom2dAt(m.dist / touch2dPinchDist, m.midX, m.midY);
+        }
+        const scaleAfter = Math.max(vb2d.w / Math.max(1, rect.width), vb2d.h / Math.max(1, rect.height));
+        vb2d.x -= (m.midX - touch2dMidX) * scaleAfter;
+        vb2d.y -= (m.midY - touch2dMidY) * scaleAfter;
+        touch2dPinchDist = m.dist;
+        touch2dMidX = m.midX;
+        touch2dMidY = m.midY;
+        apply2dViewBox();
+      }
+      return;
+    }
     if (!pan2d) return;
     const dx = e.clientX - pan2d.startX;
     const dy = e.clientY - pan2d.startY;
@@ -3199,7 +3856,16 @@ function setupControls() {
     vb2d.y = pan2d.vbY - dy * uniformScale;
     apply2dViewBox();
   });
-  const endPan2d = () => {
+  const endPan2d = e => {
+    if (e && e.pointerType === "touch") {
+      active2dTouches.delete(e.pointerId);
+      if (active2dTouches.size < 2) touch2dPinchDist = 0;
+      if (active2dTouches.size === 0) {
+        touch2dMoved = false;
+        touch2dMulti = false;
+      }
+      return;
+    }
     pan2d = null;
     stage.classList.remove("panning");
   };
@@ -5836,7 +6502,9 @@ function init3DViewer() {
   function resize() {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 640;
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = aspect < 1 ? Math.min(58, 38 / Math.max(0.65, aspect)) : 38;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     updateCalloutAndArrows();
@@ -5967,7 +6635,13 @@ function init3DViewer() {
 const _origSwitchViewTab = switchViewTab;
 switchViewTab = function(tab) {
   activeViewTab = tab;
-  document.querySelectorAll(".view-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".view-tab").forEach(b => {
+    const isAct = b.dataset.tab === tab;
+    b.classList.toggle("active", isAct);
+    if (isAct && window.innerWidth <= 640) {
+      try { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
+    }
+  });
   const stageBom = document.getElementById("stageBom");
   const stage2d = document.getElementById("svgStage");
   const stage3d = document.getElementById("stage3d");
@@ -5980,6 +6654,16 @@ switchViewTab = function(tab) {
   const sideGd = document.getElementById("sideGuidePanel");
   const sidePanelEl = document.querySelector(".side-panel");
   const workspaceEl = document.querySelector(".workspace");
+  const TAB_TITLES = {
+    bom: "🛒 採購清單 (BOM) · 核對物料預算、搜尋規格與收貨勾選",
+    "2d": "📐 2D 工程原理圖 · 點選零件或電線查看耐壓與接線說明",
+    "3d": "📦 3D 實體裝箱接線圖 · 旋轉縮放對照控制箱內擺位",
+    safety: "🛡️ 安全核對指南 · 上電前必讀電阻、保護與萬用表 SOP",
+    guide: "🔧 互動施工導覽 · 跟著步驟逐件裝箱與驗收",
+    wokwi: "⚡ Wokwi 模擬測試 · 免硬體測試開關與斷電保護",
+  };
+  const curTabLbl = document.getElementById("currentTabLabel");
+  if (curTabLbl && TAB_TITLES[tab]) curTabLbl.textContent = TAB_TITLES[tab];
   const mainTb = document.getElementById("mainToolbar");
   const showToolbar = (tab === "2d" || tab === "3d");
   if (mainTb) mainTb.classList.toggle("hidden-tab", !showToolbar);
@@ -7125,7 +7809,9 @@ switchViewTab = function(tab) {
     if (!gRenderer || !gCam) return;
     const w = container3d.clientWidth || 640;
     const h = container3d.clientHeight || 420;
-    gCam.aspect = w / h;
+    const aspect = w / h;
+    gCam.aspect = aspect;
+    gCam.fov = aspect < 1 ? Math.min(58, 40 / Math.max(0.68, aspect)) : 40;
     gCam.updateProjectionMatrix();
     gRenderer.setSize(w, h);
   }
@@ -9243,6 +9929,33 @@ function bindBomEventsOnce() {
 window.pearlBomEnsureReady = renderBomTab;
 
 document.querySelectorAll(".view-tab").forEach(b => b.addEventListener("click", () => switchViewTab(b.dataset.tab)));
+// Beginner onboarding toggle (persisted per browser)
+(function initOnboarding() {
+  const OB_KEY = "pearl_tank_onboarding_collapsed_v1";
+  const bar = document.getElementById("onboardingBar");
+  const toggleBtn = document.getElementById("btnToggleOnboarding");
+  const closeBtn = document.getElementById("btnObClose");
+  const startBtn = document.getElementById("btnObStart");
+  if (!bar) return;
+  const setCollapsed = (c) => {
+    bar.classList.toggle("collapsed", c);
+    document.body.classList.toggle("onboarding-collapsed", c);
+    if (toggleBtn) {
+      toggleBtn.textContent = "？新手導覽";
+      toggleBtn.style.display = c ? "" : "none";
+    }
+    try { localStorage.setItem(OB_KEY, c ? "1" : "0"); } catch (_) {}
+  };
+  let initialCollapsed = false;
+  try { initialCollapsed = localStorage.getItem(OB_KEY) === "1"; } catch (_) {}
+  setCollapsed(initialCollapsed);
+  if (toggleBtn) toggleBtn.addEventListener("click", () => setCollapsed(!bar.classList.contains("collapsed")));
+  if (closeBtn) closeBtn.addEventListener("click", () => setCollapsed(true));
+  if (startBtn) startBtn.addEventListener("click", () => { switchViewTab("bom"); setCollapsed(true); });
+  bar.querySelectorAll(".ob-step").forEach(btn => {
+    btn.addEventListener("click", () => switchViewTab(btn.dataset.obTab));
+  });
+})();
 renderLayerButtons();
 renderDiagram();
 renderChecklist();

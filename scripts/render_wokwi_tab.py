@@ -210,14 +210,31 @@ WOKWI_TAB_CSS = """
   .wk-term .t-live { color: #38bdf8; }
   .wk-term .t-dim  { color: #64748b; }
   .wk-cli-note {
-    font-size: 10.5px;
+    font-size: 10.6px;
     color: #94a3b8;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 6px;
   }
   .wk-cli-note code { color: #bae6fd; font-family: var(--font-mono); }
+  .wk-cli-details summary {
+    cursor: pointer;
+    color: #7dd3fc;
+    font-weight: 600;
+    list-style: none;
+  }
+  .wk-cli-details summary::-webkit-details-marker { display: none; }
+  .wk-cli-details code {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    word-break: break-all;
+  }
   .side-wokwi-panel {
     display: none;
     flex: 1 1 0;
@@ -255,6 +272,24 @@ WOKWI_TAB_CSS = """
   }
   @media (min-width: 1440px) {
     .side-wokwi-panel .wk-guide-body { max-height: none; }
+  }
+  @media (max-width: 1120px) {
+    .stage-wokwi { min-height: 0; }
+    .wk-canvas-wrap { min-height: 320px; height: 48vh; max-height: 480px; }
+    .side-wokwi-panel { overflow: visible; }
+    .side-wokwi-panel > .panel:first-child { max-height: none; }
+  }
+  @media (max-width: 640px) {
+    .wk-topbar { padding: 6px 10px; gap: 6px; }
+    .wk-brand { font-size: 12.5px; gap: 6px; }
+    .wk-clock { font-size: 11.5px; padding: 3px 8px; }
+    .wk-canvas-wrap { min-height: 250px; height: 42vh; max-height: 360px; }
+    .wk-canvas-hint { display: none; }
+    .wk-tune-bar { padding: 7px 10px; gap: 8px; font-size: 11px; }
+    .wk-slider-item { flex: 1 1 100%; justify-content: space-between; }
+    .wk-slider-item input[type="range"] { flex: 1; width: auto; max-width: 165px; }
+    .wk-dock { padding: 8px 10px 10px; max-height: none; }
+    .wk-term { height: 140px; font-size: 10.5px; }
   }
   .wk-guide-prog {
     font-family: var(--font-mono);
@@ -369,7 +404,7 @@ WOKWI_TAB_HTML = r"""
       <div class="wk-topbar">
         <div class="wk-brand">
           <span class="wk-logo">WOKWi</span>
-          <span>Simulator（手繪排版：ESP32-S3 置中）</span>
+          <span>互動模擬器（ESP32-S3 置中）</span>
         </div>
         <div class="wk-sim-btns">
           <button type="button" class="wk-circle-btn green" id="wkBtnRestart" title="重啟模擬與開機自檢">⟳</button>
@@ -389,7 +424,7 @@ WOKWI_TAB_HTML = r"""
 
       <div class="wk-canvas-wrap">
         <svg id="wkCanvasSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="wk-canvas-hint">CAD 操作：滾輪以游標為中心縮放 · 右鍵／中鍵拖曳平移 · 左鍵點擊開關互動 · 雙擊空白處重置視角（讀取 <code>wokwi/diagram.json</code>）</div>
+        <div class="wk-canvas-hint">滾輪縮放 · 右鍵／中鍵平移 · 點擊開關互動 · 雙擊重置</div>
       </div>
 
       <div class="wk-tune-bar">
@@ -420,8 +455,11 @@ WOKWI_TAB_HTML = r"""
         </div>
         <div class="wk-term" id="wkTerm"></div>
         <div class="wk-cli-note">
-          <span>註：上方畫布為離線互動模擬（零延遲、與 <code>wokwi/diagram.json</code> 同源）。</span>
-          <span>真實 Xtensa 驗證指令：<code>%USERPROFILE%\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code></span>
+          <span>離線互動模擬（與 <code>wokwi/diagram.json</code> 同源）。</span>
+          <details class="wk-cli-details">
+            <summary>進階：本機 CLI 指令 ▾</summary>
+            <code>%USERPROFILE%\.wokwi\bin\wokwi-cli.exe wokwi --scenario test_scenario.yaml --timeout 15000</code>
+          </details>
         </div>
       </div>
     </div>
@@ -431,27 +469,26 @@ WOKWI_SIDEBAR_HTML = r"""
     <div class="side-wokwi-panel" id="sideWokwiPanel">
       <section class="panel">
         <div class="panel-title">
-          <span>✅ Wokwi 可 Double-Check 甚麼？</span>
-          <span style="font-size:10.5px;color:#0f6b7a;font-family:var(--font-mono)">6 大範圍</span>
+          <span>✅ 模擬重點（5 項）</span>
+          <span style="font-size:10.5px;color:#0f6b7a;font-family:var(--font-mono)">快覽</span>
         </div>
         <div class="wk-guide-body">
           <ul class="wk-guide-list">
-            <li><strong>腳位與禁區衝突：</strong>確認無誤用 PSRAM 腳位（<code>GPIO35–37</code>）或 I²C（<code>GPIO8/9</code>）位址衝突。</li>
-            <li><strong>繼電器安全極性：</strong>驗證補水泵接 <code>NO1</code>（斷電停泵防淹水）、循環泵接 <code>NC2</code>（斷電續轉防缺氧）。</li>
-            <li><strong>開機與斷電 Fail-Safe：</strong>確認開機瞬間與 ESP32 斷電時兩路泵浦皆符合生物安全紅線。</li>
-            <li><strong>保護與急停連動：</strong>測試 <code>24V/12V Fuse</code> 與 <code>LA38</code> 急停是否確實切斷受保護迴路。</li>
-            <li><strong>分壓與水位邏輯：</strong>驗證 pH 原始 0–5V 經 <code>10k+10k</code> 分壓後 ≤2.50V 及 <code>A02YYUW</code> 水位讀數。</li>
-            <li><strong>韌體回歸斷言：</strong>搭配 <code>wokwi-cli</code> 跑真實 Xtensa 編譯檔與 <code>test_scenario.yaml</code> 6/6 檢查。</li>
+            <li><strong>腳位安全：</strong>避開 <code>GPIO35–37</code> 與 I²C 位址衝突。</li>
+            <li><strong>水泵極性：</strong>補水 <code>NO1</code>（斷電停）、循環 <code>NC2</code>（斷電轉）。</li>
+            <li><strong>保護連動：</strong>測試 <code>24V/12V Fuse</code> 與 <code>LA38</code> 急停。</li>
+            <li><strong>pH 分壓：</strong>確認原始 0–5V 降壓後 ≤ <code>2.50V</code>。</li>
+            <li><strong>水位感測：</strong>拖曳滑桿確認終端機數值即時更新。</li>
           </ul>
           <div class="wk-guide-warn">
-            ⚠️ <strong>無法替代實機檢查：</strong>220V 市電 / 30mA RCD、IP65 防水與 U 型滴水彎、線徑溫升、<code>1N5408</code> 突波、真實水質電位與 RS485 實體 TX/RX 極性（上電前仍須依 <strong>Tab 3</strong> 萬用表實測）。
+            ⚠️ <strong>仍須實機量電：</strong>市電 RCD、防水滴水彎、二極管方向及 RS485 極性，請依 <strong>「4. 安全核對」</strong> 實測。
           </div>
         </div>
       </section>
 
       <section class="panel">
         <div class="panel-title">
-          <span>🧪 Step-by-Step 檢查指南</span>
+          <span>🧪 建議測試步驟</span>
           <div style="display:flex;align-items:center;gap:6px">
             <span class="wk-guide-prog" id="wkGuideProg">0 / 8 已檢查</span>
             <button type="button" id="wkGuideReset" style="padding:2px 7px;font-size:11px">重設</button>
@@ -459,14 +496,14 @@ WOKWI_SIDEBAR_HTML = r"""
         </div>
         <div class="wk-guide-body">
           <div class="wk-check-list" id="wkCheckList">
-            <div class="wk-check-item"><input type="checkbox" id="wkChk1" data-wk-chk="1"><div class="wk-check-content"><label class="wk-check-label" for="wkChk1"><strong>Step 1 開機綠燈：</strong>按<span class="wk-loc-tag">上方列</span>綠色「⟳」重啟自檢，確認 6 枚徽章全綠。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkBtnRestart">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="1">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk2" data-wk-chk="2"><div class="wk-check-content"><label class="wk-check-label" for="wkChk2"><strong>Step 2 補水泵（K1 / NO1）：</strong>按<span class="wk-loc-tag">上方列</span>「K1 補水 OFF」→ ON 確認補水燈亮，再按回 OFF 停泵。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="2">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk3" data-wk-chk="3"><div class="wk-check-content"><label class="wk-check-label" for="wkChk3"><strong>Step 3 循環泵（K2 / NC2）：</strong>按<span class="wk-loc-tag">上方列</span>「K2 停循環 OFF」→ ON 確認循環燈滅，再按回 OFF 續轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK2">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="3">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk4" data-wk-chk="4"><div class="wk-check-content"><label class="wk-check-label" for="wkChk4"><strong>Step 4 斷電 Fail-Safe（必測）：</strong>先開<span class="wk-loc-tag">上方列</span> <code>K1</code> 與 <code>K2</code> 再按「⚡ 模擬斷電」→ <strong>NO1 停泵、NC2 續轉</strong>！</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1,wkK2,wkPowerBtn">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="4">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk5" data-wk-chk="5"><div class="wk-check-content"><label class="wk-check-label" for="wkChk5"><strong>Step 5 保險絲與急停：</strong>點<span class="wk-loc-tag">下方列</span> <code>24V Fuse</code>（只關燈）、<code>12V Fuse</code>（ESP32＋Sensor 斷電、NO1 停、NC2 續轉）與 <code>LA38</code>（只停補水）。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkFuse24,wkFuse12,wkEstop">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="5">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk6" data-wk-chk="6"><div class="wk-check-content"><label class="wk-check-label" for="wkChk6"><strong>Step 6 pH 2:1 分壓：</strong>拖曳<span class="wk-loc-tag">下方列</span>「pH 原始」至 <code>5.00V</code>，確認分壓徽章 ≤ <code>2.50V</code>（安全 ≤3.3V）。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkPhWrap,wkB_ph">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="6">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk7" data-wk-chk="7"><div class="wk-check-content"><label class="wk-check-label" for="wkChk7"><strong>Step 7 TDS 與超聲波：</strong>拖曳<span class="wk-loc-tag">下方列</span>「TDS」與「A02YYUW 水位」滑桿，確認終端即時更新無 NaN。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkTdsWrap,wkDistWrap">👉 找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="7">▶ 一步示範</button></div></div></div>
-            <div class="wk-check-item"><input type="checkbox" id="wkChk8" data-wk-chk="8"><div class="wk-check-content"><label class="wk-check-label" for="wkChk8"><strong>Step 8（選用）VS Code 真實 Wokwi / CLI：</strong>在 VS Code Wokwi Terminal 點一下按 <code>1</code>（切 K1 補水）、<code>2</code>（切 K2 循環）、<code>s</code>（讀感測器）、<code>r</code>（復位），或於 PowerShell 跑 <code>wokwi-cli.exe</code> 驗 6/6 PASS。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" id="wkCopyCliBtn">📋 複製 CLI 指令</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk1" data-wk-chk="1"><div class="wk-check-content"><label class="wk-check-label" for="wkChk1"><strong>1. 開機自檢：</strong>按「⟳」確認 6 枚徽章全綠。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkBtnRestart">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="1">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk2" data-wk-chk="2"><div class="wk-check-content"><label class="wk-check-label" for="wkChk2"><strong>2. 補水泵 (K1)：</strong>切 ON 確認亮燈，再切回 OFF。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="2">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk3" data-wk-chk="3"><div class="wk-check-content"><label class="wk-check-label" for="wkChk3"><strong>3. 循環泵 (K2)：</strong>切 ON 確認滅燈，再切回 OFF 續轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK2">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="3">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk4" data-wk-chk="4"><div class="wk-check-content"><label class="wk-check-label" for="wkChk4"><strong>4. 斷電保護：</strong>開 K1/K2 後按「模擬斷電」→ NO1 停、NC2 轉。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkK1,wkK2,wkPowerBtn">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="4">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk5" data-wk-chk="5"><div class="wk-check-content"><label class="wk-check-label" for="wkChk5"><strong>5. 保險絲／急停：</strong>點 24V/12V Fuse 與 LA38 觀察斷路。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkFuse24,wkFuse12,wkEstop">找按鈕</button><button type="button" class="wk-mini-btn demo" data-wk-demo="5">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk6" data-wk-chk="6"><div class="wk-check-content"><label class="wk-check-label" for="wkChk6"><strong>6. pH 分壓：</strong>拖至 <code>5.00V</code>，確認輸出 ≤ <code>2.50V</code>。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkPhWrap,wkB_ph">找滑桿</button><button type="button" class="wk-mini-btn demo" data-wk-demo="6">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk7" data-wk-chk="7"><div class="wk-check-content"><label class="wk-check-label" for="wkChk7"><strong>7. TDS／水位：</strong>拖曳滑桿確認終端機數值即時更新。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" data-wk-find="wkTdsWrap,wkDistWrap">找滑桿</button><button type="button" class="wk-mini-btn demo" data-wk-demo="7">▶ 示範</button></div></div></div>
+            <div class="wk-check-item"><input type="checkbox" id="wkChk8" data-wk-chk="8"><div class="wk-check-content"><label class="wk-check-label" for="wkChk8"><strong>8. 進階 CLI（選用）：</strong>本機執行 <code>wokwi-cli.exe</code> 驗證。</label><div class="wk-step-actions"><button type="button" class="wk-mini-btn" id="wkCopyCliBtn">📋 複製指令</button></div></div></div>
           </div>
         </div>
       </section>

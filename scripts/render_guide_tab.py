@@ -115,6 +115,46 @@ GUIDE_TAB_CSS = """
   @media (max-width: 1280px) {
     .guide-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
+  @media (max-width: 1120px) {
+    .stage-guide { height: auto; overflow-y: auto; padding: 10px; }
+    .guide-main-grid { overflow: visible; }
+    .guide-stepper { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .guide-stage-3d { min-height: 380px; height: 52vh; max-height: 560px; }
+    .side-guide-panel { max-height: none; overflow-y: visible; }
+  }
+  @media (max-width: 640px) {
+    .stage-guide { padding: 8px; }
+    .guide-hero { padding: 8px 10px; gap: 6px; border-radius: 10px; }
+    .guide-hero-title h2 { font-size: 13.8px; }
+    .guide-hero-title p { font-size: 10.6px; }
+    .guide-stepper {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px;
+      padding-bottom: 3px;
+    }
+    .guide-stepper::-webkit-scrollbar { display: none; }
+    .guide-step-chip { flex: 0 0 112px; padding: 6px 8px; }
+    .guide-card { padding: 8px 10px; border-radius: 10px; }
+    .guide-visual-head { gap: 5px; }
+    .guide-visual-head h3 { font-size: 12px; }
+    .guide-cam-btns {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .guide-cam-btns::-webkit-scrollbar { display: none; }
+    .guide-cam-btn { flex: 0 0 auto; white-space: nowrap; min-height: 30px; font-size: 10.8px; }
+    .guide-stage-3d { min-height: 300px; height: 48vh; max-height: 430px; }
+    .guide-3d-hud { display: none; }
+    .guide-3d-badge { font-size: 10px; padding: 3px 8px; max-width: calc(100% - 16px); }
+    .guide-caption { font-size: 11px; padding: 6px 8px; }
+  }
   .guide-step-chip {
     display: flex;
     flex-direction: column;
@@ -862,7 +902,9 @@ GUIDE_TAB_JS = """
     if (!gRenderer || !gCam) return;
     const w = container3d.clientWidth || 640;
     const h = container3d.clientHeight || 420;
-    gCam.aspect = w / h;
+    const aspect = w / h;
+    gCam.aspect = aspect;
+    gCam.fov = aspect < 1 ? Math.min(58, 40 / Math.max(0.68, aspect)) : 40;
     gCam.updateProjectionMatrix();
     gRenderer.setSize(w, h);
   }

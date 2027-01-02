@@ -408,3 +408,29 @@
   - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（0 Console / JS / 離線資源 / 貼圖警告）。
   - 真實 Chrome 觸控手勢實測（`1024×768`）：Tab 2 與 Tab 5 均確認 `touch-action: none`、單指拖曳與雙指捏合均改變畫面像素，且 `EXCEPTIONS: []`、`CONSOLE_ERRORS: []`。
 - **下一步**：① 於實體平板／iPad 開啟 [GitHub Pages](https://leowongteacher.github.io/pearltank-iot-system/) 實機確認手感；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 16:26] 全 6 分頁三尺寸 RWD（電腦／平板／手機）＋ 2D 觸控手勢升級 — Antigravity — DONE
+- **跨裝置 RWD 斷點完整覆蓋（電腦 `≥1440px`、平板 `≤1120px`、手機 `≤640px`）**：
+  - [`scripts/render_schematic.py`](./scripts/render_schematic.py)：修復 CSS 媒體查詢級聯順序（消除手機 2D 卡片底部多餘留白）；手機版頂部 `.view-tabs` 與 `.toolbar` 改為單行橫向滑動並於切頁時自動將目前分頁置中捲入；補齊 **Tab 1（2D 原理圖）單指拖曳平移＋雙指捏合縮放** 及 `touch-action: none`。
+  - [`scripts/render_3d_tab.py`](./scripts/render_3d_tab.py) 與 [`scripts/render_guide_tab.py`](./scripts/render_guide_tab.py)：手機版 3D 浮動按鈕組與 13 步導覽條改為橫向可滑動精簡條；`resize()`／`gResize()` 於直向窄螢幕（`aspect < 1`）自動微調 FOV，使 5 區 3D 裝箱圖於 `390×844` 直向手機完整入鏡不裁切。
+  - [`scripts/render_bom_tab.py`](./scripts/render_bom_tab.py)：手機版 KPI 預算卡改為單欄、篩選膠囊橫向滑動、`≤1360px` 表格鎖定 `min-width: 1320px` 橫向捲動，徹底解決平板第 5 欄文字遭壓縮重疊問題。
+  - [`scripts/render_safety_tab.py`](./scripts/render_safety_tab.py) 與 [`scripts/render_wokwi_tab.py`](./scripts/render_wokwi_tab.py)：補齊平板／手機內距、表格橫向捲動、Wokwi 畫布高度與滑桿全寬適配。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（HTML `552,526 B`）。
+  - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（0 Console / JS / 貼圖錯誤）。
+  - 三尺寸實機 Chrome 檢查（`1920×1080` / `768×1024` / `390×844` × 6 分頁）：**18/18 零水平溢位（`overflowX: false`）**、手機 2D 觸控平移與捏合縮放 PASS、`EXCEPTIONS: []`、`CONSOLE_ERRORS: []`，並已實看電腦／平板／手機截圖確認無裁切重疊。
+- **下一步**：① 經使用者確認後 `git commit & push` 至 GitHub Pages；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 17:00] 新手導覽、主分頁層級提升、2D 原理圖防重疊與手機卡片化大改版 — Antigravity — DONE
+- **依使用者實機截圖與回饋全面修復 6 大 UX／排版問題**：
+  1. **主分頁置頂顯眼化**（[`scripts/render_schematic.py`](./scripts/render_schematic.py)）：將 `.view-tabs` 由卡片內移至 `<header>` 正下方獨立 `<nav class="primary-nav">`（置於 `#mainToolbar` 之上），加入 **1–6 步驟編號圓章**與高亮當前分頁，解決使用者先看到圖層按鈕而找不到分頁的問題。
+  2. **新手友善 6 步導覽條**（[`scripts/render_schematic.py`](./scripts/render_schematic.py)）：新增可收合（記憶於 `localStorage`）的「👋 第一次使用？照著 1 → 6 順序看最快上手」導覽列，清楚標示每個分頁用途與「由第 1 步開始 →」按鈕；收合後右上角出現 `？新手導覽` 可隨時重開。
+  3. **2D SVG 文字重疊清零**（[`scripts/render_schematic.py`](./scripts/render_schematic.py)）：`DS18B20`（及含底部徽章元件）副標題改為單行截斷（懸停顯示完整型號），徹底消除 `內置 4.7kΩ 上拉` 重疊；`WAGO 221`／`CMK420` 匯流排移除蓋在文字中央的接點圓點並加白色光暈描邊；`2:1 電阻分壓器` 底部紅字加上白色描邊光暈避免垂直 `GND` 線穿字。
+  4. **BOM 清單消除空白並於手機／直向平板改為卡片排版**（[`scripts/render_bom_tab.py`](./scripts/render_bom_tab.py)）：`≤768px` 將 11 欄表格轉為緊湊卡片網格（零水平捲動、零空白拉高），折疊備註改為單行省略。
+  5. **安全核對分頁零溢出**（[`scripts/render_safety_tab.py`](./scripts/render_safety_tab.py)）：移除 `.safety-card` 的 `overflow-x: auto`，改為僅包裹 `<table class="safety-table">` 的 `.safety-table-wrap`，使標題、內文與紅色警告框在手機 100% 寬度內正常換行不裁切。
+  6. **Wokwi 分頁文字精簡清爽化**（[`scripts/render_wokwi_tab.py`](./scripts/render_wokwi_tab.py)）：精簡頂列、畫布提示、右側重點清單（5 項快覽）與 8 步測試描述，並將長 Windows CLI 指令收折為可展開 `<details>`。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（HTML `565,939 B`）。
+  - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（0 Console / JS / 貼圖錯誤；實看 `_e2e_tab1_2d.png`、`_e2e_tab4_wokwi.png`）。
+  - 三尺寸實機 Chrome 檢查（`1920×1080` / `768×1024` / `390×844` × 6 分頁）：**18/18 零水平溢位（`overflowX: false`）**、手機 2D 觸控平移與捏合縮放 PASS、`EXCEPTIONS: []`、`CONSOLE_ERRORS: []`，實看 `mobile_bom.png`、`mobile_2d.png`、`tablet_bom.png` 確認排版整齊清晰。
+- **下一步**：① 待使用者確認後 `git commit & push` 至 GitHub Pages（`leowongteacher.github.io` 需 push 後才會更新為新版）；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。

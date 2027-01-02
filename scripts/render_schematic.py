@@ -421,15 +421,198 @@ def generate_interactive_html(
     color: #e2e8f0;
   }}
 
+  /* Primary Top Navigation Bar (above toolbar, impossible to miss) */
+  .primary-nav {{
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }}
+  .primary-nav .view-tabs {{
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }}
+  .primary-nav .view-tab {{
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }}
+  .primary-nav .view-tab:hover {{
+    background: #f0fdfa;
+    border-color: var(--accent);
+    color: var(--accent);
+  }}
+  .primary-nav .view-tab.active {{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+  }}
+  .tab-step {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #0f172a;
+    flex: 0 0 auto;
+  }}
+  .primary-nav .view-tab.active .tab-step {{
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }}
+  .nav-help-btn {{
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }}
+  .nav-help-btn:hover {{
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
+  }}
+
+  /* Beginner Onboarding Flow Strip */
+  .onboarding-bar {{
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border-bottom: 1px solid #bae6fd;
+    padding: 10px 18px;
+  }}
+  .onboarding-bar.collapsed {{ display: none; }}
+  .onboarding-inner {{
+    max-width: 2520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }}
+  .onboarding-head {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }}
+  .onboarding-title {{
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }}
+  .onboarding-title span {{
+    font-weight: 500;
+    color: #334155;
+    margin-left: 6px;
+  }}
+  .onboarding-actions {{
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }}
+  .onboarding-start-btn {{
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 7px;
+  }}
+  .onboarding-start-btn:hover {{ background: #0369a1; border-color: #0369a1; color: #fff; }}
+  .onboarding-close-btn {{
+    background: #fff;
+    border-color: #cbd5e1;
+    color: #475569;
+    font-size: 11.2px;
+    padding: 4px 9px;
+    border-radius: 7px;
+  }}
+  .onboarding-steps {{
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }}
+  .ob-step {{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    min-width: 0;
+  }}
+  .ob-step:hover {{
+    border-color: var(--accent);
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+  }}
+  .ob-step strong {{
+    font-size: 11.4px;
+    color: #0f172a;
+    white-space: nowrap;
+  }}
+  .ob-step small {{
+    font-size: 10.2px;
+    color: #475569;
+    line-height: 1.3;
+    white-space: normal;
+  }}
+
   .toolbar {{
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(248, 250, 252, 0.96);
     border-bottom: 1px solid var(--border);
-    padding: 7px 18px;
+    padding: 6px 18px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
+  }}
+  .toolbar-label {{
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    margin-right: 4px;
+    white-space: nowrap;
   }}
   .toolbar.hidden-tab {{
     display: none;
@@ -466,11 +649,17 @@ def generate_interactive_html(
   @media (min-width: 1440px) {{
     .workspace {{
       grid-template-columns: minmax(0, 1fr) 396px;
-      height: calc(100vh - 94px);
-      min-height: 700px;
+      height: calc(100vh - 150px);
+      min-height: 620px;
     }}
     body.toolbar-hidden .workspace {{
-      height: calc(100vh - 48px);
+      height: calc(100vh - 102px);
+    }}
+    body.onboarding-collapsed .workspace {{
+      height: calc(100vh - 144px);
+    }}
+    body.onboarding-collapsed.toolbar-hidden .workspace {{
+      height: calc(100vh - 96px);
     }}
     .canvas-card {{ min-height: 0; height: 100%; }}
     .side-panel {{ height: 100%; min-height: 0; overflow: hidden; }}
@@ -495,9 +684,6 @@ def generate_interactive_html(
     }}
     .view-tab {{ font-size: 13px; padding: 6px 14px; }}
     .wire-row {{ font-size: 12.5px; }}
-  }}
-  @media (max-width: 1120px) {{
-    .workspace {{ grid-template-columns: 1fr; }}
   }}
 
   .canvas-card {{
@@ -537,6 +723,9 @@ def generate_interactive_html(
     justify-content: center;
     padding: 8px;
     cursor: default;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }}
   .svg-stage.panning {{ cursor: grabbing !important; }}
   svg#diagram {{
@@ -548,6 +737,8 @@ def generate_interactive_html(
     border: 1px solid #cbd5e1;
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
   }}
   .hud-2d-tip {{
     position: absolute;
@@ -715,6 +906,69 @@ def generate_interactive_html(
     color: var(--muted);
     padding: 8px 14px 18px;
   }}
+  @media (max-width: 1120px) {{
+    .primary-nav {{ padding: 7px 12px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }}
+    .primary-nav::-webkit-scrollbar {{ display: none; }}
+    .primary-nav .view-tabs {{ flex-wrap: nowrap; flex-shrink: 0; }}
+    .onboarding-bar {{ padding: 9px 12px; }}
+    .onboarding-steps {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+    .workspace {{
+      grid-template-columns: 1fr;
+      padding: 10px 12px;
+      gap: 12px;
+    }}
+    .canvas-card {{ min-height: 0; }}
+    .svg-stage {{ flex: 0 0 auto; min-height: 420px; height: 56vh; max-height: 620px; }}
+    .inspector-body {{ max-height: 320px; }}
+    .checklist-list {{ max-height: 360px; }}
+  }}
+  @media (max-width: 640px) {{
+    header {{ padding: 8px 12px; gap: 6px; }}
+    header h1 {{ font-size: 13.8px; line-height: 1.3; }}
+    header .sub {{ font-size: 10px; }}
+    .header-badges {{ gap: 4px; }}
+    .badge {{ font-size: 9.8px; padding: 1.5px 7px; }}
+    .primary-nav {{ padding: 6px 8px; gap: 6px; }}
+    .primary-nav .view-tab {{ padding: 6px 10px; font-size: 11.6px; border-radius: 8px; }}
+    .tab-step {{ width: 16px; height: 16px; font-size: 9.8px; }}
+    .nav-help-btn {{ font-size: 10.8px; padding: 5px 9px; }}
+    .onboarding-bar {{ padding: 8px 10px; }}
+    .onboarding-title {{ font-size: 11.8px; }}
+    .onboarding-title span {{ display: block; margin: 2px 0 0; font-size: 10.8px; }}
+    .onboarding-steps {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }}
+    .ob-step {{ padding: 6px 8px; }}
+    .ob-step strong {{ font-size: 11px; }}
+    .ob-step small {{ font-size: 9.8px; }}
+    .toolbar {{
+      padding: 6px 10px;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }}
+    .toolbar::-webkit-scrollbar {{ display: none; }}
+    .toolbar .btn-group {{ flex-wrap: nowrap; flex-shrink: 0; }}
+    button {{ min-height: 32px; font-size: 11.5px; padding: 5px 9px; white-space: nowrap; }}
+    .workspace {{ padding: 8px; gap: 10px; }}
+    .canvas-card {{ border-radius: 10px; min-height: 0; }}
+    .canvas-head {{
+      padding: 6px 10px;
+      gap: 4px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }}
+    #statusSummary {{ font-size: 10.5px; padding: 0 2px; }}
+    .svg-stage {{ flex: 0 0 auto; min-height: 290px; height: 48vh; max-height: 420px; padding: 4px; }}
+    .hud-2d-tip {{ display: none; }}
+    .panel {{ border-radius: 10px; }}
+    .panel-title {{ padding: 8px 12px; font-size: 12.5px; }}
+    .inspector-body {{ padding: 10px 12px; max-height: 280px; }}
+    .checklist-list {{ max-height: 320px; }}
+    .kv {{ grid-template-columns: 70px 1fr; font-size: 11.4px; }}
+    footer {{ font-size: 10.2px; padding: 6px 10px 14px; }}
+  }}
 {BOM_TAB_CSS}
 {THREE_TAB_CSS}
 {SAFETY_TAB_CSS}
@@ -735,8 +989,40 @@ def generate_interactive_html(
   </div>
 </header>
 
+<nav class="primary-nav" aria-label="主要功能分頁">
+  <div class="view-tabs" role="tablist">
+    <button type="button" class="view-tab" data-tab="bom" role="tab"><span class="tab-step">1</span>採購清單</button>
+    <button type="button" class="view-tab active" data-tab="2d" role="tab"><span class="tab-step">2</span>2D 原理圖</button>
+    <button type="button" class="view-tab" data-tab="3d" role="tab"><span class="tab-step">3</span>3D 裝箱圖</button>
+    <button type="button" class="view-tab" data-tab="safety" role="tab"><span class="tab-step">4</span>安全核對</button>
+    <button type="button" class="view-tab" data-tab="guide" role="tab"><span class="tab-step">5</span>施工導覽</button>
+    <button type="button" class="view-tab" data-tab="wokwi" role="tab"><span class="tab-step">6</span>模擬測試</button>
+  </div>
+  <button type="button" class="nav-help-btn" id="btnToggleOnboarding">？新手導覽</button>
+</nav>
+
+<section class="onboarding-bar" id="onboardingBar" aria-label="新手 6 步導覽">
+  <div class="onboarding-inner">
+    <div class="onboarding-head">
+      <div class="onboarding-title">👋 第一次使用？<span>照著 1 → 6 順序看最快上手，點擊任一步即可切換：</span></div>
+      <div class="onboarding-actions">
+        <button type="button" class="onboarding-start-btn" id="btnObStart">由第 1 步開始 →</button>
+        <button type="button" class="onboarding-close-btn" id="btnObClose">收起導覽</button>
+      </div>
+    </div>
+    <div class="onboarding-steps">
+      <button type="button" class="ob-step" data-ob-tab="bom"><strong>1. 採購清單 (BOM)</strong><small>核對買咩零件、價錢與收貨勾選</small></button>
+      <button type="button" class="ob-step" data-ob-tab="2d"><strong>2. 2D 原理圖</strong><small>看懂電源與訊號點樣接線</small></button>
+      <button type="button" class="ob-step" data-ob-tab="3d"><strong>3. 3D 裝箱圖</strong><small>對照控制箱內實物擺位與走線</small></button>
+      <button type="button" class="ob-step" data-ob-tab="safety"><strong>4. 安全核對</strong><small>上電前必讀：電阻、分壓與量電 SOP</small></button>
+      <button type="button" class="ob-step" data-ob-tab="guide"><strong>5. 施工導覽</strong><small>跟住圖解步驟逐件裝箱驗收</small></button>
+      <button type="button" class="ob-step" data-ob-tab="wokwi"><strong>6. 模擬測試</strong><small>無硬體都可試開關與斷電保護</small></button>
+    </div>
+  </div>
+</section>
+
 <div class="toolbar" id="mainToolbar">
-  <div class="btn-group" id="layerFilters"></div>
+  <div class="btn-group" id="layerFilters"><span class="toolbar-label">圖層篩選：</span></div>
   <div class="btn-group">
     <button type="button" id="btnZoomOut">－ 縮小</button>
     <button type="button" id="btnZoomReset">100%</button>
@@ -749,20 +1035,13 @@ def generate_interactive_html(
 <main class="workspace">
   <section class="canvas-card" id="canvasCard">
     <div class="canvas-head">
-      <div class="view-tabs">
-        <button type="button" class="view-tab" data-tab="bom">🛒 採購清單 (BOM)</button>
-        <button type="button" class="view-tab active" data-tab="2d">📐 2D 工程原理圖</button>
-        <button type="button" class="view-tab" data-tab="3d">📦 3D 實體裝箱接線圖（Three.js）</button>
-        <button type="button" class="view-tab" data-tab="safety">🛡️ 電阻、保護與安全指南</button>
-        <button type="button" class="view-tab" data-tab="wokwi">⚡ Wokwi 模擬與終端機</button>
-        <button type="button" class="view-tab" data-tab="guide">🔧 互動施工導覽</button>
-      </div>
+      <span id="currentTabLabel" style="font-weight:700;color:#0f172a;font-size:12px">📐 2D 工程原理圖 · 點選零件或電線查看說明</span>
       <span id="statusSummary"></span>
     </div>
 {BOM_TAB_HTML}
     <div class="svg-stage" id="svgStage">
       <svg id="diagram" viewBox="0 0 1620 900" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="hud-2d-tip">操作：<strong>左鍵點擊選取</strong> · <strong>滾輪中鍵／右鍵拖曳平移</strong> · <strong>滾輪游標縮放</strong> · 中鍵雙擊重置</div>
+      <div class="hud-2d-tip">操作：<strong>左鍵／點一下選取</strong> · <strong>中鍵／右鍵／單指拖曳平移</strong> · <strong>滾輪／雙指捏合縮放</strong> · 中鍵雙擊重置</div>
     </div>
 {THREE_TAB_HTML}
 {SAFETY_TAB_HTML}
@@ -1018,39 +1297,56 @@ function renderDiagram() {{
       el("line", {{ x1: b.x + 71, y1: b.y + 68, x2: b.x + 71, y2: b.y + b.h, stroke: "#0f172a", "stroke-width": 1.4 }}, g);
     }} else {{
       const isBus = cid.startsWith("wago_");
+      const hasBottomBadge = ["ds18b20", "ads1115", "rs485_mod", "ph_4502c", "ddr_15g_5"].includes(cid);
       const titleText = isBus ? c.name.replace("221-415 端子 ", "221 ") : c.name;
-      const baseTitleFs = isBus ? 9.5 : (b.w < 105 ? 9.8 : 11.2);
+      const baseTitleFs = isBus ? 9.2 : (b.w < 105 ? 9.8 : 11.2);
       const titleUnits = [...titleText].reduce((acc, ch) => acc + (ch.charCodeAt(0) > 127 ? 1.75 : 1.0), 0);
       const titleFontSize = Math.max(7.5, Math.min(baseTitleFs, +((b.w - 10) / (titleUnits * 0.59)).toFixed(1)));
-      const titleY = isBus ? b.y + 16 : (cid === "esp32_s3" ? b.y + 38 : (b.h < 50 ? b.y + 25 : b.y + 22));
-      el("text", {{
+      const titleY = isBus ? b.y + 16 : (cid === "esp32_s3" ? b.y + 38 : (cid === "ds18b20" ? b.y + 17 : (b.h < 50 ? b.y + 25 : b.y + 22)));
+      const titleAttrs = {{
         x: b.x + b.w / 2,
         y: titleY,
         "text-anchor": "middle",
         fill: "#0f172a",
         "font-size": titleFontSize,
         "font-weight": 700
-      }}, g).textContent = titleText;
+      }};
+      if (isBus) {{
+        titleAttrs["paint-order"] = "stroke";
+        titleAttrs.stroke = "#ffffff";
+        titleAttrs["stroke-width"] = 3.2;
+        titleAttrs["stroke-linejoin"] = "round";
+      }}
+      el("text", titleAttrs, g).textContent = titleText;
 
       if (!isBus && b.h >= 54) {{
-        const subFontSize = b.w < 120 ? 7.2 : 7.6;
-        const maxUnits = (b.w - 12) / (subFontSize * 0.60);
+        const subFontSize = b.w < 120 ? 7.2 : 7.5;
+        const maxUnits = (b.w - 14) / (subFontSize * 0.60);
         const lines = [];
         let cur = "";
         let curU = 0;
+        let truncated = false;
         for (const ch of c.part_number) {{
           const u = ch.charCodeAt(0) > 127 ? 1.75 : 1.0;
-          if (curU + u > maxUnits && cur.length > 0 && lines.length < 1) {{
-            lines.push(cur);
-            cur = ch;
-            curU = u;
-          }} else {{
-            cur += ch;
-            curU += u;
+          if (curU + u > maxUnits && cur.length > 0) {{
+            if (hasBottomBadge) {{
+              truncated = true;
+              break;
+            }}
+            if (lines.length < 1) {{
+              lines.push(cur);
+              cur = ch;
+              curU = u;
+              continue;
+            }}
+            truncated = true;
+            break;
           }}
+          cur += ch;
+          curU += u;
         }}
-        if (cur) lines.push(cur);
-        const subY = cid === "esp32_s3" ? b.y + 52 : b.y + 34;
+        if (cur) lines.push(truncated ? cur.slice(0, Math.max(1, cur.length - 1)) + "…" : cur);
+        const subY = cid === "esp32_s3" ? b.y + 52 : (cid === "ds18b20" ? b.y + 29 : b.y + 34);
         const subEl = el("text", {{
           x: b.x + b.w / 2, y: subY, "text-anchor": "middle",
           fill: "#475569", "font-size": subFontSize, "font-family": "var(--font-mono)"
@@ -1096,10 +1392,10 @@ function renderDiagram() {{
     if (cid === "ph_divider") {{
       el("text", {{ x: b.x + 6, y: 726, "text-anchor": "start", fill: "#b45309", "font-size": 7.6, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }}, g).textContent = "pH PO";
       el("text", {{ x: b.x + b.w - 6, y: 723, "text-anchor": "end", fill: "#0f766e", "font-size": 7.6, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }}, g).textContent = "OUT→AIN0";
-      el("text", {{ x: b.x + b.w / 2, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.9, "font-family": "var(--font-mono)", "font-weight": 700 }}, g).textContent = "GND";
-      el("text", {{ x: b.x + b.w / 2, y: b.y + b.h + 12, "text-anchor": "middle", fill: "#b91c1c", "font-size": 8.6, "font-weight": 700 }}, g).textContent = "外接 10kΩ+10kΩ 1% 1/4W";
+      el("text", {{ x: b.x + b.w / 2, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.9, "font-family": "var(--font-mono)", "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 2.5 }}, g).textContent = "GND";
+      el("text", {{ x: b.x + b.w / 2, y: b.y + b.h + 13, "text-anchor": "middle", fill: "#b91c1c", "font-size": 8.6, "font-weight": 700, "paint-order": "stroke", stroke: "#ffffff", "stroke-width": 4, "stroke-linejoin": "round" }}, g).textContent = "外接 10kΩ+10kΩ 1% 1/4W";
     }} else if (cid === "ds18b20") {{
-      el("text", {{ x: b.x + b.w / 2, y: b.y + b.h - 20, "text-anchor": "middle", fill: "#166534", "font-size": 8.0, "font-weight": 700 }}, g).textContent = "內置 4.7kΩ 上拉";
+      el("text", {{ x: b.x + b.w / 2, y: b.y + 42, "text-anchor": "middle", fill: "#166534", "font-size": 8.0, "font-weight": 700 }}, g).textContent = "內置 4.7kΩ 上拉";
       el("text", {{ x: 712, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#b45309", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }}, g).textContent = "VCC";
       el("text", {{ x: 754, y: b.y + b.h - 6, "text-anchor": "middle", fill: "#0f172a", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }}, g).textContent = "GND";
       el("text", {{ x: b.x + b.w - 6, y: 307, "text-anchor": "end", fill: "#166534", "font-size": 7.8, "font-family": "var(--font-mono)", "font-weight": 700 }}, g).textContent = "DQ";
@@ -1122,15 +1418,19 @@ function renderDiagram() {{
       el("text", {{ x: b.x + b.w / 2, y: b.y + 76, "text-anchor": "middle", "font-size": 6.9, fill: "#92400e", "font-weight": 700 }}, g).textContent = "實物:頂+Vo/-Vo 底-Vin/+Vin";
     }}
 
-    // Draw terminal dots
-    for (const [pid, pd] of Object.entries(c.pins)) {{
-      const [px, py] = getPinXY(`${{cid}}.${{pid}}`);
-      const dot = el("circle", {{
-        cx: px, cy: py, r: 2.8,
-        fill: pd.direction === "gnd" ? "#0f172a" : lc,
-        stroke: "#fff", "stroke-width": 0.9
-      }}, g);
-      el("title", {{}}, dot).textContent = `${{cid}}.${{pid}} (${{pd.voltage}}V / max ${{pd.max_voltage}}V / ${{pd.gnd_domain}})`;
+    // Draw terminal dots (skip center overlay dot on WAGO busbars so labels stay crisp)
+    if (!cid.startsWith("wago_")) {{
+      for (const [pid, pd] of Object.entries(c.pins)) {{
+        const [px, py] = getPinXY(`${{cid}}.${{pid}}`);
+        const dot = el("circle", {{
+          cx: px, cy: py, r: 2.8,
+          fill: pd.direction === "gnd" ? "#0f172a" : lc,
+          stroke: "#fff", "stroke-width": 0.9
+        }}, g);
+        el("title", {{}}, dot).textContent = `${{cid}}.${{pid}} (${{pd.voltage}}V / max ${{pd.max_voltage}}V / ${{pd.gnd_domain}})`;
+      }}
+    }} else {{
+      el("title", {{}}, g).textContent = `${{c.name}}（匯流排節點）`;
     }}
 
     g.addEventListener("mouseenter", () => {{ if (!selectedComp && !selectedWire) highlightComp(cid, false); }});
@@ -1441,7 +1741,20 @@ function setupControls() {{
     zoom2dAt(factor, e.clientX, e.clientY);
   }}, {{ passive: false }});
 
-  // Middle (button 1) & Right (button 2) drag = PAN; double middle-click = RESET
+  // Mouse (Middle/Right drag = PAN, double middle-click = RESET) + Touch (1-finger drag = PAN, 2-finger pinch = ZOOM + PAN)
+  const active2dTouches = new Map();
+  let touch2dMoved = false, touch2dMulti = false, touch2dPinchDist = 0, touch2dMidX = 0, touch2dMidY = 0;
+  function get2dTouchPair() {{
+    const pts = Array.from(active2dTouches.values());
+    const dx = pts[1].x - pts[0].x;
+    const dy = pts[1].y - pts[0].y;
+    return {{
+      dist: Math.hypot(dx, dy),
+      midX: (pts[0].x + pts[1].x) * 0.5,
+      midY: (pts[0].y + pts[1].y) * 0.5,
+    }};
+  }}
+
   stage.addEventListener("contextmenu", e => e.preventDefault());
   stage.addEventListener("auxclick", e => {{
     if (e.button === 1) {{
@@ -1455,6 +1768,21 @@ function setupControls() {{
     if (e.button === 1) e.preventDefault();
   }});
   stage.addEventListener("pointerdown", e => {{
+    if (e.pointerType === "touch") {{
+      active2dTouches.set(e.pointerId, {{ x: e.clientX, y: e.clientY }});
+      if (active2dTouches.size === 1) {{
+        touch2dMoved = false;
+        touch2dMulti = false;
+      }} else if (active2dTouches.size >= 2) {{
+        e.preventDefault();
+        touch2dMulti = true;
+        const m = get2dTouchPair();
+        touch2dPinchDist = m.dist;
+        touch2dMidX = m.midX;
+        touch2dMidY = m.midY;
+      }}
+      return;
+    }}
     if (e.button === 1 || e.button === 2) {{
       e.preventDefault();
       pan2d = {{
@@ -1466,10 +1794,43 @@ function setupControls() {{
         moved: false,
       }};
       stage.classList.add("panning");
-      stage.setPointerCapture?.(e.pointerId);
+      try {{ stage.setPointerCapture?.(e.pointerId); }} catch (_) {{}}
     }}
   }});
   stage.addEventListener("pointermove", e => {{
+    if (e.pointerType === "touch") {{
+      if (!active2dTouches.has(e.pointerId)) return;
+      const prev = active2dTouches.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      active2dTouches.set(e.pointerId, {{ x: e.clientX, y: e.clientY }});
+      const rect = svg.getBoundingClientRect();
+      const uniformScale = Math.max(vb2d.w / Math.max(1, rect.width), vb2d.h / Math.max(1, rect.height));
+      if (active2dTouches.size === 1 && !touch2dMulti) {{
+        if (Math.abs(dx) + Math.abs(dy) > 4) touch2dMoved = true;
+        if (touch2dMoved) {{
+          e.preventDefault();
+          vb2d.x -= dx * uniformScale;
+          vb2d.y -= dy * uniformScale;
+          apply2dViewBox();
+        }}
+      }} else if (active2dTouches.size >= 2) {{
+        e.preventDefault();
+        touch2dMulti = true;
+        const m = get2dTouchPair();
+        if (touch2dPinchDist > 1 && m.dist > 1) {{
+          zoom2dAt(m.dist / touch2dPinchDist, m.midX, m.midY);
+        }}
+        const scaleAfter = Math.max(vb2d.w / Math.max(1, rect.width), vb2d.h / Math.max(1, rect.height));
+        vb2d.x -= (m.midX - touch2dMidX) * scaleAfter;
+        vb2d.y -= (m.midY - touch2dMidY) * scaleAfter;
+        touch2dPinchDist = m.dist;
+        touch2dMidX = m.midX;
+        touch2dMidY = m.midY;
+        apply2dViewBox();
+      }}
+      return;
+    }}
     if (!pan2d) return;
     const dx = e.clientX - pan2d.startX;
     const dy = e.clientY - pan2d.startY;
@@ -1482,7 +1843,16 @@ function setupControls() {{
     vb2d.y = pan2d.vbY - dy * uniformScale;
     apply2dViewBox();
   }});
-  const endPan2d = () => {{
+  const endPan2d = e => {{
+    if (e && e.pointerType === "touch") {{
+      active2dTouches.delete(e.pointerId);
+      if (active2dTouches.size < 2) touch2dPinchDist = 0;
+      if (active2dTouches.size === 0) {{
+        touch2dMoved = false;
+        touch2dMulti = false;
+      }}
+      return;
+    }}
     pan2d = null;
     stage.classList.remove("panning");
   }};
@@ -1548,7 +1918,13 @@ function setupControls() {{
 const _origSwitchViewTab = switchViewTab;
 switchViewTab = function(tab) {{
   activeViewTab = tab;
-  document.querySelectorAll(".view-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".view-tab").forEach(b => {{
+    const isAct = b.dataset.tab === tab;
+    b.classList.toggle("active", isAct);
+    if (isAct && window.innerWidth <= 640) {{
+      try {{ b.scrollIntoView({{ behavior: "smooth", inline: "center", block: "nearest" }}); }} catch (_) {{}}
+    }}
+  }});
   const stageBom = document.getElementById("stageBom");
   const stage2d = document.getElementById("svgStage");
   const stage3d = document.getElementById("stage3d");
@@ -1561,6 +1937,16 @@ switchViewTab = function(tab) {{
   const sideGd = document.getElementById("sideGuidePanel");
   const sidePanelEl = document.querySelector(".side-panel");
   const workspaceEl = document.querySelector(".workspace");
+  const TAB_TITLES = {{
+    bom: "🛒 採購清單 (BOM) · 核對物料預算、搜尋規格與收貨勾選",
+    "2d": "📐 2D 工程原理圖 · 點選零件或電線查看耐壓與接線說明",
+    "3d": "📦 3D 實體裝箱接線圖 · 旋轉縮放對照控制箱內擺位",
+    safety: "🛡️ 安全核對指南 · 上電前必讀電阻、保護與萬用表 SOP",
+    guide: "🔧 互動施工導覽 · 跟著步驟逐件裝箱與驗收",
+    wokwi: "⚡ Wokwi 模擬測試 · 免硬體測試開關與斷電保護",
+  }};
+  const curTabLbl = document.getElementById("currentTabLabel");
+  if (curTabLbl && TAB_TITLES[tab]) curTabLbl.textContent = TAB_TITLES[tab];
   const mainTb = document.getElementById("mainToolbar");
   const showToolbar = (tab === "2d" || tab === "3d");
   if (mainTb) mainTb.classList.toggle("hidden-tab", !showToolbar);
@@ -1597,6 +1983,33 @@ switchViewTab = function(tab) {{
 {GUIDE_TAB_JS}
 {BOM_TAB_JS}
 document.querySelectorAll(".view-tab").forEach(b => b.addEventListener("click", () => switchViewTab(b.dataset.tab)));
+// Beginner onboarding toggle (persisted per browser)
+(function initOnboarding() {{
+  const OB_KEY = "pearl_tank_onboarding_collapsed_v1";
+  const bar = document.getElementById("onboardingBar");
+  const toggleBtn = document.getElementById("btnToggleOnboarding");
+  const closeBtn = document.getElementById("btnObClose");
+  const startBtn = document.getElementById("btnObStart");
+  if (!bar) return;
+  const setCollapsed = (c) => {{
+    bar.classList.toggle("collapsed", c);
+    document.body.classList.toggle("onboarding-collapsed", c);
+    if (toggleBtn) {{
+      toggleBtn.textContent = "？新手導覽";
+      toggleBtn.style.display = c ? "" : "none";
+    }}
+    try {{ localStorage.setItem(OB_KEY, c ? "1" : "0"); }} catch (_) {{}}
+  }};
+  let initialCollapsed = false;
+  try {{ initialCollapsed = localStorage.getItem(OB_KEY) === "1"; }} catch (_) {{}}
+  setCollapsed(initialCollapsed);
+  if (toggleBtn) toggleBtn.addEventListener("click", () => setCollapsed(!bar.classList.contains("collapsed")));
+  if (closeBtn) closeBtn.addEventListener("click", () => setCollapsed(true));
+  if (startBtn) startBtn.addEventListener("click", () => {{ switchViewTab("bom"); setCollapsed(true); }});
+  bar.querySelectorAll(".ob-step").forEach(btn => {{
+    btn.addEventListener("click", () => switchViewTab(btn.dataset.obTab));
+  }});
+}})();
 renderLayerButtons();
 renderDiagram();
 renderChecklist();
