@@ -1986,6 +1986,19 @@ switchViewTab = function(tab) {{
   if (typeof window.pearlUpdateTourDot === "function") {{
     window.pearlUpdateTourDot();
   }}
+  // Always scroll target tab back to top so jump buttons land at the header
+  const tabScrollTargets = {{
+    bom: stageBom,
+    safety: stageSafety,
+    guide: sideGd,
+    wokwi: sideWk,
+  }};
+  const st = tabScrollTargets[tab];
+  if (st) st.scrollTop = 0;
+  if (stageGuide && tab === "guide") stageGuide.scrollTop = 0;
+  if (stageWokwi && tab === "wokwi") stageWokwi.scrollTop = 0;
+  try {{ window.scrollTo({{ top: 0, behavior: "auto" }}); }} catch (_) {{ window.scrollTo(0, 0); }}
+  try {{ localStorage.setItem("pearl_tank_last_tab_v1", tab); }} catch (_) {{}}
 }};
 {WOKWI_TAB_JS}
 {GUIDE_TAB_JS}
@@ -2024,7 +2037,17 @@ renderLayerButtons();
 renderDiagram();
 renderChecklist();
 setupControls();
-if (typeof window.pearlBomEnsureReady === "function") window.pearlBomEnsureReady();
+(function restoreLastTab() {{
+  const VALID_TABS = new Set(["bom", "2d", "3d", "safety", "guide", "wokwi"]);
+  try {{
+    const saved = localStorage.getItem("pearl_tank_last_tab_v1");
+    if (saved && VALID_TABS.has(saved)) {{
+      switchViewTab(saved);
+      return;
+    }}
+  }} catch (_) {{}}
+  if (typeof window.pearlBomEnsureReady === "function") window.pearlBomEnsureReady();
+}})();
 </script>
 </body>
 </html>

@@ -1674,7 +1674,7 @@
     color: #0f172a;
   }
 
-  /* Status & Progress Bar */
+  /* Compact Status & Progress Bar */
   .sf-status-bar {
     background: #ffffff;
     border: 1px solid #cbd5e1;
@@ -1683,16 +1683,15 @@
     padding: 14px 18px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sf-status-head {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-  }
-  .sf-status-left {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
+    gap: 8px;
   }
   .sf-status-title {
     margin: 0;
@@ -1701,8 +1700,20 @@
     color: #0f172a;
     line-height: 1.3;
   }
-  .sf-pills {
+  .sf-save-badge {
+    font-size: 11.6px;
+    font-weight: 600;
+    color: #065f46;
+    font-family: var(--font-mono);
+  }
+  .sf-status-row {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .sf-pills {
+    display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
@@ -1711,9 +1722,9 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 11.5px;
+    font-size: 11.6px;
     font-weight: 700;
-    padding: 3px 10px;
+    padding: 4px 10px;
     border-radius: 999px;
     white-space: nowrap;
   }
@@ -1734,14 +1745,14 @@
     border-color: #86efac;
   }
   .sf-status-actions {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 7px;
   }
   .sf-action-btn {
-    min-height: 36px;
-    padding: 6px 12px;
+    min-height: 34px;
+    padding: 5px 12px;
     border-radius: 8px;
     border: 1px solid #cbd5e1;
     background: #f8fafc;
@@ -1764,6 +1775,13 @@
   .sf-action-btn.danger:hover {
     background: #fee2e2;
   }
+  .sf-hint {
+    font-size: 11.8px;
+    color: #065f46;
+    font-weight: 700;
+    min-height: 16px;
+  }
+  .sf-hint:empty { display: none; }
 
   /* Alert Boxes */
   .alert-warn {
@@ -1835,7 +1853,7 @@
     color: #0c4a6e;
   }
 
-  /* Merged Interactive Checklist Items */
+  /* Merged Interactive Checklist Items (Strictly Aligned Columns) */
   .sf-list {
     display: flex;
     flex-direction: column;
@@ -1858,54 +1876,53 @@
     border-color: #86efac;
   }
   .sf-item-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 32px 34px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: start;
     min-width: 0;
   }
   .sf-chk-wrap {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 38px;
-    min-height: 38px;
-    margin: -4px 0 -4px -6px;
+    width: 32px;
+    height: 26px;
     cursor: pointer;
-    flex-shrink: 0;
-    border-radius: 8px;
+    border-radius: 6px;
   }
   .sf-chk-wrap:hover {
     background: rgba(15, 118, 110, 0.08);
   }
   .sf-chk-wrap input[type="checkbox"] {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     accent-color: #0f766e;
     cursor: pointer;
     margin: 0;
   }
   .sf-num {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 26px;
+    width: 34px;
     height: 26px;
-    padding: 0 5px;
     border-radius: 999px;
     background: #0f172a;
     color: #ffffff;
-    font-size: 11.2px;
+    font-size: 11.4px;
     font-weight: 800;
     font-family: var(--font-mono);
-    flex-shrink: 0;
-    margin-top: 2px;
+    line-height: 1;
+    box-sizing: border-box;
+    text-align: center;
   }
   .sf-item.checked .sf-num {
     background: #15803d;
   }
   .sf-main {
-    flex: 1;
     min-width: 0;
+    padding-top: 2px;
   }
   .sf-title-line {
     display: flex;
@@ -1915,7 +1932,7 @@
     font-size: 13.2px;
     font-weight: 700;
     color: #0f172a;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   .sf-item.checked .sf-title-line {
     color: #14532d;
@@ -1950,7 +1967,7 @@
     margin-top: 3px;
     font-size: 12.2px;
     color: #475569;
-    line-height: 1.48;
+    line-height: 1.5;
   }
   .sf-criteria strong {
     color: #0f172a;
@@ -1963,7 +1980,7 @@
     margin-top: 7px;
   }
   .sf-input {
-    width: 190px;
+    width: 205px;
     max-width: 100%;
     min-height: 36px;
     padding: 5px 10px;
@@ -1980,13 +1997,6 @@
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
   }
-  .sf-item-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-    flex-shrink: 0;
-  }
 
   /* On-demand "方法與原因" Disclosure (closed by default) */
   .sf-why {
@@ -1997,8 +2007,8 @@
     list-style: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    min-height: 34px;
+    gap: 5px;
+    min-height: 32px;
     padding: 4px 11px;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
@@ -2010,6 +2020,15 @@
     user-select: none;
   }
   .sf-why-sum::-webkit-details-marker { display: none; }
+  .sf-why-sum::after {
+    content: "▾";
+    font-size: 10px;
+    color: #64748b;
+  }
+  .sf-why[open] > .sf-why-sum::after {
+    content: "▴";
+    color: #0369a1;
+  }
   .sf-why-sum:hover {
     background: #e0f2fe;
     border-color: #7dd3fc;
@@ -2040,7 +2059,7 @@
     color: #0f172a;
   }
 
-  /* Collapsed Advanced Engineering Reference Sections */
+  /* Collapsed Advanced Engineering Reference Section */
   .sf-adv {
     background: #ffffff;
     border: 1px solid var(--border);
@@ -2117,9 +2136,6 @@
     border-radius: 999px;
     white-space: nowrap;
   }
-  .pill-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-  .pill-amber { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
-  .pill-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
   .pill-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
 
   /* Bottom Next-Step Bar */
@@ -2158,34 +2174,29 @@
     border-color: #075985;
   }
 
-  /* Toast hint */
-  .sf-hint {
-    font-size: 11.6px;
-    color: #065f46;
-    font-weight: 700;
-    min-height: 16px;
-  }
-
   @media (max-width: 1120px) {
     .stage-safety { padding: 14px 14px 26px; }
   }
   @media (max-width: 640px) {
     .stage-safety { padding: 10px 10px 22px; }
-    .sf-status-bar { padding: 12px 13px; gap: 10px; }
-    .sf-status-title { font-size: 15px; }
+    .sf-status-bar { padding: 12px 13px; gap: 8px; }
+    .sf-status-title { font-size: 15.2px; }
+    .sf-status-row { gap: 8px; }
     .sf-status-actions { width: 100%; }
     .sf-action-btn { flex: 1 1 auto; min-height: 40px; text-align: center; }
     .safety-card { padding: 13px 12px; border-radius: 10px; }
     .safety-card h2 { font-size: 14.2px; line-height: 1.4; }
     .sf-item { padding: 10px 10px; }
-    .sf-item-row { gap: 7px; }
+    .sf-item-row {
+      grid-template-columns: 36px 32px minmax(0, 1fr);
+      column-gap: 7px;
+    }
+    .sf-chk-wrap { width: 36px; height: 34px; }
+    .sf-chk-wrap input[type="checkbox"] { width: 22px; height: 22px; }
+    .sf-num { width: 32px; height: 26px; margin-top: 4px; }
+    .sf-main { padding-top: 5px; }
     .sf-title-line { font-size: 12.6px; }
     .sf-criteria { font-size: 11.8px; }
-    .sf-item-side {
-      width: 100%;
-      align-items: stretch;
-      margin-top: 6px;
-    }
     .sf-input { width: 100%; min-height: 40px; font-size: 12.5px; }
     .sf-why-sum { min-height: 38px; padding: 6px 12px; font-size: 12px; }
     .sf-meter-guide > summary { font-size: 12.2px; padding: 10px 11px; }
@@ -3334,29 +3345,31 @@
     <div class="stage-safety" id="stageSafety">
       <div class="safety-grid">
 
-        <!-- Top Status & Progress Bar -->
+        <!-- Compact Status & Progress Bar -->
         <div class="sf-status-bar" id="safetyStatusBar">
-          <div class="sf-status-left">
+          <div class="sf-status-head">
             <h1 class="sf-status-title">到貨開箱與空載試電核對</h1>
+            <span class="sf-save-badge" id="sfSaveBadge">已開啟本機自動儲存</span>
+          </div>
+          <div class="sf-status-row">
             <div class="sf-pills">
               <span class="sf-pill sf-pill-ok">✓ 30 mA RCD 已確認</span>
-              <span class="sf-pill sf-pill-ok">✓ 副校已批准</span>
               <span class="sf-pill sf-pill-prog" id="sfProgressPill">進度 0 / 14 已通過</span>
             </div>
-            <div class="sf-hint" id="sfStatusHint" aria-live="polite"></div>
+            <div class="sf-status-actions">
+              <button type="button" class="sf-action-btn" id="sfBtnExport">匯出紀錄 JSON</button>
+              <button type="button" class="sf-action-btn" id="sfBtnImport">匯入紀錄</button>
+              <input type="file" id="sfImportFile" accept="application/json,.json" hidden>
+              <button type="button" class="sf-action-btn danger" id="sfBtnReset">重設</button>
+            </div>
           </div>
-          <div class="sf-status-actions">
-            <button type="button" class="sf-action-btn" id="sfBtnExport">匯出紀錄 JSON</button>
-            <button type="button" class="sf-action-btn" id="sfBtnImport">匯入紀錄</button>
-            <input type="file" id="sfImportFile" accept="application/json,.json" hidden>
-            <button type="button" class="sf-action-btn danger" id="sfBtnReset">重設</button>
-          </div>
+          <div class="sf-hint" id="sfStatusHint" aria-live="polite"></div>
         </div>
 
-        <!-- Section 1: Merged Unboxing Checklist (7 items, explanations closed by default) -->
+        <!-- Section 1: Merged Unboxing Checklist (7 items) -->
         <div class="safety-card" id="safetyUnboxList">
           <h2>1. 開箱點收與關鍵零件核對（7 項）</h2>
-          <p>先在 <strong>Tab 1 採購清單</strong> 逐件收貨，再核對以下 7 項；唔明點做先撳各項嘅 <strong>「？方法與原因」</strong>。進度自動儲存在瀏覽器。</p>
+          <p>請先於 <strong>Tab 1 採購清單</strong> 逐件點收，再核對下列 7 項重點。如需查閱操作細節或設計原因，請按各項的 <strong>「方法與原因」</strong>。勾選紀錄會自動儲存於本瀏覽器，關閉後重新開啟仍會保留。</p>
 
           <div class="sf-list">
             <div class="sf-item" data-sf-item="unbox_1">
@@ -3367,10 +3380,10 @@
                   <div class="sf-title-line"><code>B10</code> 2 路繼電器模組（紅板 5V）</div>
                   <div class="sf-criteria">合格標準：① 跳帽撥至 <strong><code>H</code></strong>　② <strong>已拔除</strong> <code>JD-VCC</code> 跳帽　③ 備妥 2 支 <code>10kΩ</code> 下拉電阻</div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>把選擇跳帽插到 <code>H</code> 位，完全拔走 <code>JD-VCC</code> 跳帽；控制腳 <code>GPIO21</code>、<code>GPIO38</code> 各接一支 <code>10kΩ</code> 電阻到邏輯 <code>GND</code>。</p>
-                      <p><strong>原因：</strong><code>H</code> 加上下拉電阻，防止 ESP32 開機或重啟的一瞬間誤觸發補水；拔除 <code>JD-VCC</code> 則把 <code>3.3V</code> 控制電與 <code>5V</code> 線圈電分開，防倒灌燒板。</p>
+                      <p><strong>方法：</strong>將選擇跳帽插至 <code>H</code> 位，完全拔除 <code>JD-VCC</code> 跳帽；控制腳 <code>GPIO21</code> 與 <code>GPIO38</code> 各接一支 <code>10kΩ</code> 電阻至邏輯 <code>GND</code>。</p>
+                      <p><strong>原因：</strong>高電平觸發（<code>H</code>）配合下拉電阻，可避免 <code>ESP32</code> 開機或重新啟動瞬間誤觸發補水泵；拔除 <code>JD-VCC</code> 則可隔離 <code>3.3V</code> 控制側與 <code>5V</code> 線圈供電，防止倒灌損壞主板。</p>
                     </div>
                   </details>
                 </div>
@@ -3383,12 +3396,12 @@
                 <span class="sf-num">2</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>B1</code> <code>ESP32-S3 DevKitC-1</code></div>
-                  <div class="sf-criteria">合格標準：核對晶片絲印版本為 <strong><code>v1.1</code></strong>（記住 <code>GPIO38</code> 嚴禁使用 RGB 燈庫）</div>
+                  <div class="sf-criteria">合格標準：核對晶片絲印版本為 <strong><code>v1.1</code></strong>（<code>GPIO38</code> 嚴禁使用 RGB 燈庫）</div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>開箱時看主板絲印版本；之後寫程式絕不加入 <code>neopixelWrite</code>、<code>rgbLedWrite</code> 或 <code>FastLED</code>。</p>
-                      <p><strong>原因：</strong><code>v1.1</code> 的 <code>GPIO38</code> 已負責控制 <code>K2</code> 主循環泵，但底層同時連著板載彩色 LED，開 RGB 指令會干擾循環泵開關。</p>
+                      <p><strong>方法：</strong>開箱時核對主板絲印版本；編寫程式時切勿呼叫 <code>neopixelWrite</code>、<code>rgbLedWrite</code> 或 <code>FastLED</code>。</p>
+                      <p><strong>原因：</strong><code>v1.1</code> 的 <code>GPIO38</code> 負責控制 <code>K2</code> 主循環泵，但底層線路同時連接板載彩色 LED；呼叫 RGB 指令會直接干擾循環泵的開關狀態。</p>
                     </div>
                   </details>
                 </div>
@@ -3400,13 +3413,13 @@
                 <label class="sf-chk-wrap" aria-label="標記開箱第 3 項通過"><input type="checkbox" data-sf-chk="unbox_3"></label>
                 <span class="sf-num">3</span>
                 <div class="sf-main">
-                  <div class="sf-title-line"><code>B5</code> <code>DS18B20</code> 溫度探頭＋小板</div>
-                  <div class="sf-criteria">合格標準：小板黑色細電阻印有 <strong><code>472</code></strong> 字樣（內置 <code>4.7kΩ</code> 上拉），並統一接 <code>3.3V</code></div>
+                  <div class="sf-title-line"><code>B5</code> <code>DS18B20</code> 溫度探頭及轉接小板</div>
+                  <div class="sf-criteria">合格標準：小板黑色貼片電阻印有 <strong><code>472</code></strong> 字樣（內置 <code>4.7kΩ</code> 上拉），統一接至 <code>3.3V</code></div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>用手機微距看小板上的黑色貼片電阻是否印著 <code>472</code>（<code>47</code> 加 2 個零 ＝ <code>4,700Ω</code>），供電一律接 <code>ESP32-S3</code> 板載 <code>3V3</code>。</p>
-                      <p><strong>原因：</strong>訊號線必須有 <code>4.7kΩ</code> 上拉電阻才能穩定讀到水溫；統一用 <code>3.3V</code> 共地可防止 <code>5V</code> 倒灌損壞主板。</p>
+                      <p><strong>方法：</strong>以放大鏡或手機微距確認小板電阻標示 <code>472</code>（即 <code>47</code> 後加 2 個零，等於 <code>4,700Ω</code>），供電一律接至 <code>ESP32-S3</code> 板載 <code>3V3</code>。</p>
+                      <p><strong>原因：</strong>訊號線必須具備 <code>4.7kΩ</code> 上拉電阻方可穩定讀取水溫；統一使用 <code>3.3V</code> 共地可防止 <code>5V</code> 訊號倒灌損壞主板。</p>
                     </div>
                   </details>
                 </div>
@@ -3419,12 +3432,12 @@
                 <span class="sf-num">4</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>B29</code> <code>TTL TO RS485 (C)</code> 隔離板</div>
-                  <div class="sf-criteria">合格標準：確定會接 <strong><code>3.3V</code></strong> 共地，短距測試前 <code>120Ω</code> 跳帽／焊點保持<strong>斷開</strong></div>
+                  <div class="sf-criteria">合格標準：確認接至 <strong><code>3.3V</code></strong> 共地，短距離測試前 <code>120Ω</code> 終端電阻保持<strong>斷開</strong></div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>檢查板面 <code>120Ω</code> 終端電阻保持預設斷開；左排電源接 <code>3V3</code> 與邏輯 <code>GND</code>。</p>
-                      <p><strong>原因：</strong>隔離板接 <code>3.3V</code> 避免訊號過壓；箱內短距離測試不需終端電阻，接錯反而加重驅動負擔。</p>
+                      <p><strong>方法：</strong>確認板面 <code>120Ω</code> 終端電阻維持預設斷開狀態；左排電源端子接至 <code>3V3</code> 及邏輯 <code>GND</code>。</p>
+                      <p><strong>原因：</strong>隔離板使用 <code>3.3V</code> 供電可避免訊號過壓；控制箱內屬短距離通訊，毋須接上終端電阻。</p>
                     </div>
                   </details>
                 </div>
@@ -3437,12 +3450,12 @@
                 <span class="sf-num">5</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>1N5408</code> 續流二極管（×2）</div>
-                  <div class="sf-criteria">合格標準：兩台水泵均有準備，<strong>白環（銀環）</strong>清晰可見（安裝時白環接 <code>+</code>）</div>
+                  <div class="sf-criteria">合格標準：兩台水泵皆已備妥，<strong>白環（銀環）</strong>清晰可見（安裝時白環接 <code>+</code>）</div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>反向並聯在水泵兩端——<strong>白環（陰極）接 <code>+</code></strong>，全黑端（陽極）接 <code>−</code>。</p>
-                      <p><strong>原因：</strong>水泵斷電瞬間線圈會產生反向高壓電；二極管可即時「消化」呢股電流，避免燒蝕繼電器觸點。如果調轉裝會直接短路。</p>
+                      <p><strong>方法：</strong>反向並聯於水泵兩端——<strong>白環（陰極）接正極 <code>+</code></strong>，全黑端（陽極）接負極 <code>−</code>。</p>
+                      <p><strong>原因：</strong>水泵線圈斷電瞬間會產生反向高壓突波，續流二極管可即時吸收該電流，保護繼電器觸點；若極性接反則會造成直接短路。</p>
                     </div>
                   </details>
                 </div>
@@ -3457,10 +3470,10 @@
                   <div class="sf-title-line"><code>B13</code> 港版 <code>BS 1363</code> 電源線（×2）</div>
                   <div class="sf-criteria">合格標準：兩孔 <code>C7</code> 八字尾插能穩固插入 <code>GST25B12</code> / <code>GST36B24</code> 的 <code>C8</code> 座</div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>實際試插兩條電源線入火牛兩孔座，輕拉確認不會鬆脫，並檢查英規三腳插頭外殼完整。</p>
-                      <p><strong>原因：</strong>確保符合香港 <code>BS 1363</code> 用電安全規格，接觸不良會在高電流下發熱。</p>
+                      <p><strong>方法：</strong>實試將兩條電源線插入電源供應器的兩孔插座，輕拉確認不會鬆脫，並檢查英規三腳插頭外殼是否完整無損。</p>
+                      <p><strong>原因：</strong>確保符合香港 <code>BS 1363</code> 用電安全標準，並避免接觸不良在高電流下引致發熱。</p>
                     </div>
                   </details>
                 </div>
@@ -3473,12 +3486,12 @@
                 <span class="sf-num">7</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>WAGO</code> 快速接線夾孔位確認</div>
-                  <div class="sf-criteria">合格標準：知悉 <strong><code>wago_5v</code> 已滿 5/5 孔</strong>（無備用孔；日後加新 5V 元件須另備接線夾）</div>
+                  <div class="sf-criteria">合格標準：知悉 <strong><code>wago_5v</code> 已滿 5/5 孔</strong>（無備用孔；日後新增 5V 元件須另備接線夾）</div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>點數現有接線夾，<code>24V</code> 與 <code>12V</code> 正負各用 4/5 孔（餘 1 孔），<code>5V</code> 已用盡 5/5 孔。</p>
-                      <p><strong>原因：</strong>禁止將兩條不同電線硬塞進同一個 WAGO 孔內，會導致夾不緊或脫線短路。</p>
+                      <p><strong>方法：</strong>點算現有接線夾，<code>24V</code> 與 <code>12V</code> 正負極各用 4/5 孔（餘 1 孔），<code>5V</code> 已使用全部 5/5 孔。</p>
+                      <p><strong>原因：</strong>嚴禁將兩條電線同時壓入同一個接線夾孔內，以免夾持不穩導致鬆脫或短路。</p>
                     </div>
                   </details>
                 </div>
@@ -3491,35 +3504,35 @@
         <div class="safety-card" id="safetyPowerList">
           <h2>2. 「未插 ESP32」萬用表空載試電（7 步）</h2>
           <div class="alert-warn">
-            <strong>⚠ 鐵律：步驟 1 至 5 全程「不要插上 ESP32-S3 主板」，確認全部安全才做步驟 6。</strong>
+            <strong>⚠ 安全守則：步驟 1 至 5 全程切勿插上 ESP32-S3 主板，待各項檢查全部合格後方可執行步驟 6。</strong>
           </div>
 
           <details class="sf-meter-guide" id="sfMeterGuide">
-            <summary>🔧 唔識用萬用表？撳呢度睇「蜂鳴檔（Beep 檔）／直流電壓檔（DCV）」30 秒入門</summary>
+            <summary>萬用表入門：「蜂鳴檔（Beep 檔）／直流電壓檔（DCV）」操作說明</summary>
             <div class="sf-meter-body">
-              <p><strong>錶筆插法固定：</strong>黑筆插 <strong><code>COM</code></strong>，紅筆插 <strong><code>VΩmA</code></strong>。</p>
+              <p><strong>錶筆插法固定：</strong>黑錶筆插入 <strong><code>COM</code></strong>，紅錶筆插入 <strong><code>VΩmA</code></strong>。</p>
               <div class="safety-table-wrap">
                 <table class="safety-table" style="margin-top:4px">
                   <thead>
                     <tr>
                       <th style="width:140px">檔位名稱</th>
                       <th style="width:120px">面板符號</th>
-                      <th>怎樣操作</th>
-                      <th>怎樣判斷結果</th>
+                      <th>操作方法</th>
+                      <th>判讀標準</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td><strong>蜂鳴檔（Beep 檔）</strong></td>
                       <td><code>•)))</code> 或二極管</td>
-                      <td><strong>必須先斷電</strong>，紅黑錶筆點在兩條想測的線上。</td>
-                      <td><strong>「嗶—」長響</strong>＝相連（導通）；<br><strong>完全無聲</strong>＝無相連（斷開）。</td>
+                      <td><strong>必須先斷電</strong>，將紅黑錶筆分別輕觸兩條待測導線。</td>
+                      <td><strong>發出「嗶—」長聲</strong>表示導通（相連）；<br><strong>完全無聲</strong>表示斷開（不相連）。</td>
                     </tr>
                     <tr>
                       <td><strong>直流電壓檔（DCV）</strong></td>
-                      <td><code>V⎓</code>（轉 <code>20V</code> / <code>200V</code>）</td>
-                      <td><strong>通電後</strong>，黑筆放負極 <code>GND</code>，紅筆放正極 <code>+</code>。</td>
-                      <td>顯示電壓數字（如 <code>5.02</code>＝<code>5.02V</code>）；出現負號只是錶筆調轉，唔會整壞。</td>
+                      <td><code>V⎓</code>（轉至 <code>20V</code> / <code>200V</code>）</td>
+                      <td><strong>通電後量度</strong>，黑筆接觸負極 <code>GND</code>，紅筆接觸正極 <code>+</code>。</td>
+                      <td>螢幕會顯示電壓讀數（例：<code>5.02</code> 即 <code>5.02V</code>）；若出現負號僅表示紅黑錶筆對調，不會損壞儀器。</td>
                     </tr>
                   </tbody>
                 </table>
@@ -3536,13 +3549,13 @@
                   <div class="sf-title-line">斷電防短路檢查（未插 220V）<span class="sf-mode beep">蜂鳴檔</span></div>
                   <div class="sf-criteria">合格標準：<code>24V</code>、<code>12V</code>、<code>5V</code>、<code>3.3V</code> 對 <code>GND</code> <strong>均不長響</strong></div>
                   <div class="sf-controls">
-                    <input type="text" class="sf-input" data-sf-val="pwr_1" placeholder="實測：例 無長響" aria-label="步驟 1 實測結果">
+                    <input type="text" class="sf-input" data-sf-val="pwr_1" placeholder="實測結果（例：無長響）" aria-label="步驟 1 實測結果">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>拔開牆蘇插頭，萬用表轉到蜂鳴檔（Beep），逐對輕觸各組正極與對應 <code>GND</code>。</p>
-                      <p><strong>原因：</strong>如果兩條線不小心短路，一通電就會產生大電流燒保險絲甚至冒煙，斷電先 check 最安全。</p>
+                      <p><strong>方法：</strong>拔除牆身電源插頭，將萬用表轉至蜂鳴檔（Beep），逐組輕觸正極與對應 <code>GND</code>。</p>
+                      <p><strong>原因：</strong>若導線意外短路，通電瞬間會產生大電流並燒毀保險絲；先行斷電檢查是最基本的安全保障。</p>
                     </div>
                   </details>
                 </div>
@@ -3555,15 +3568,15 @@
                 <span class="sf-num">2</span>
                 <div class="sf-main">
                   <div class="sf-title-line">空載量度各組電壓（通電）<span class="sf-mode dcv">DCV</span></div>
-                  <div class="sf-criteria">合格標準：<code>24V ≈ 24V</code>、<code>12V ≈ 12V</code>、<code>5V ≈ 5.0V</code>；紅／綠導軌指示燈亮</div>
+                  <div class="sf-criteria">合格標準：<code>24V ≈ 24V</code>、<code>12V ≈ 12V</code>、<code>5V ≈ 5.0V</code>；紅／綠導軌指示燈亮起</div>
                   <div class="sf-controls">
                     <input type="text" class="sf-input" data-sf-val="pwr_2" placeholder="例：24.1 / 12.0 / 5.02V" aria-label="步驟 2 實測電壓">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>先不插 ESP32，逐一開啟 <code>24V</code>、<code>12V</code> 及 <code>DDR-15G-5</code> <code>5V</code> 供電，用 DCV 檔黑筆接負、紅筆接正量度。</p>
-                      <p><strong>原因：</strong>萬一錯把 <code>12V</code> 或 <code>24V</code> 駁進 <code>5V</code> 軌，主板會一秒燒毀；空載先量可以保住最貴嘅控制板。</p>
+                      <p><strong>方法：</strong>在未插上 <code>ESP32</code> 的狀態下，逐一開啟 <code>24V</code>、<code>12V</code> 及 <code>DDR-15G-5</code>（<code>5V</code>）電源，以 DCV 檔黑筆接負極、紅筆接正極量度。</p>
+                      <p><strong>原因：</strong>若誤將 <code>12V</code> 或 <code>24V</code> 接入 <code>5V</code> 匯流排，主板將會立即損壞；空載先行量度可確保電壓正確。</p>
                     </div>
                   </details>
                 </div>
@@ -3576,15 +3589,15 @@
                 <span class="sf-num">3</span>
                 <div class="sf-main">
                   <div class="sf-title-line">保險絲斷燈測試<span class="sf-mode eye">目測</span></div>
-                  <div class="sf-criteria">合格標準：暫時抽出 <code>2A Fuse</code> → 對應指示燈<strong>熄滅</strong>；插回後<strong>再亮</strong></div>
+                  <div class="sf-criteria">合格標準：暫時抽出 <code>2A Fuse</code> → 對應指示燈<strong>熄滅</strong>；插回後<strong>重新亮起</strong></div>
                   <div class="sf-controls">
                     <input type="text" class="sf-input" data-sf-val="pwr_3" placeholder="例：兩路均正常" aria-label="步驟 3 實測結果">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>分別打開兩粒保險絲座，確認紅燈（24V）與綠燈（12V）立即熄滅，再關回確認復亮。</p>
-                      <p><strong>原因：</strong>指示燈必須<strong>並聯</strong>在保險絲之後，日後保險絲燒斷時師生一眼就見到係邊條路出事。</p>
+                      <p><strong>方法：</strong>分別打開兩組保險絲座，確認紅燈（24V）與綠燈（12V）立即熄滅，合回後確認重新亮起。</p>
+                      <p><strong>原因：</strong>指示燈必須<strong>並聯</strong>於保險絲輸出端之後，以便日後保險絲熔斷時即時識別故障迴路。</p>
                     </div>
                   </details>
                 </div>
@@ -3602,10 +3615,10 @@
                     <input type="text" class="sf-input" data-sf-val="pwr_4a" placeholder="例：NO1斷 / NC2通" aria-label="步驟 4a 實測結果">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>在未接控制訊號下，確認補水泵不會啟動，主循環泵保持導通／運轉。</p>
-                      <p><strong>原因：</strong>這是<strong>安全失效保護（Fail-Safe）</strong>——當機或斷訊時停補水防溢水，同時保住循環泵防珍珠蚌缺氧。</p>
+                      <p><strong>方法：</strong>在未接入控制訊號的情況下，確認補水泵保持停止，主循環泵維持導通或運轉。</p>
+                      <p><strong>原因：</strong>此為<strong>安全失效保護（Fail-Safe）</strong>設計：當控制板當機或斷訊時自動停止補水以防溢水，同時維持循環泵運轉以免水生生物缺氧。</p>
                     </div>
                   </details>
                 </div>
@@ -3618,15 +3631,15 @@
                 <span class="sf-num">4b</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>LA38</code> 急停掣測試<span class="sf-mode eye">目測／通斷</span></div>
-                  <div class="sf-criteria">合格標準：按下急停 → <strong>只停 <code>12V</code> 補水泵</strong>，<code>24V</code> 循環泵<strong>照常運轉</strong></div>
+                  <div class="sf-criteria">合格標準：按下急停 → <strong>僅停止 <code>12V</code> 補水泵</strong>，<code>24V</code> 循環泵<strong>維持運轉</strong></div>
                   <div class="sf-controls">
-                    <input type="text" class="sf-input" data-sf-val="pwr_4b" placeholder="例：只停補水泵" aria-label="步驟 4b 實測結果">
+                    <input type="text" class="sf-input" data-sf-val="pwr_4b" placeholder="例：僅停補水泵" aria-label="步驟 4b 實測結果">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>按下紅色蘑菇頭急停掣，確認只切斷 <code>12V</code> 補水迴路；旋開復位。</p>
-                      <p><strong>原因：</strong>急停掣只串接補水泵，確保漏水撳急停時唔會意外停埋維持生命嘅主循環系統。</p>
+                      <p><strong>方法：</strong>按下紅色蘑菇頭急停掣，確認僅切斷 <code>12V</code> 補水迴路；完成後旋開復位。</p>
+                      <p><strong>原因：</strong>急停掣只串接於補水泵，確保遇上漏水按下急停時，不會同時切斷維持生態運作的主循環系統。</p>
                     </div>
                   </details>
                 </div>
@@ -3639,15 +3652,15 @@
                 <span class="sf-num">5</span>
                 <div class="sf-main">
                   <div class="sf-title-line"><code>pH-4502C</code> 分壓輸出檢查<span class="sf-mode dcv">DCV</span></div>
-                  <div class="sf-criteria">合格標準：經過 <code>10kΩ + 10kΩ</code> 後，入 <code>ADS1115</code> 前 <strong><code>≤ 2.55V</code></strong></div>
+                  <div class="sf-criteria">合格標準：經過 <code>10kΩ + 10kΩ</code> 後，進入 <code>ADS1115</code> 前 <strong><code>≤ 2.55V</code></strong></div>
                   <div class="sf-controls">
                     <input type="text" class="sf-input" data-sf-val="pwr_5" placeholder="例：2.48V" aria-label="步驟 5 實測電壓">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>用 DCV 檔量度兩支 <code>10kΩ</code> 電阻中間一點對邏輯 <code>GND</code> 的電壓，確認低於 <code>2.55V</code>。</p>
-                      <p><strong>原因：</strong>pH 板最高可輸出接近 <code>5V</code>，直接入 <code>3.3V</code> 的 <code>ADS1115</code> 會燒晶片；分壓減半後，程式會自動 <strong>× 2</strong> 還原。</p>
+                      <p><strong>方法：</strong>以 DCV 檔量度兩支 <code>10kΩ</code> 電阻中點對邏輯 <code>GND</code> 的電壓，確認不高於 <code>2.55V</code>（ngspice 理論值為 <code>2.4988V</code>）。</p>
+                      <p><strong>原因：</strong>pH 模組最高可輸出接近 <code>5V</code>，直接輸入 <code>3.3V</code> 的 <code>ADS1115</code> 會損壞晶片；經 2:1 分壓減半後，程式會自動 <strong>× 2</strong> 還原讀數。</p>
                     </div>
                   </details>
                 </div>
@@ -3665,10 +3678,10 @@
                     <input type="text" class="sf-input" data-sf-val="pwr_6" placeholder="例：3.31V / PASS" aria-label="步驟 6 實測電壓">
                   </div>
                   <details class="sf-why">
-                    <summary class="sf-why-sum">？方法與原因</summary>
+                    <summary class="sf-why-sum">方法與原因</summary>
                     <div class="sf-why-body">
-                      <p><strong>方法：</strong>先拔電源再插回主板與 <code>3.3V</code> 模組；重新通電量 <code>3V3</code> 腳，再燒錄開機自檢程式確認 I²C（<code>0x48</code> / <code>0x68</code>）與感測器正常。</p>
-                      <p><strong>原因：</strong>切勿「帶電熱插拔」零件，以免接觸瞬間火花或電壓抖動損壞晶片。</p>
+                      <p><strong>方法：</strong>先拔除電源再插回主板與各 <code>3.3V</code> 模組；重新通電量度 <code>3V3</code> 腳位，並燒錄開機自檢程式確認 I²C（<code>0x48</code> / <code>0x68</code>）及感測器回應正常。</p>
+                      <p><strong>原因：</strong>切勿帶電插拔零件，以免接觸瞬間產生火花或電壓波動損壞電子元件。</p>
                     </div>
                   </details>
                 </div>
@@ -3676,88 +3689,14 @@
             </div>
           </div>
 
-          <p class="sf-stop-note"><strong>任何一步不合格？</strong>立即拔除 220V 電源插頭，拍下相片及記低萬用表數字通知老師，對照 <strong>Tab 2（2D 原理圖）</strong> 或 <strong>Tab 3（3D 裝箱圖）</strong> 重新查線。</p>
+          <p class="sf-stop-note"><strong>如任何步驟未能通過：</strong>請立即拔除 220V 電源插頭，拍攝現況照片並記錄萬用表讀數通知負責教師，再對照 <strong>Tab 2（2D 原理圖）</strong> 或 <strong>Tab 3（3D 裝箱圖）</strong> 檢查接線。</p>
         </div>
 
-        <!-- Collapsed Advanced Reference A: Resistor & Protection Matrix -->
-        <details class="sf-adv" id="sfAdvResistors">
-          <summary>📋 進階工程核對：盒 B 電阻與被動保護零件總表（給進階查閱）</summary>
-          <div class="sf-adv-body">
-            <div class="alert-warn">
-              <strong>⚠ 已確實定案安全核對（BOM B10 繼電器 ＋ BOM B1 ESP32-S3 v1.1 GPIO38）：</strong><br>
-              1. <strong>繼電器觸發（B10，已確實）：</strong>選用「高／低電平可切換（H/L 跳線）款」，撥至<strong>高電平觸發（H）</strong>，並在 <code>GPIO21 (IN1)</code>、<code>GPIO38 (IN2)</code> 對邏輯 <code>GND</code> 各加 <strong><code>10kΩ（1/4W）</code> 下拉電阻</strong>。同時<strong>拔除 <code>JD-VCC</code> 跳帽</strong>，改由 <code>3.3V</code> 供控制側 <code>VCC</code>、<code>5V</code> 供線圈 <code>JD-VCC</code>。<br>
-              2. <strong>ESP32-S3 v1.1 <code>GPIO38</code>（已確實）：</strong>內連板載 WS2812 RGB LED，韌體<strong>嚴禁呼叫 <code>neopixelWrite</code> / <code>rgbLedWrite</code> / <code>FastLED</code></strong>，以免干擾主循環泵繼電器 <code>IN2</code>。
-            </div>
-            <div class="safety-table-wrap">
-              <table class="safety-table">
-                <thead>
-                  <tr>
-                    <th style="width:110px">分類</th>
-                    <th style="width:180px">位置／模組</th>
-                    <th style="width:190px">電阻／保護零件規格</th>
-                    <th>目的與施工注意事項</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="pill pill-red">必須另加</span></td>
-                    <td><code>pH-4502C PO</code> → <code>ADS1115 AIN0</code></td>
-                    <td><strong><code>10kΩ + 10kΩ</code></strong><br>1% 精度、1/4W 金屬膜電阻（2:1 分壓）</td>
-                    <td><strong>不可省略！</strong>pH 板吃 5V，最高輸出可達 5V；分壓後壓至 <code>≤ 2.50V</code>（ngspice 實算 <code>2.4988V</code>）保護 3.3V ADC。可選於 <code>AIN0</code> 對 <code>GND</code> 並聯 <code>0.1µF</code> 陶瓷電容抗干擾。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-amber">強烈建議加裝</span></td>
-                    <td><code>GPIO21 (IN1)</code> / <code>GPIO38 (IN2)</code> → <code>邏輯 GND</code></td>
-                    <td><strong><code>10kΩ × 2</code></strong><br>1/4W 下拉電阻</td>
-                    <td>配合「高電平觸發」繼電器模組，防止 ESP32 開機、復位或燒錄期間 GPIO 浮空造成補水泵誤啟動。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-amber">必備保護</span></td>
-                    <td>兩台水泵兩端（<code>D1</code> / <code>D2</code>）</td>
-                    <td><strong><code>1N5408 × 2</code></strong><br>3A 1000V 續流二極管</td>
-                    <td><strong>反向並聯</strong>：<strong>陰極（有白／銀環一端）接水泵 <code>+</code></strong>、陽極接水泵 <code>−</code>。反接會直接短路燒毀火牛或保險絲！</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-green">已內置免外加</span></td>
-                    <td><code>DS18B20</code> 防水溫度模組</td>
-                    <td>內置 <code>4.7kΩ</code> 上拉電阻</td>
-                    <td>僅限「帶轉接模組／小板」款式。<strong>⚠️ 若剪掉小板只接裸線</strong>，必須自行在 <code>DQ</code> 與 <code>3.3V</code> 之間加裝 <code>4.7kΩ</code> 上拉電阻。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-green">已內置免外加</span></td>
-                    <td><code>ADS1115 (0x48)</code> / <code>DS3231 (0x68)</code></td>
-                    <td>內置 <code>10kΩ / 4.7kΩ</code> I²C 上拉</td>
-                    <td>已由 ESP32-S3 板載 <code>3V3</code> 供電，內部上拉自動拉至安全 3.3V。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-red">韌體禁令</span></td>
-                    <td><code>ESP32-S3 v1.1</code> <code>GPIO38</code></td>
-                    <td><strong>嚴禁驅動板載 RGB LED</strong></td>
-                    <td><code>v1.1</code> 的 <code>GPIO38</code> 內連板載 WS2812，呼叫 RGB API 會直接令主循環泵繼電器 <code>IN2</code> 抖動。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-green">已內置／選啟</span></td>
-                    <td><code>TTL TO RS485 (C)</code></td>
-                    <td>一體電源+數字雙隔離 · 200W TVS · 6kV ESD · <strong><code>120Ω</code> 預設斷開</strong></td>
-                    <td>3.3V/5V 自動流向免接 DE/RE；左排上→下 <code>VCC/TXD/RXD/GND</code>、右排 <code>A+/B-/PE</code>，板載 <code>120Ω</code> 終端電阻預設斷開（須焊點選啟）。實測讀不到 ORP 時優先對調 TXD/RXD。</td>
-                  </tr>
-                  <tr>
-                    <td><span class="pill pill-green">已內置免外加</span></td>
-                    <td>24V / 12V 導軌 LED 指示燈</td>
-                    <td>內置限流電阻</td>
-                    <td>直接<strong>並聯</strong>接於 <code>2A Fuse</code> 輸出端與對應負極之間（正常亮、斷 Fuse 熄，嚴禁串聯）。</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </details>
-
-        <!-- Collapsed Advanced Reference B: 4-Layer Verification Matrix -->
+        <!-- Collapsed Advanced Reference: 4-Layer Verification Matrix (non-duplicate) -->
         <details class="sf-adv" id="sfAdvLayers">
           <summary>🛡️ 進階工程稽核：38/38 全覆蓋四層驗證架構</summary>
           <div class="sf-adv-body">
-            <p>業界正規硬體工程不會只靠單一模擬器（Wokwi 不包含工業火牛、導軌保險絲、RS485 ORP 探頭或實體防水水泵）。本專案採用 <strong>4 層互補驗證</strong>，確保 <strong>38 個元件與 73 條連線 100% 受控</strong>：</p>
+            <p>正規硬體工程不會只依賴單一模擬器（Wokwi 不包含工業電源供應器、導軌保險絲、RS485 ORP 探頭或實體防水水泵）。本專案採用 <strong>4 層互補驗證</strong>，確保 <strong>38 個元件與 73 條連線 100% 受控</strong>：</p>
             <div class="safety-table-wrap">
               <table class="safety-table">
                 <thead>
@@ -7631,6 +7570,19 @@ switchViewTab = function(tab) {
   if (typeof window.pearlUpdateTourDot === "function") {
     window.pearlUpdateTourDot();
   }
+  // Always scroll target tab back to top so jump buttons land at the header
+  const tabScrollTargets = {
+    bom: stageBom,
+    safety: stageSafety,
+    guide: sideGd,
+    wokwi: sideWk,
+  };
+  const st = tabScrollTargets[tab];
+  if (st) st.scrollTop = 0;
+  if (stageGuide && tab === "guide") stageGuide.scrollTop = 0;
+  if (stageWokwi && tab === "wokwi") stageWokwi.scrollTop = 0;
+  try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (_) { window.scrollTo(0, 0); }
+  try { localStorage.setItem("pearl_tank_last_tab_v1", tab); } catch (_) {}
 };
 
 (function setupWokwiTab() {
@@ -10873,6 +10825,7 @@ window.pearlBomEnsureReady = renderBomTab;
   const chkEls = Array.from(stage.querySelectorAll("input[data-sf-chk]"));
   const valEls = Array.from(stage.querySelectorAll("input[data-sf-val]"));
   const progPill = document.getElementById("sfProgressPill");
+  const saveBadge = document.getElementById("sfSaveBadge");
   const hintEl = document.getElementById("sfStatusHint");
   const btnExport = document.getElementById("sfBtnExport");
   const btnImport = document.getElementById("sfBtnImport");
@@ -10882,6 +10835,32 @@ window.pearlBomEnsureReady = renderBomTab;
 
   let state = { version: 1, updatedAt: "", checks: {}, values: {} };
   let hintTimer = null;
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function formatTime(iso) {
+    try {
+      const d = iso ? new Date(iso) : new Date();
+      if (isNaN(d.getTime())) return "";
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function updateSaveBadge(msg) {
+    if (!saveBadge) return;
+    if (msg) {
+      saveBadge.textContent = msg;
+      return;
+    }
+    if (state.updatedAt) {
+      const t = formatTime(state.updatedAt);
+      saveBadge.textContent = t ? `已自動儲存（${t}）` : "已自動儲存於此裝置";
+    } else {
+      saveBadge.textContent = "已開啟本機自動儲存";
+    }
+  }
 
   function showHint(msg, isError) {
     if (!hintEl) return;
@@ -10904,12 +10883,25 @@ window.pearlBomEnsureReady = renderBomTab;
           values: (parsed.values && typeof parsed.values === "object") ? parsed.values : {},
         };
       }
-    } catch (_) {}
+    } catch (_) {
+      updateSaveBadge("此瀏覽器模式未能自動儲存");
+    }
   }
 
   function saveState() {
     state.updatedAt = new Date().toISOString();
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateSaveBadge();
+    } catch (_) {
+      updateSaveBadge("儲存失敗，請使用匯出 JSON 備份");
+    }
+  }
+
+  function syncFromDomAndSave() {
+    chkEls.forEach((chk) => { state.checks[chk.dataset.sfChk] = chk.checked; });
+    valEls.forEach((inp) => { state.values[inp.dataset.sfVal] = inp.value; });
+    saveState();
   }
 
   function renderState() {
@@ -10930,6 +10922,7 @@ window.pearlBomEnsureReady = renderBomTab;
       progPill.textContent = `進度 ${doneCount} / ${totalCount} 已通過`;
       progPill.classList.toggle("done", doneCount === totalCount && totalCount > 0);
     }
+    updateSaveBadge();
   }
 
   chkEls.forEach((chk) => {
@@ -10947,11 +10940,25 @@ window.pearlBomEnsureReady = renderBomTab;
     });
   });
 
+  // Safeguard persistence when user switches apps or leaves the page
+  window.addEventListener("pagehide", syncFromDomAndSave);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      syncFromDomAndSave();
+    } else if (document.visibilityState === "visible") {
+      loadState();
+      renderState();
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    loadState();
+    renderState();
+  });
+
   if (btnExport) {
     btnExport.addEventListener("click", () => {
       const d = new Date();
-      const pad = (n) => String(n).padStart(2, "0");
-      const name = `pearl-tank-safety-checklist-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+      const name = `pearl-tank-safety-checklist-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.json`;
       const payload = JSON.stringify({
         version: 1,
         updatedAt: new Date().toISOString(),
@@ -10967,7 +10974,7 @@ window.pearlBomEnsureReady = renderBomTab;
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showHint("已匯出檢查紀錄 JSON 檔", false);
+      showHint("已匯出檢查紀錄 JSON 檔案", false);
     });
   }
 
@@ -10997,7 +11004,7 @@ window.pearlBomEnsureReady = renderBomTab;
           renderState();
           showHint("已成功匯入檢查紀錄", false);
         } catch (_) {
-          showHint("匯入失敗：無法讀取 JSON 檔", true);
+          showHint("匯入失敗：無法讀取 JSON 檔案", true);
         }
       };
       reader.readAsText(file, "utf-8");
@@ -11006,7 +11013,7 @@ window.pearlBomEnsureReady = renderBomTab;
 
   if (btnReset) {
     btnReset.addEventListener("click", () => {
-      if (!window.confirm("確定要清空全部 14 項勾選同實測數值嗎？")) return;
+      if (!window.confirm("確定要重設全部 14 項勾選紀錄與實測數值嗎？")) return;
       state = { version: 1, updatedAt: "", checks: {}, values: {} };
       try { localStorage.removeItem(STORE_KEY); } catch (_) {}
       renderState();
@@ -11071,9 +11078,9 @@ window.pearlBomEnsureReady = renderBomTab;
     safety: {
       label: "4. 安全核對",
       steps: [
-        { sel: "#safetyStatusBar", title: "到貨核對進度與備份", desc: "頂部列出 30 mA RCD 與副校批准狀態；勾選進度自動保存，亦可匯出 / 匯入 JSON 紀錄或重設。" },
-        { sel: "#safetyUnboxList", title: "打剔＋按需展開方法與原因", desc: "7 項開箱核對直接打剔；唔明點做先撳「？方法與原因」展開簡短解說，平時收起夠清爽。" },
-        { sel: "#safetyPowerList", title: "未插 ESP32 空載試電與萬用表入門", desc: "步驟 1–5 切記先不插主板，填低實測數值再打剔；上方收起咗萬用表 2 檔位 30 秒入門。" },
+        { sel: "#safetyStatusBar", title: "到貨核對進度與紀錄備份", desc: "頂部顯示 30 mA RCD 確認狀態與通過進度；紀錄會自動儲存於瀏覽器，並支援匯出／匯入 JSON 及重設。" },
+        { sel: "#safetyUnboxList", title: "核對清單與按需展開說明", desc: "完成 7 項開箱核對後即可勾選；如需查閱操作方法或設計原因，請按各項下方的「方法與原因」。" },
+        { sel: "#safetyPowerList", title: "空載試電與萬用表入門", desc: "步驟 1 至 5 切勿插上主板，記錄實測數值後再勾選；上方亦附有可展開的萬用表操作說明。" },
       ],
     },
     guide: {
@@ -11276,7 +11283,17 @@ renderLayerButtons();
 renderDiagram();
 renderChecklist();
 setupControls();
-if (typeof window.pearlBomEnsureReady === "function") window.pearlBomEnsureReady();
+(function restoreLastTab() {
+  const VALID_TABS = new Set(["bom", "2d", "3d", "safety", "guide", "wokwi"]);
+  try {
+    const saved = localStorage.getItem("pearl_tank_last_tab_v1");
+    if (saved && VALID_TABS.has(saved)) {
+      switchViewTab(saved);
+      return;
+    }
+  } catch (_) {}
+  if (typeof window.pearlBomEnsureReady === "function") window.pearlBomEnsureReady();
+})();
 </script>
 </body>
 </html>

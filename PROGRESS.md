@@ -469,3 +469,16 @@
   - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（Console / JS / 貼圖 0 錯誤）。
   - 三尺寸 RWD & 互動實測（`1440×900` / `768×1024` / `390×844`）：預設 `openDetails: 0/17`、`sideDisp: "none"`、全尺寸 `overflowX: false`（手機 `390/390`）、觸控按鈕 `38–40px`、勾選＋實測輸入即時寫入 `localStorage`、Tab 4 Spotlight Tour 3 步對位無越界；已以 `read_file` 實看 6 張桌面與手機截圖確認排版清晰整齊。
 - **下一步**：① 經使用者確認後執行 `git commit & push`（一併發布新版 `docs/interactive-wiring-guide.html` 與 `docs/POST_ARRIVAL_CHECKLIST.md` 至 GitHub Pages）；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 19:03] Tab 4 專業書面語氣、對齊、去重、跳轉置頂與記憶修復 — Antigravity — DONE
+- **依使用者手機實測回饋完成 8 項修訂**：
+  1. [`scripts/render_safety_tab.py`](./scripts/render_safety_tab.py) 與 [`scripts/render_tour.py`](./scripts/render_tour.py)：全面改為專業教師書面繁中（面向學生，零口語）。
+  2. 移除按鈕多餘問號：`？方法與原因` → **`方法與原因 ▾`**。
+  3. 修正編號清單對齊：`.sf-item-row` 改用 3 欄 `grid`（checkbox / 編號圓章 / 內文），各行編號與標題第一行精準對齊。
+  4. 收窄上方面板空隙：標題獨立一行並於右上顯示 `已自動儲存（HH:MM）`，下方膠囊與按鈕改為緊湊並排。
+  5. 移除「`✓ 副校已批准`」徽章，保留 **`✓ 30 mA RCD 已確認`** 與 **`進度 X / 14 已通過`** 並排。
+  6. 刪去與上方清單重複的 `#sfAdvResistors`（電阻與被動保護零件總表），保留不重複的 `#sfAdvLayers`（38/38 四層驗證架構）。
+  7. [`scripts/render_schematic.py`](./scripts/render_schematic.py)：`switchViewTab` 加入目標容器 `scrollTop = 0` 與 `window.scrollTo(0, 0)`，確保由 Tab 4 跳至 Tab 5 必定回到頁首。
+  8. 強化跨重開記憶：`switchViewTab` 記憶並還原最後分頁（`pearl_tank_last_tab_v1`），Tab 4 補上 `pagehide` / `visibilitychange` / `pageshow` 保底同步 `localStorage`。
+- **驗證結果**：`run_full_audit.py` **7/7 ALL PASS**（HTML `615,004 B`）、`test_browser_e2e.py` **7/7 ALL PASS**、`verify_tab4_polish.py` 真實 Chrome `Page.reload` 確認自動回到 Tab 4 且保留 `2 / 14`＋實測電壓、跳 Tab 5 `scrollTop: 0`、手機 `390/390` 零溢位；已實看最新桌面與手機截圖確認整齊美觀。
+- **下一步**：待使用者確認後執行 `git commit & push` 更新 GitHub Pages。

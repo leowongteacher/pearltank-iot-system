@@ -233,9 +233,9 @@ TOUR_JS = r"""
     safety: {
       label: "4. 安全核對",
       steps: [
-        { sel: "#safetyStatusBar", title: "到貨核對進度與備份", desc: "頂部列出 30 mA RCD 與副校批准狀態；勾選進度自動保存，亦可匯出 / 匯入 JSON 紀錄或重設。" },
-        { sel: "#safetyUnboxList", title: "打剔＋按需展開方法與原因", desc: "7 項開箱核對直接打剔；唔明點做先撳「？方法與原因」展開簡短解說，平時收起夠清爽。" },
-        { sel: "#safetyPowerList", title: "未插 ESP32 空載試電與萬用表入門", desc: "步驟 1–5 切記先不插主板，填低實測數值再打剔；上方收起咗萬用表 2 檔位 30 秒入門。" },
+        { sel: "#safetyStatusBar", title: "到貨核對進度與紀錄備份", desc: "頂部顯示 30 mA RCD 確認狀態與通過進度；紀錄會自動儲存於瀏覽器，並支援匯出／匯入 JSON 及重設。" },
+        { sel: "#safetyUnboxList", title: "核對清單與按需展開說明", desc: "完成 7 項開箱核對後即可勾選；如需查閱操作方法或設計原因，請按各項下方的「方法與原因」。" },
+        { sel: "#safetyPowerList", title: "空載試電與萬用表入門", desc: "步驟 1 至 5 切勿插上主板，記錄實測數值後再勾選；上方亦附有可展開的萬用表操作說明。" },
       ],
     },
     guide: {
