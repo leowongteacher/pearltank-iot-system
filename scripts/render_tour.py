@@ -217,8 +217,8 @@ TOUR_JS = r"""
       label: "2. 2D 原理圖",
       steps: [
         { sel: ".primary-nav", title: "主分頁導覽列（1 → 6）", desc: "全部 6 個功能分頁都在最頂，照著數字順序操作最快上手。" },
-        { sel: "#layerFilters", title: "按迴路篩選電線", desc: "點選 24V 燈光、12V 電源、邏輯或水泵，只高亮你想查的那一組線。" },
-        { sel: "#svgStage", title: "互動縮放與點選零件", desc: "手機單指拖曳平移、雙指捏合縮放；點任何零件或電線即可查看耐壓與白話說明。" },
+        { sel: "#layerFilters", title: "按迴路篩選電線", desc: "點選 24V 燈光、12V 電源、邏輯或水泵，只顯示你想查的那一組線。" },
+        { sel: "#svgStage", title: "互動縮放與點選零件", desc: "手機單指拖曳平移、雙指捏合縮放；點任何零件或電線即可查看耐壓與簡單說明。" },
         { sel: "#sideChecklistPanel", title: "W 表裝箱勾選清單", desc: "逐條駁好線就勾選記錄進度，底部支援搜尋及匯出／匯入備份。" },
       ],
     },
@@ -234,14 +234,14 @@ TOUR_JS = r"""
       label: "4. 安全核對",
       steps: [
         { sel: ".alert-warn", title: "上電前必讀紅線", desc: "呢個紅框列出定案關鍵安全規則：繼電器 H 觸發＋下拉電阻，同埋 GPIO38 禁用 RGB。" },
-        { sel: ".safety-table-wrap", title: "電阻與保護零件總表", desc: "分清「必外加」「強烈建議」「已內置」，手機可左右滑動表格睇完整規格。" },
+        { sel: ".safety-table-wrap", title: "電阻與保護零件總表", desc: "分清「必須另加」「強烈建議」「已內置」，手機可左右滑動表格睇完整規格。" },
         { sel: "#btnJumpGuideFromSafety", title: "一鍵跳去施工導覽", desc: "睇完安全核對就按呢個按鈕，直接去 Tab 5 跟住實景步驟裝箱。" },
       ],
     },
     guide: {
       label: "5. 施工導覽",
       steps: [
-        { sel: "#guideStage, .guide-stage-3d", title: "3D 同步裝箱預覽", desc: "每一步都會自動高亮要裝嘅元件同接線；手機單指旋轉、雙指捏合縮放。" },
+        { sel: "#guideStage, .guide-stage-3d", title: "3D 同步裝箱預覽", desc: "每一步都會自動標示要裝嘅元件同接線；手機單指旋轉、雙指捏合縮放。" },
         { sel: ".guide-steps, #guideStepList, #sideGuidePanel", title: "逐步裝箱與驗收清單", desc: "跟住順序逐件完成並勾選，避免漏裝隔離柱、冷壓端子或滴水彎。" },
         { sel: ".primary-nav", title: "最後去 Tab 6 模擬測試", desc: "完成閱讀後可切換至「6 模擬測試」驗證開關同斷電保護邏輯。" },
       ],
@@ -296,16 +296,18 @@ TOUR_JS = r"""
     }
 
     const r = target.getBoundingClientRect();
-    const pad = 6;
-    const left = Math.max(4, r.left - pad);
-    const top = Math.max(4, r.top - pad);
-    const width = Math.min(vw - left - 4, r.width + pad * 2);
-    const height = Math.min(vh - top - 4, r.height + pad * 2);
+    const pad = 4;
+    const left = Math.max(2, r.left - pad);
+    const top = Math.max(2, r.top - pad);
+    const right = Math.min(vw - 2, r.right + pad);
+    const bottom = Math.min(vh - 2, r.bottom + pad);
+    const width = Math.max(12, right - left);
+    const height = Math.max(12, bottom - top);
 
     spotlight.style.left = left + "px";
     spotlight.style.top = top + "px";
-    spotlight.style.width = Math.max(12, width) + "px";
-    spotlight.style.height = Math.max(12, height) + "px";
+    spotlight.style.width = width + "px";
+    spotlight.style.height = height + "px";
 
     const popW = popover.offsetWidth || Math.min(340, vw - 24);
     const popH = popover.offsetHeight || 170;
@@ -347,9 +349,12 @@ TOUR_JS = r"""
 
     activeEl = findTarget(s.sel);
     if (activeEl) {
-      try {
-        activeEl.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
-      } catch (_) {}
+      const pos = getComputedStyle(activeEl).position;
+      if (pos !== "sticky" && pos !== "fixed") {
+        try {
+          activeEl.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
+        } catch (_) {}
+      }
     }
     positionSpotlight();
     requestAnimationFrame(positionSpotlight);

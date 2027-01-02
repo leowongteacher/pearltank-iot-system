@@ -1008,7 +1008,7 @@ def generate_interactive_html(
     <div class="onboarding-head">
       <div class="onboarding-title">👋 第一次使用？<span>照著 1 → 6 順序看最快上手，點擊任一步即可切換：</span></div>
       <div class="onboarding-actions">
-        <button type="button" class="onboarding-start-btn" id="btnObTour">✨ 高亮教我點撳</button>
+        <button type="button" class="onboarding-start-btn" id="btnObTour">✨ 互動教學</button>
         <button type="button" class="onboarding-start-btn" id="btnObStart" style="background:#0f766e;border-color:#0f766e">由第 1 步開始 →</button>
         <button type="button" class="onboarding-close-btn" id="btnObClose">收起導覽</button>
       </div>
@@ -1061,7 +1061,7 @@ def generate_interactive_html(
         <span id="inspectorTag" style="font-size:11px;color:#475569;font-family:var(--font-mono)"></span>
       </div>
       <div class="inspector-body" id="inspector">
-        <div style="color:#475569;font-size:12px">懸停或點擊左側原理圖上的任一零件方塊、符號或電線，即可高亮完整迴路並檢視耐壓與安全備註。</div>
+        <div style="color:#475569;font-size:12px">懸停或點擊左側原理圖上的任一零件方塊、符號或電線，即可標示完整迴路並檢視耐壓與安全備註。</div>
       </div>
       <div style="padding:7px 10px;border-top:1px solid #e2e8f0;background:#f8fafc;font-size:10.8px;line-height:1.48;color:#334155">
         <div style="font-weight:800;color:#0f172a;margin-bottom:3px">🎨 箱內駁線配色標準（22AWG 矽膠軟線）</div>
@@ -1579,7 +1579,7 @@ function showCompInspector(cid) {{
     <div class="note-box" style="margin-top:7px;font-size:11.2px;line-height:1.48">${{esc(c.notes)}}</div>
     <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">端子規格表</div>
     <table class="pin-table" style="margin-top:3px"><thead><tr><th>端子</th><th>工作</th><th>耐壓</th><th>方向</th><th>接地域</th></tr></thead><tbody>${{pinRows}}</tbody></table>
-    <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">相關連線（點擊高亮）：</div>
+    <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">相關連線（點擊標示）：</div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${{chips}}</div>
   `;
   document.querySelectorAll("#inspector .rel-wire").forEach(ch => {{

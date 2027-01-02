@@ -214,7 +214,7 @@ SAFETY_TAB_HTML = """
             </thead>
             <tbody>
               <tr>
-                <td><span class="pill pill-red">必外加</span></td>
+                <td><span class="pill pill-red">必須另加</span></td>
                 <td><code>pH-4502C PO</code> → <code>ADS1115 AIN0</code></td>
                 <td><strong><code>10kΩ + 10kΩ</code></strong><br>1% 精度、1/4W 金屬膜電阻（2:1 分壓）</td>
                 <td><strong>不可省略！</strong>pH 板吃 5V，最高輸出可達 5V；分壓後壓至 <code>≤ 2.50V</code>（ngspice 實算 <code>2.4988V</code>）保護 3.3V ADC。可選於 <code>AIN0</code> 對 <code>GND</code> 並聯一顆 <code>0.1µF</code> 陶瓷電容抗干擾。</td>

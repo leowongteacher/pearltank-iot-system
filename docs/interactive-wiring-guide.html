@@ -2765,7 +2765,7 @@
     <div class="onboarding-head">
       <div class="onboarding-title">👋 第一次使用？<span>照著 1 → 6 順序看最快上手，點擊任一步即可切換：</span></div>
       <div class="onboarding-actions">
-        <button type="button" class="onboarding-start-btn" id="btnObTour">✨ 高亮教我點撳</button>
+        <button type="button" class="onboarding-start-btn" id="btnObTour">✨ 互動教學</button>
         <button type="button" class="onboarding-start-btn" id="btnObStart" style="background:#0f766e;border-color:#0f766e">由第 1 步開始 →</button>
         <button type="button" class="onboarding-close-btn" id="btnObClose">收起導覽</button>
       </div>
@@ -2948,7 +2948,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="pill pill-red">必外加</span></td>
+                <td><span class="pill pill-red">必須另加</span></td>
                 <td><code>pH-4502C PO</code> → <code>ADS1115 AIN0</code></td>
                 <td><strong><code>10kΩ + 10kΩ</code></strong><br>1% 精度、1/4W 金屬膜電阻（2:1 分壓）</td>
                 <td><strong>不可省略！</strong>pH 板吃 5V，最高輸出可達 5V；分壓後壓至 <code>≤ 2.50V</code>（ngspice 實算 <code>2.4988V</code>）保護 3.3V ADC。可選於 <code>AIN0</code> 對 <code>GND</code> 並聯一顆 <code>0.1µF</code> 陶瓷電容抗干擾。</td>
@@ -3254,7 +3254,7 @@
         <span id="inspectorTag" style="font-size:11px;color:#475569;font-family:var(--font-mono)"></span>
       </div>
       <div class="inspector-body" id="inspector">
-        <div style="color:#475569;font-size:12px">懸停或點擊左側原理圖上的任一零件方塊、符號或電線，即可高亮完整迴路並檢視耐壓與安全備註。</div>
+        <div style="color:#475569;font-size:12px">懸停或點擊左側原理圖上的任一零件方塊、符號或電線，即可標示完整迴路並檢視耐壓與安全備註。</div>
       </div>
       <div style="padding:7px 10px;border-top:1px solid #e2e8f0;background:#f8fafc;font-size:10.8px;line-height:1.48;color:#334155">
         <div style="font-weight:800;color:#0f172a;margin-bottom:3px">🎨 箱內駁線配色標準（22AWG 矽膠軟線）</div>
@@ -3789,7 +3789,7 @@ function showCompInspector(cid) {
     <div class="note-box" style="margin-top:7px;font-size:11.2px;line-height:1.48">${esc(c.notes)}</div>
     <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">端子規格表</div>
     <table class="pin-table" style="margin-top:3px"><thead><tr><th>端子</th><th>工作</th><th>耐壓</th><th>方向</th><th>接地域</th></tr></thead><tbody>${pinRows}</tbody></table>
-    <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">相關連線（點擊高亮）：</div>
+    <div style="margin-top:8px;font-size:11px;font-weight:700;color:#334155">相關連線（點擊標示）：</div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${chips}</div>
   `;
   document.querySelectorAll("#inspector .rel-wire").forEach(ch => {
@@ -7742,7 +7742,7 @@ switchViewTab = function(tab) {
       ],
       reason: "全箱 95% 採冷壓端子＋免螺絲端子工藝可防潮抗鬆脫；僅兩處預焊可大幅降低錯焊風險並方便日後抽換零件。",
       cam: { theta: 0.04, phi: 1.48, radius: 58, tx: -11.0, ty: 7.0, tz: 1.8 },
-      caption: "步驟 4a：高亮標示需要預焊與檢查極性的零件（箱內 ph_divider 洞洞板與左上兩顆箱外 1N5408 二極管）。",
+      caption: "步驟 4a：標示需要預焊與檢查極性的零件（箱內 ph_divider 洞洞板與左上兩顆箱外 1N5408 二極管）。",
       mode: "box",
       showDinRail: true,
       showComps: INTERNAL_IDS.concat(["diode_d1", "diode_d2"]),
@@ -7824,7 +7824,7 @@ switchViewTab = function(tab) {
       ],
       reason: "ESP32-S3 屬純 3.3V 耐壓晶片且 GPIO35–37 為片內 Octal PSRAM 專用，統一從 3.3V 分線排供電並避開禁區可杜絕燒板與當機。",
       cam: { theta: 0.03, phi: 1.50, radius: 44, tx: 0.0, ty: 2.0, tz: 1.8 },
-      caption: "步驟 4d：高亮全部箱內 3.3V 供電、I²C、RS485 TTL 與繼電器線圈訊號線（與 Tab 2 完全一致）。",
+      caption: "步驟 4d：標示全部箱內 3.3V 供電、I²C、RS485 TTL 與繼電器線圈訊號線（與 Tab 2 完全一致）。",
       mode: "box",
       showDinRail: true,
       showComps: INTERNAL_IDS.concat(LIGHT_EXT_IDS, ["psu_12v_main"]),
@@ -7851,7 +7851,7 @@ switchViewTab = function(tab) {
       ],
       reason: "NO1/NC2 構成硬體級 Fail-Safe：當機或斷電時補水必停（防淹水）、循環必續轉（保珍珠蚌溶氧），按急停亦只停補水不缺氧。",
       cam: { theta: -0.02, phi: 1.52, radius: 74, tx: -18.5, ty: 2.0, tz: 1.8 },
-      caption: "步驟 4e：高亮左側外部水泵與超聲波區（暖橙 NO1 補水泵、藍色 NC2 循環泵、A02YYUW 超聲波），全部經箱底 U 型滴水彎進箱。",
+      caption: "步驟 4e：標示左側外部水泵與超聲波區（暖橙 NO1 補水泵、藍色 NC2 循環泵、A02YYUW 超聲波），全部經箱底 U 型滴水彎進箱。",
       mode: "box",
       showDinRail: true,
       showComps: INTERNAL_IDS.concat(LIGHT_EXT_IDS, ["psu_12v_main"], PUMP_EXT_IDS),
@@ -10169,8 +10169,8 @@ window.pearlBomEnsureReady = renderBomTab;
       label: "2. 2D 原理圖",
       steps: [
         { sel: ".primary-nav", title: "主分頁導覽列（1 → 6）", desc: "全部 6 個功能分頁都在最頂，照著數字順序操作最快上手。" },
-        { sel: "#layerFilters", title: "按迴路篩選電線", desc: "點選 24V 燈光、12V 電源、邏輯或水泵，只高亮你想查的那一組線。" },
-        { sel: "#svgStage", title: "互動縮放與點選零件", desc: "手機單指拖曳平移、雙指捏合縮放；點任何零件或電線即可查看耐壓與白話說明。" },
+        { sel: "#layerFilters", title: "按迴路篩選電線", desc: "點選 24V 燈光、12V 電源、邏輯或水泵，只顯示你想查的那一組線。" },
+        { sel: "#svgStage", title: "互動縮放與點選零件", desc: "手機單指拖曳平移、雙指捏合縮放；點任何零件或電線即可查看耐壓與簡單說明。" },
         { sel: "#sideChecklistPanel", title: "W 表裝箱勾選清單", desc: "逐條駁好線就勾選記錄進度，底部支援搜尋及匯出／匯入備份。" },
       ],
     },
@@ -10186,14 +10186,14 @@ window.pearlBomEnsureReady = renderBomTab;
       label: "4. 安全核對",
       steps: [
         { sel: ".alert-warn", title: "上電前必讀紅線", desc: "呢個紅框列出定案關鍵安全規則：繼電器 H 觸發＋下拉電阻，同埋 GPIO38 禁用 RGB。" },
-        { sel: ".safety-table-wrap", title: "電阻與保護零件總表", desc: "分清「必外加」「強烈建議」「已內置」，手機可左右滑動表格睇完整規格。" },
+        { sel: ".safety-table-wrap", title: "電阻與保護零件總表", desc: "分清「必須另加」「強烈建議」「已內置」，手機可左右滑動表格睇完整規格。" },
         { sel: "#btnJumpGuideFromSafety", title: "一鍵跳去施工導覽", desc: "睇完安全核對就按呢個按鈕，直接去 Tab 5 跟住實景步驟裝箱。" },
       ],
     },
     guide: {
       label: "5. 施工導覽",
       steps: [
-        { sel: "#guideStage, .guide-stage-3d", title: "3D 同步裝箱預覽", desc: "每一步都會自動高亮要裝嘅元件同接線；手機單指旋轉、雙指捏合縮放。" },
+        { sel: "#guideStage, .guide-stage-3d", title: "3D 同步裝箱預覽", desc: "每一步都會自動標示要裝嘅元件同接線；手機單指旋轉、雙指捏合縮放。" },
         { sel: ".guide-steps, #guideStepList, #sideGuidePanel", title: "逐步裝箱與驗收清單", desc: "跟住順序逐件完成並勾選，避免漏裝隔離柱、冷壓端子或滴水彎。" },
         { sel: ".primary-nav", title: "最後去 Tab 6 模擬測試", desc: "完成閱讀後可切換至「6 模擬測試」驗證開關同斷電保護邏輯。" },
       ],
@@ -10248,16 +10248,18 @@ window.pearlBomEnsureReady = renderBomTab;
     }
 
     const r = target.getBoundingClientRect();
-    const pad = 6;
-    const left = Math.max(4, r.left - pad);
-    const top = Math.max(4, r.top - pad);
-    const width = Math.min(vw - left - 4, r.width + pad * 2);
-    const height = Math.min(vh - top - 4, r.height + pad * 2);
+    const pad = 4;
+    const left = Math.max(2, r.left - pad);
+    const top = Math.max(2, r.top - pad);
+    const right = Math.min(vw - 2, r.right + pad);
+    const bottom = Math.min(vh - 2, r.bottom + pad);
+    const width = Math.max(12, right - left);
+    const height = Math.max(12, bottom - top);
 
     spotlight.style.left = left + "px";
     spotlight.style.top = top + "px";
-    spotlight.style.width = Math.max(12, width) + "px";
-    spotlight.style.height = Math.max(12, height) + "px";
+    spotlight.style.width = width + "px";
+    spotlight.style.height = height + "px";
 
     const popW = popover.offsetWidth || Math.min(340, vw - 24);
     const popH = popover.offsetHeight || 170;
@@ -10299,9 +10301,12 @@ window.pearlBomEnsureReady = renderBomTab;
 
     activeEl = findTarget(s.sel);
     if (activeEl) {
-      try {
-        activeEl.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
-      } catch (_) {}
+      const pos = getComputedStyle(activeEl).position;
+      if (pos !== "sticky" && pos !== "fixed") {
+        try {
+          activeEl.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
+        } catch (_) {}
+      }
     }
     positionSpotlight();
     requestAnimationFrame(positionSpotlight);
