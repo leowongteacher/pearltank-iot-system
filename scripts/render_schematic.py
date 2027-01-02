@@ -17,7 +17,7 @@ from typing import Any
 
 from render_3d_tab import THREE_TAB_CSS, THREE_TAB_HTML, THREE_TAB_JS
 from render_bom_tab import BOM_TAB_CSS, BOM_TAB_HTML, BOM_TAB_JS, load_bom_data
-from render_safety_tab import SAFETY_TAB_CSS, SAFETY_TAB_HTML
+from render_safety_tab import SAFETY_TAB_CSS, SAFETY_TAB_HTML, SAFETY_TAB_JS
 from render_wokwi_tab import WOKWI_TAB_CSS, WOKWI_TAB_HTML, WOKWI_SIDEBAR_HTML, WOKWI_TAB_JS
 from render_guide_tab import GUIDE_TAB_CSS, GUIDE_TAB_HTML, GUIDE_SIDEBAR_HTML, GUIDE_TAB_JS
 from render_tour import TOUR_CSS, TOUR_HTML, TOUR_JS
@@ -1945,7 +1945,7 @@ switchViewTab = function(tab) {{
     bom: "🛒 採購清單 (BOM) · 核對物料預算、搜尋規格與收貨勾選",
     "2d": "📐 2D 工程原理圖 · 點選零件或電線查看耐壓與接線說明",
     "3d": "📦 3D 實體裝箱接線圖 · 旋轉縮放對照控制箱內擺位",
-    safety: "🛡️ 安全核對指南 · 上電前必讀電阻、保護與萬用表 SOP",
+    safety: "🛡️ 安全核對 · 到貨開箱點收與空載試電（可按需展開方法與原因）",
     guide: "🔧 互動施工導覽 · 跟著步驟逐件裝箱與驗收",
     wokwi: "⚡ Wokwi 模擬測試 · 免硬體測試開關與斷電保護",
   }};
@@ -1957,6 +1957,7 @@ switchViewTab = function(tab) {{
   document.body.classList.toggle("toolbar-hidden", !showToolbar);
   if (workspaceEl) {{
     workspaceEl.classList.toggle("tab-bom", tab === "bom");
+    workspaceEl.classList.toggle("tab-safety", tab === "safety");
   }}
   if (sidePanelEl) {{
     sidePanelEl.classList.toggle("tab-guide", tab === "guide");
@@ -1989,6 +1990,7 @@ switchViewTab = function(tab) {{
 {WOKWI_TAB_JS}
 {GUIDE_TAB_JS}
 {BOM_TAB_JS}
+{SAFETY_TAB_JS}
 {TOUR_JS}
 document.querySelectorAll(".view-tab").forEach(b => b.addEventListener("click", () => switchViewTab(b.dataset.tab)));
 // Beginner onboarding toggle (persisted per browser)

@@ -29,6 +29,7 @@
 - **採購狀態（全港幣 `HK$4,241.89` 含集運預留，距 `HK$5,000` 門檻餘 `HK$758.11`）**：
   - 淘寶：**57 / 57** 項已付款待發貨；香港 e絡盟：**4 / 5** 項已下單（`A4`/`A5`/`B11`/`B12`）。
   - 待辦小項：跟進 **`A6`**（14 吋螢幕黑色 27W PD 火牛 `SC1154` 併單）、本地採購 **`B35`**（ORP 468mV / 3M KCl 校準液）與 1 粒 `CR2032` 電池。
+  - **校方場地安全核實**：5 樓走廊插座已確認具 **`30 mA RCD`**，**副校長已批准**使用。
 - **正式控制韌體邏輯**：**延後至硬體到貨後啟動**（Phase 6）；現階段 `firmware/selftest/selftest.ino` 僅作開機與 GPIO 煙霧測試。
 
 ---
@@ -448,3 +449,23 @@
   - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（Console / JS / 貼圖 0 錯誤）。
   - 手機 `390×844` 實機 Chrome 檢查（`verify_tab6_and_tour.py`）：`btnHeight: 42px`、`footerOverlapsPanel: false`（`panelBottom: 812`, `footerTop: 820`）、`scrollWidth: 390 === innerWidth: 390`；實看 `mobile_wokwi_steps.png`、`mobile_wokwi_tour.png`、`mobile_2d_tour.png` 確認排版整齊且聚光燈框精準對位。
 - **下一步**：已依使用者指示 `git commit & push` 至 GitHub Pages；待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 18:13] 新增學生版到貨點收與空載試電手冊 ＋ 確認 RCD 批准 — Antigravity — DONE
+- **已確認事項**：5 樓走廊插座已確認具 **`30 mA RCD`**，**副校長已批准**使用。
+- **新增文件**：[`docs/POST_ARRIVAL_CHECKLIST.md`](./docs/POST_ARRIVAL_CHECKLIST.md)（第一部分為可打印打剔之開箱核對＋未插 ESP32 試電紀錄表；第二部分以香港中學生閱讀程度、編號清單說明萬用表 Beep 檔 / DCV 檔用法及每項安全測試原因，零重複精簡排版）。
+- **下一步**：待淘寶到貨後依該手冊進行開箱核對與空載試電，完成後啟動 Phase 6 正式控制韌體開發；如需發布 `docs/POST_ARRIVAL_CHECKLIST.md` 至遠端，請明確指示再執行 `git commit & push`。
+
+### [2027-01-02 18:35] 重設計互動網頁 Tab 4（合併打剔表＋預設收合「方法與原因」） — Antigravity — DONE
+- **核心改動**：
+  - [`scripts/render_safety_tab.py`](./scripts/render_safety_tab.py)：不新增第 7 個分頁，改為全寬專注排版（`.workspace.tab-safety` 隱藏無關 2D/3D 右側欄）。
+    - 頂部狀態列顯示 **`✓ 30 mA RCD 已確認`**、**`✓ 副校已批准`**、**`進度 X / 14 已通過`**，以及成對的 **`匯出紀錄 JSON` / `匯入紀錄` / `重設`**（支援 `localStorage` 自動儲存）。
+    - 將「開箱點收（7 項）」與「未插 ESP32 空載試電（7 步，含實測數值輸入格）」合併為單一清爽互動核對清單；所有 **14 項「？方法與原因」**、**萬用表 2 檔位 30 秒入門** 及 **進階工程參考表（電阻保護表＋38/38 四層驗證架構）** 共 **17 個 `<details>` 全部預設關閉**，有需要才展開。
+    - 底部保留精簡 **`前往 Tab 5 互動施工導覽 →`** 按鈕（`#btnJumpGuideFromSafety`）。
+    - 移除品牌名稱 `Waveshare` 以符合 `test_threejs_3d.py` Check 7 規範，並維持自然香港繁中用詞（零禁用詞）。
+  - [`scripts/render_schematic.py`](./scripts/render_schematic.py)：匯入並掛載 `SAFETY_TAB_JS`、切換分頁時 toggle `.tab-safety`、更新 Tab 4 頂列副標題文案。
+  - [`scripts/render_tour.py`](./scripts/render_tour.py)：更新 Tab 4 Spotlight Tour 3 步導覽 selector 對齊新排版。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（`docs/interactive-wiring-guide.html` `617,413 B`）。
+  - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（Console / JS / 貼圖 0 錯誤）。
+  - 三尺寸 RWD & 互動實測（`1440×900` / `768×1024` / `390×844`）：預設 `openDetails: 0/17`、`sideDisp: "none"`、全尺寸 `overflowX: false`（手機 `390/390`）、觸控按鈕 `38–40px`、勾選＋實測輸入即時寫入 `localStorage`、Tab 4 Spotlight Tour 3 步對位無越界；已以 `read_file` 實看 6 張桌面與手機截圖確認排版清晰整齊。
+- **下一步**：① 經使用者確認後執行 `git commit & push`（一併發布新版 `docs/interactive-wiring-guide.html` 與 `docs/POST_ARRIVAL_CHECKLIST.md` 至 GitHub Pages）；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。

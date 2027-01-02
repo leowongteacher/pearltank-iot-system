@@ -233,9 +233,9 @@ TOUR_JS = r"""
     safety: {
       label: "4. 安全核對",
       steps: [
-        { sel: ".alert-warn", title: "上電前必讀紅線", desc: "呢個紅框列出定案關鍵安全規則：繼電器 H 觸發＋下拉電阻，同埋 GPIO38 禁用 RGB。" },
-        { sel: ".safety-table-wrap", title: "電阻與保護零件總表", desc: "分清「必須另加」「強烈建議」「已內置」，手機可左右滑動表格睇完整規格。" },
-        { sel: "#btnJumpGuideFromSafety", title: "一鍵跳去施工導覽", desc: "睇完安全核對就按呢個按鈕，直接去 Tab 5 跟住實景步驟裝箱。" },
+        { sel: "#safetyStatusBar", title: "到貨核對進度與備份", desc: "頂部列出 30 mA RCD 與副校批准狀態；勾選進度自動保存，亦可匯出 / 匯入 JSON 紀錄或重設。" },
+        { sel: "#safetyUnboxList", title: "打剔＋按需展開方法與原因", desc: "7 項開箱核對直接打剔；唔明點做先撳「？方法與原因」展開簡短解說，平時收起夠清爽。" },
+        { sel: "#safetyPowerList", title: "未插 ESP32 空載試電與萬用表入門", desc: "步驟 1–5 切記先不插主板，填低實測數值再打剔；上方收起咗萬用表 2 檔位 30 秒入門。" },
       ],
     },
     guide: {
