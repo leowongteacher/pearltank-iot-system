@@ -434,3 +434,17 @@
   - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（0 Console / JS / 貼圖錯誤；實看 `_e2e_tab1_2d.png`、`_e2e_tab4_wokwi.png`）。
   - 三尺寸實機 Chrome 檢查（`1920×1080` / `768×1024` / `390×844` × 6 分頁）：**18/18 零水平溢位（`overflowX: false`）**、手機 2D 觸控平移與捏合縮放 PASS、`EXCEPTIONS: []`、`CONSOLE_ERRORS: []`，實看 `mobile_bom.png`、`mobile_2d.png`、`tablet_bom.png` 確認排版整齊清晰。
 - **下一步**：① 待使用者確認後 `git commit & push` 至 GitHub Pages（`leowongteacher.github.io` 需 push 後才會更新為新版）；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 17:32] 修復 Tab 6 手機版重疊／觸控熱區＋新增全 6 分頁 Spotlight Tour 聚光燈導覽 — Antigravity — DONE
+- **Tab 6（Wokwi 模擬測試）手機版修復**（[`scripts/render_wokwi_tab.py`](./scripts/render_wokwi_tab.py)）：
+  - 於 `@media (max-width: 1120px)` 重設 `.side-wokwi-panel { flex: 0 0 auto; height: auto; overflow: visible; }` 與 `.side-wokwi-panel .wk-guide-body { max-height: none; overflow-y: visible; }`，徹底消除 `<footer>` 疊加在「建議測試步驟」標題上的問題與手機巢狀捲動（Nested Scroll）。
+  - 放大手機版觸控熱區（Touch Target）：`.wk-mini-btn`（`找按鈕` / `▶ 示範`）提升至 `min-height: 42px`、`checkbox` 放大至 `22×22px`、`.wk-toggle` 提升至 `min-height: 40px`、加大步驟卡片與按鈕間距。
+- **全 6 分頁 Spotlight Tour 聚光燈導覽**（新增 [`scripts/render_tour.py`](./scripts/render_tour.py) 並整合至 [`scripts/render_schematic.py`](./scripts/render_schematic.py)）：
+  - 零外部相依、100% 離線可用；提供 **半透明遮罩＋目標鏤空發光脈動框＋浮動步驟氣泡卡（`1/3`、`← 上一步`、`下一步 →`、`略過導覽 ✕`）**，覆蓋全部 6 個分頁（每頁 3–4 步），並支援鍵盤 `←/→/Esc` 與 `localStorage` 記憶已看狀態。
+  - 頂部主導覽列新增常駐 **`？本頁導覽`**（未讀分頁顯示提示圓點），點擊即啟動當頁教學；新手導覽條亦新增 **`✨ 高亮教我點撳`** 按鈕。
+  - 實測修正 `scrollIntoView` 平滑捲動造成高亮框飄移問題（改為 `behavior: "auto"` + `requestAnimationFrame` 即時鎖位），並將範例搜尋詞 `明緯` 去牌子化改為型號 `GST25B12` 以通過 `test_threejs_3d.py` Check 7。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（HTML `582,061 B`）。
+  - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（Console / JS / 貼圖 0 錯誤）。
+  - 手機 `390×844` 實機 Chrome 檢查（`verify_tab6_and_tour.py`）：`btnHeight: 42px`、`footerOverlapsPanel: false`（`panelBottom: 812`, `footerTop: 820`）、`scrollWidth: 390 === innerWidth: 390`；實看 `mobile_wokwi_steps.png`、`mobile_wokwi_tour.png`、`mobile_2d_tour.png` 確認排版整齊且聚光燈框精準對位。
+- **下一步**：已依使用者指示 `git commit & push` 至 GitHub Pages；待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。

@@ -276,8 +276,23 @@ WOKWI_TAB_CSS = """
   @media (max-width: 1120px) {
     .stage-wokwi { min-height: 0; }
     .wk-canvas-wrap { min-height: 320px; height: 48vh; max-height: 480px; }
-    .side-wokwi-panel { overflow: visible; }
-    .side-wokwi-panel > .panel:first-child { max-height: none; }
+    .side-wokwi-panel {
+      flex: 0 0 auto;
+      height: auto;
+      overflow: visible;
+    }
+    .side-wokwi-panel > .panel:first-child {
+      flex: 0 0 auto;
+      max-height: none;
+    }
+    .side-wokwi-panel > .panel:last-child {
+      flex: 0 0 auto;
+      min-height: 0;
+    }
+    .side-wokwi-panel .wk-guide-body {
+      max-height: none;
+      overflow-y: visible;
+    }
   }
   @media (max-width: 640px) {
     .wk-topbar { padding: 6px 10px; gap: 6px; }
@@ -285,11 +300,27 @@ WOKWI_TAB_CSS = """
     .wk-clock { font-size: 11.5px; padding: 3px 8px; }
     .wk-canvas-wrap { min-height: 250px; height: 42vh; max-height: 360px; }
     .wk-canvas-hint { display: none; }
-    .wk-tune-bar { padding: 7px 10px; gap: 8px; font-size: 11px; }
-    .wk-slider-item { flex: 1 1 100%; justify-content: space-between; }
-    .wk-slider-item input[type="range"] { flex: 1; width: auto; max-width: 165px; }
-    .wk-dock { padding: 8px 10px 10px; max-height: none; }
-    .wk-term { height: 140px; font-size: 10.5px; }
+    .wk-tune-bar { padding: 8px 10px; gap: 9px; font-size: 11.5px; }
+    .wk-slider-item { flex: 1 1 100%; justify-content: space-between; min-height: 36px; }
+    .wk-slider-item input[type="range"] { flex: 1; width: auto; max-width: 175px; min-height: 28px; }
+    .wk-toggle { min-height: 40px; padding: 6px 11px; font-size: 12px; }
+    .wk-dock { padding: 8px 10px 12px; max-height: none; }
+    .wk-term { height: 150px; font-size: 10.5px; }
+    .wk-check-list { gap: 8px; }
+    .wk-check-item { padding: 10px 11px; gap: 10px; border-radius: 9px; }
+    .wk-check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; }
+    .wk-check-label { font-size: 12.5px; line-height: 1.48; }
+    .wk-step-actions { gap: 8px; margin-top: 6px; }
+    .wk-mini-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #wkGuideReset { min-height: 36px; padding: 4px 11px; font-size: 12px; }
   }
   .wk-guide-prog {
     font-family: var(--font-mono);

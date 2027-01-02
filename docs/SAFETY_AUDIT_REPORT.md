@@ -1,6 +1,6 @@
 # Pearl Tank 盒 B 安全雙重覆核報告（Safety Audit Report）
 
-- **產出時間**：2027-01-02 16:58
+- **產出時間**：2027-01-02 17:32
 - **單一真相來源**：`hardware/wiring.yaml`（SHA-256：`b2d1cd7e9a99`）
 - **總結果**：**ALL PASS（全數通過）**
 - **執行指令**：`python scripts/run_full_audit.py`
@@ -117,7 +117,7 @@
 ### 4. 單一真相來源一鍵同步生成（exit=0）
 ```text
 [VERIFIED] wiring.yaml 零錯誤（SHA-256: b2d1cd7e9a99），開始一源多出生成...
-  [GENERATED] docs/interactive-wiring-guide.html (565,939 B)
+  [GENERATED] docs/interactive-wiring-guide.html (582,061 B)
   [GENERATED] firmware/hal/board_pins.h (3,175 B)
   [GENERATED] wokwi/diagram.json (14,217 B)
   [GENERATED] wokwi/wokwi.toml (171 B)

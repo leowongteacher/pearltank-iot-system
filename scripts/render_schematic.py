@@ -20,6 +20,7 @@ from render_bom_tab import BOM_TAB_CSS, BOM_TAB_HTML, BOM_TAB_JS, load_bom_data
 from render_safety_tab import SAFETY_TAB_CSS, SAFETY_TAB_HTML
 from render_wokwi_tab import WOKWI_TAB_CSS, WOKWI_TAB_HTML, WOKWI_SIDEBAR_HTML, WOKWI_TAB_JS
 from render_guide_tab import GUIDE_TAB_CSS, GUIDE_TAB_HTML, GUIDE_SIDEBAR_HTML, GUIDE_TAB_JS
+from render_tour import TOUR_CSS, TOUR_HTML, TOUR_JS
 
 
 def _safe_json_for_script(obj: Any) -> str:
@@ -974,6 +975,7 @@ def generate_interactive_html(
 {SAFETY_TAB_CSS}
 {WOKWI_TAB_CSS}
 {GUIDE_TAB_CSS}
+{TOUR_CSS}
 </style>
 </head>
 <body>
@@ -998,7 +1000,7 @@ def generate_interactive_html(
     <button type="button" class="view-tab" data-tab="guide" role="tab"><span class="tab-step">5</span>施工導覽</button>
     <button type="button" class="view-tab" data-tab="wokwi" role="tab"><span class="tab-step">6</span>模擬測試</button>
   </div>
-  <button type="button" class="nav-help-btn" id="btnToggleOnboarding">？新手導覽</button>
+  <button type="button" class="nav-tour-btn" id="btnStartPageTour" title="啟動本頁聚光燈互動教學"><span class="nav-tour-dot"></span>？本頁導覽</button>
 </nav>
 
 <section class="onboarding-bar" id="onboardingBar" aria-label="新手 6 步導覽">
@@ -1006,7 +1008,8 @@ def generate_interactive_html(
     <div class="onboarding-head">
       <div class="onboarding-title">👋 第一次使用？<span>照著 1 → 6 順序看最快上手，點擊任一步即可切換：</span></div>
       <div class="onboarding-actions">
-        <button type="button" class="onboarding-start-btn" id="btnObStart">由第 1 步開始 →</button>
+        <button type="button" class="onboarding-start-btn" id="btnObTour">✨ 高亮教我點撳</button>
+        <button type="button" class="onboarding-start-btn" id="btnObStart" style="background:#0f766e;border-color:#0f766e">由第 1 步開始 →</button>
         <button type="button" class="onboarding-close-btn" id="btnObClose">收起導覽</button>
       </div>
     </div>
@@ -1095,6 +1098,7 @@ def generate_interactive_html(
 <footer>
   浸信會呂明才中學珍珠學會 · 由 <code>scripts/generate_all.py</code> 自已驗證的 <code>hardware/wiring.yaml</code> 單一真相來源自動生成（含離線本地 Three.js 3D 視圖）
 </footer>
+{TOUR_HTML}
 
 <script src="vendor/three.min.js"></script>
 <script src="vendor/part_textures.js?v={tex_ver}"></script>
@@ -1978,10 +1982,14 @@ switchViewTab = function(tab) {{
   if (tab === "guide" && typeof window.pearlGuideEnsureReady === "function") {{
     window.pearlGuideEnsureReady();
   }}
+  if (typeof window.pearlUpdateTourDot === "function") {{
+    window.pearlUpdateTourDot();
+  }}
 }};
 {WOKWI_TAB_JS}
 {GUIDE_TAB_JS}
 {BOM_TAB_JS}
+{TOUR_JS}
 document.querySelectorAll(".view-tab").forEach(b => b.addEventListener("click", () => switchViewTab(b.dataset.tab)));
 // Beginner onboarding toggle (persisted per browser)
 (function initOnboarding() {{
