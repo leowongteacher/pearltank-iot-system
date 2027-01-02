@@ -215,8 +215,17 @@ GUIDE_TAB_CSS = """
     background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e2e8f0 100%);
     overflow: hidden;
     touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
-  .guide-stage-3d canvas { display: block; width: 100%; height: 100%; }
+  .guide-stage-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
   .guide-3d-hud {
     position: absolute;
     left: 10px;
@@ -377,7 +386,7 @@ GUIDE_TAB_HTML = """
             </div>
             <div class="guide-stage-3d" id="guideStage3d">
               <div class="guide-3d-badge" id="guide3dBadge">Step 1 / 10</div>
-              <div class="guide-3d-hud">操作：<strong>左鍵點選零件／電線</strong> · <strong>右鍵旋轉</strong> · <strong>滾輪中鍵平移</strong> · 滾輪縮放</div>
+              <div class="guide-3d-hud">操作：<strong>左鍵／點一下選取零件</strong> · <strong>右鍵／單指拖曳旋轉</strong> · <strong>中鍵平移</strong> · <strong>雙指捏合縮放與平移</strong> · 滾輪縮放</div>
             </div>
             <div class="guide-caption" id="guideCaption"></div>
           </section>
@@ -2179,49 +2188,31 @@ GUIDE_TAB_JS = """
     gSensorMiniBoxGroup.visible = false;
     gBoxSceneGroup.add(gSensorMiniBoxGroup);
 
-    // === Full CAD Mouse Controls (IDENTICAL to Tab 2: Right=Rotate, Middle=Pan, Left=Select, Wheel=Zoom) ===
+    // === Full CAD Mouse + Tablet Touch Controls (IDENTICAL to Tab 2) ===
+    //   Mouse: Right=Rotate, Middle=Pan, Left=Select, Wheel=Zoom
+    //   Touch: 1-finger drag=Rotate, 1-finger tap=Select, 2-finger pinch/drag=Zoom + Pan
     const dom = gRenderer.domElement;
     let gDragging = false, gMoved = false, gDragBtn = -1, lx = 0, ly = 0;
+    const gActiveTouches = new Map();
+    let gTouchMoved = false, gTouchMultiUsed = false, gLastPinchDist = 0, gLastPinchMidX = 0, gLastPinchMidY = 0;
 
-    dom.addEventListener("contextmenu", e => e.preventDefault());
-    dom.addEventListener("auxclick", e => { if (e.button === 1) e.preventDefault(); });
-    dom.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
-    dom.addEventListener("pointerdown", e => {
-      e.stopPropagation();
-      if (e.button === 1) e.preventDefault();
-      gDragging = true;
-      gMoved = false;
-      gDragBtn = e.button;
-      lx = e.clientX;
-      ly = e.clientY;
-      dom.setPointerCapture?.(e.pointerId);
-    });
-    dom.addEventListener("pointermove", e => {
-      if (!gDragging) return;
-      const dx = e.clientX - lx;
-      const dy = e.clientY - ly;
-      if (Math.abs(dx) + Math.abs(dy) > 3) gMoved = true;
-      lx = e.clientX;
-      ly = e.clientY;
-      if (gDragBtn === 1) {
-        gOrbit.target.x -= dx * 0.06;
-        gOrbit.target.y += dy * 0.06;
-        gUpdateCam();
-      } else if (gDragBtn === 2) {
-        gOrbit.theta -= dx * 0.008;
-        gOrbit.phi = Math.max(0.25, Math.min(2.85, gOrbit.phi - dy * 0.008));
-        gUpdateCam();
-      }
-    });
-    dom.addEventListener("pointerup", e => {
-      const btn = e.button;
-      gDragging = false;
-      gDragBtn = -1;
-      if (gMoved || btn !== 0 || GUIDE_STEPS[curStep].mode === "site") return;
+    function getGuideTouchPair() {
+      const pts = Array.from(gActiveTouches.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        midX: (pts[0].x + pts[1].x) * 0.5,
+        midY: (pts[0].y + pts[1].y) * 0.5,
+      };
+    }
+
+    function handleGuideSelectAt(clientX, clientY) {
+      if (GUIDE_STEPS[curStep].mode === "site") return;
       const rect = dom.getBoundingClientRect();
       const mouse = new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
       );
       const ray = new THREE.Raycaster();
       ray.setFromCamera(mouse, gCam);
@@ -2240,6 +2231,112 @@ GUIDE_TAB_JS = """
           if (w) showWireInspector(w);
         }
       }
+    }
+
+    dom.addEventListener("contextmenu", e => e.preventDefault());
+    dom.addEventListener("auxclick", e => { if (e.button === 1) e.preventDefault(); });
+    dom.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
+    dom.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      if (e.pointerType === "touch") {
+        e.preventDefault();
+        gActiveTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { dom.setPointerCapture?.(e.pointerId); } catch (_) {}
+        if (gActiveTouches.size === 1) {
+          gTouchMoved = false;
+          gTouchMultiUsed = false;
+        } else if (gActiveTouches.size >= 2) {
+          gTouchMultiUsed = true;
+          const m = getGuideTouchPair();
+          gLastPinchDist = m.dist;
+          gLastPinchMidX = m.midX;
+          gLastPinchMidY = m.midY;
+        }
+        return;
+      }
+      if (e.button === 1) e.preventDefault();
+      gDragging = true;
+      gMoved = false;
+      gDragBtn = e.button;
+      lx = e.clientX;
+      ly = e.clientY;
+      try { dom.setPointerCapture?.(e.pointerId); } catch (_) {}
+    });
+    dom.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") {
+        if (!gActiveTouches.has(e.pointerId)) return;
+        e.preventDefault();
+        const prev = gActiveTouches.get(e.pointerId);
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        gActiveTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (gActiveTouches.size === 1 && !gTouchMultiUsed) {
+          if (Math.abs(dx) + Math.abs(dy) > 4) gTouchMoved = true;
+          gOrbit.theta -= dx * 0.008;
+          gOrbit.phi = Math.max(0.25, Math.min(2.85, gOrbit.phi - dy * 0.008));
+          gUpdateCam();
+        } else if (gActiveTouches.size >= 2) {
+          gTouchMultiUsed = true;
+          const m = getGuideTouchPair();
+          if (gLastPinchDist > 1 && m.dist > 1) {
+            gOrbit.radius = Math.max(12, Math.min(170, gOrbit.radius * (gLastPinchDist / m.dist)));
+          }
+          const panScale = Math.max(0.025, gOrbit.radius * 0.0012);
+          gOrbit.target.x -= (m.midX - gLastPinchMidX) * panScale;
+          gOrbit.target.y += (m.midY - gLastPinchMidY) * panScale;
+          gLastPinchDist = m.dist;
+          gLastPinchMidX = m.midX;
+          gLastPinchMidY = m.midY;
+          gUpdateCam();
+        }
+        return;
+      }
+      if (!gDragging) return;
+      const dx = e.clientX - lx;
+      const dy = e.clientY - ly;
+      if (Math.abs(dx) + Math.abs(dy) > 3) gMoved = true;
+      lx = e.clientX;
+      ly = e.clientY;
+      if (gDragBtn === 1) {
+        gOrbit.target.x -= dx * 0.06;
+        gOrbit.target.y += dy * 0.06;
+        gUpdateCam();
+      } else if (gDragBtn === 2) {
+        gOrbit.theta -= dx * 0.008;
+        gOrbit.phi = Math.max(0.25, Math.min(2.85, gOrbit.phi - dy * 0.008));
+        gUpdateCam();
+      }
+    });
+    dom.addEventListener("pointercancel", e => {
+      if (e.pointerType === "touch") {
+        gActiveTouches.delete(e.pointerId);
+        if (gActiveTouches.size < 2) gLastPinchDist = 0;
+        if (gActiveTouches.size === 0) {
+          gTouchMoved = false;
+          gTouchMultiUsed = false;
+        }
+        return;
+      }
+      gDragging = false;
+      gDragBtn = -1;
+    });
+    dom.addEventListener("pointerup", e => {
+      if (e.pointerType === "touch") {
+        const wasTap = gActiveTouches.size === 1 && !gTouchMoved && !gTouchMultiUsed;
+        gActiveTouches.delete(e.pointerId);
+        if (gActiveTouches.size < 2) gLastPinchDist = 0;
+        if (gActiveTouches.size === 0) {
+          gTouchMoved = false;
+          gTouchMultiUsed = false;
+        }
+        if (wasTap) handleGuideSelectAt(e.clientX, e.clientY);
+        return;
+      }
+      const btn = e.button;
+      gDragging = false;
+      gDragBtn = -1;
+      if (gMoved || btn !== 0) return;
+      handleGuideSelectAt(e.clientX, e.clientY);
     });
     dom.addEventListener("wheel", e => {
       e.preventDefault();
@@ -2534,6 +2631,7 @@ GUIDE_TAB_JS = """
     get standoffsVisible() { return !!(gStandoffGroup && gStandoffGroup.visible); },
     get miniBoxVisible() { return !!(gSensorMiniBoxGroup && gSensorMiniBoxGroup.visible); },
     mouseControls: { select: "left", rotate: "right", pan: "middle", zoom: "wheel" },
+    touchControls: { tap: "select", oneFinger: "rotate", twoFinger: "pinch-zoom+pan" },
     goStep: window.pearlGuideGoStep,
     ensureComps: ensureGuideComps,
   };

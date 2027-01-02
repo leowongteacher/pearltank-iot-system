@@ -397,3 +397,14 @@
   - `python scripts/test_browser_e2e.py`：**7/7 ALL PASS**（0 Console / JS / 離線資源 / 貼圖警告；已實看 `_e2e_tab0_bom_top.png`、`_e2e_tab0_bom_scrolled.png`、`_e2e_tab1_2d.png`、`_e2e_tab2_3d_clean.png`、`_e2e_tab3_safety.png`、`_e2e_tab4_wokwi.png`）。
   - `node deploy-check.mjs`（`docs/`）：**PASS**（0 缺失／大小寫錯誤、0 絕對路徑、`assets/` 0.47 MB、`.nojekyll: true`）。
 - **下一步**：① 跟進香港 e絡盟 `A6`（`SC1154`）併單與本地 `B35` 校準液／`CR2032`；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。
+
+### [2027-01-02 15:48] 修復 Tab 2 與 Tab 5 平板手指觸控操作 — Antigravity — DONE
+- **問題根因**：Tab 2（[`scripts/render_3d_tab.py`](./scripts/render_3d_tab.py)）與 Tab 5（[`scripts/render_guide_tab.py`](./scripts/render_guide_tab.py)）原本僅實作桌面 CAD 滑鼠操作（右鍵旋轉／中鍵平移／滾輪縮放），且 Tab 2 缺少 `touch-action: none`，導致平板／iPad 手指觸控（`pointerType === "touch"`、`button === 0`）無法旋轉、縮放或平移。
+- **修正內容**：
+  - **CSS**：`.stage-3d`、`.stage-3d canvas`、`.callout-3d .c3d-head`、`.guide-stage-3d`、`.guide-stage-3d canvas` 補齊 `touch-action: none` 與 `user-select: none`（含 `-webkit-` 前綴）。
+  - **觸控手勢（保留桌面滑鼠行為不變）**：單指拖曳＝旋轉、單指輕點＝選取零件／端子錨點／電線、雙指捏合／移動＝縮放與平移，並補上 `pointercancel` 清理、`try/catch` 保護 `setPointerCapture`（避免 Safari / 多指切換拋出 `NotFoundError`）及防誤觸 guard；更新兩分頁 HUD 操作提示文案。
+- **驗證結果**：
+  - `python scripts/run_full_audit.py`：**7/7 ALL PASS**（HTML `541,246 B`）。
+  - `python scripts/test_browser_e2e.py`（真實 Chrome）：**7/7 ALL PASS**（0 Console / JS / 離線資源 / 貼圖警告）。
+  - 真實 Chrome 觸控手勢實測（`1024×768`）：Tab 2 與 Tab 5 均確認 `touch-action: none`、單指拖曳與雙指捏合均改變畫面像素，且 `EXCEPTIONS: []`、`CONSOLE_ERRORS: []`。
+- **下一步**：① 於實體平板／iPad 開啟 [GitHub Pages](https://leowongteacher.github.io/pearltank-iot-system/) 實機確認手感；② 待淘寶到貨後啟動 Phase 6 正式控制韌體與盒 A 開發。

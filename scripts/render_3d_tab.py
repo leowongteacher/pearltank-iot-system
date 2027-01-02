@@ -56,6 +56,9 @@ THREE_TAB_CSS = """
     min-height: 640px;
     background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #dbe4ef 100%);
     overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .stage-3d.active {
     display: block;
@@ -65,6 +68,9 @@ THREE_TAB_CSS = """
     width: 100% !important;
     height: 100% !important;
     outline: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .overlay-3d {
     position: absolute;
@@ -282,6 +288,7 @@ THREE_TAB_CSS = """
     border-bottom: 1px solid rgba(56, 189, 248, 0.25);
     cursor: grab;
     user-select: none;
+    touch-action: none;
   }
   .callout-3d .c3d-head:active { cursor: grabbing; }
   .callout-3d .c3d-head strong {
@@ -377,7 +384,7 @@ THREE_TAB_HTML = """
       </svg>
       <div class="callout-3d" id="callout3d"></div>
       <div class="pin-hover-tip" id="pinHoverTip"></div>
-      <div class="hud-3d-tip">操作：<strong>左鍵點擊零件／端子錨點</strong> · <strong>右鍵旋轉</strong> · <strong>滾輪中鍵平移</strong> · 滾輪縮放</div>
+      <div class="hud-3d-tip">操作：<strong>左鍵／點一下選取零件</strong> · <strong>右鍵／單指拖曳旋轉</strong> · <strong>中鍵平移</strong> · <strong>雙指捏合縮放與平移</strong> · 滾輪縮放</div>
       <div class="hud-3d-lab" id="hud3dLab">
         <span class="lab-title">🧪 防呆驗錯模擬</span>
         <button type="button" class="mode-btn" id="btnWiringTestMode">🔌 試接模式：關</button>
@@ -2661,84 +2668,38 @@ function init3DViewer() {
     }
   }
 
-  // CAD Mouse Controls: Right-drag = Rotate, Middle/Rolling-button drag = Pan, Left-click = Select, Wheel = Zoom
+  // CAD Mouse + Tablet Touch Controls:
+  //   Mouse: Right-drag = Rotate, Middle-drag = Pan, Left-click = Select, Wheel = Zoom
+  //   Touch: 1-finger drag = Rotate, 1-finger tap = Select, 2-finger pinch/drag = Zoom + Pan
   let dragging = false, moved = false, dragBtn = -1, lastX = 0, lastY = 0;
+  const activeTouches = new Map();
+  let touchMoved = false, touchMultiUsed = false, lastPinchDist = 0, lastPinchMidX = 0, lastPinchMidY = 0;
   const dom = renderer.domElement;
 
-  dom.addEventListener("contextmenu", e => e.preventDefault());
-  dom.addEventListener("auxclick", e => { if (e.button === 1) e.preventDefault(); });
-  dom.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
-  dom.addEventListener("pointerdown", e => {
-    if (e.button === 1) e.preventDefault();
-    dragging = true;
-    moved = false;
-    dragBtn = e.button;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    dom.setPointerCapture?.(e.pointerId);
-  });
-  dom.addEventListener("pointermove", e => {
-    if (dragging) {
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (dragBtn === 1) {
-        orbit.target.x -= dx * 0.055;
-        orbit.target.y += dy * 0.055;
-        updateCam();
-      } else if (dragBtn === 2) {
-        orbit.theta -= dx * 0.008;
-        orbit.phi = Math.max(0.25, Math.min(2.85, orbit.phi - dy * 0.008));
-        updateCam();
-      }
-      return;
+  function getTouchPairMetrics() {
+    const pts = Array.from(activeTouches.values());
+    const dx = pts[1].x - pts[0].x;
+    const dy = pts[1].y - pts[0].y;
+    return {
+      dist: Math.hypot(dx, dy),
+      midX: (pts[0].x + pts[1].x) * 0.5,
+      midY: (pts[0].y + pts[1].y) * 0.5,
+    };
+  }
+
+  function clearHoverPinTip() {
+    if (hoveredPin) {
+      hoveredPin = null;
+      syncSelection();
     }
-    // Live hover highlight on 3D Pin Anchors
-    const rect = dom.getBoundingClientRect();
-    const mouse = new THREE.Vector2(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      -((e.clientY - rect.top) / rect.height) * 2 + 1
-    );
-    const ray = new THREE.Raycaster();
-    ray.setFromCamera(mouse, camera);
-    const pinHits = ray.intersectObjects(pinAnchorMeshes, false);
-    if (pinHits.length > 0) {
-      const info = pinHits[0].object.userData;
-      const p = DATA.components[info.cid]?.pins?.[info.pid];
-      if (hoveredPin !== info.pinRef) {
-        hoveredPin = info.pinRef;
-        syncSelection();
-      }
-      dom.style.cursor = wiringTestMode ? "crosshair" : "pointer";
-      pinHoverTip.textContent = `🔩 ${info.pinRef} · ${p?.voltage ?? 0}V (max ${p?.max_voltage ?? 0}V) · ${p?.gnd_domain || ""}`;
-      pinHoverTip.style.left = `${Math.min(rect.width - 240, e.clientX - rect.left + 14)}px`;
-      pinHoverTip.style.top = `${Math.max(12, e.clientY - rect.top - 26)}px`;
-      pinHoverTip.style.display = "block";
-    } else {
-      if (hoveredPin) {
-        hoveredPin = null;
-        syncSelection();
-      }
-      dom.style.cursor = wiringTestMode ? "crosshair" : "default";
-      pinHoverTip.style.display = "none";
-    }
-  });
-  dom.addEventListener("pointerleave", () => {
-    hoveredPin = null;
     pinHoverTip.style.display = "none";
-    syncSelection();
-  });
-  dom.addEventListener("pointerup", e => {
-    const btn = e.button;
-    dragging = false;
-    dragBtn = -1;
-    if (moved || btn !== 0) return;
+  }
+
+  function handleSelectAt(clientX, clientY) {
     const rect = dom.getBoundingClientRect();
     const mouse = new THREE.Vector2(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      -((e.clientY - rect.top) / rect.height) * 2 + 1
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
     );
     const ray = new THREE.Raycaster();
     ray.setFromCamera(mouse, camera);
@@ -2796,6 +2757,146 @@ function init3DViewer() {
       applyFilters();
       renderChecklist();
     }
+  }
+
+  dom.addEventListener("contextmenu", e => e.preventDefault());
+  dom.addEventListener("auxclick", e => { if (e.button === 1) e.preventDefault(); });
+  dom.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
+  dom.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") {
+      e.preventDefault();
+      clearHoverPinTip();
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { dom.setPointerCapture?.(e.pointerId); } catch (_) {}
+      if (activeTouches.size === 1) {
+        touchMoved = false;
+        touchMultiUsed = false;
+      } else if (activeTouches.size >= 2) {
+        touchMultiUsed = true;
+        const m = getTouchPairMetrics();
+        lastPinchDist = m.dist;
+        lastPinchMidX = m.midX;
+        lastPinchMidY = m.midY;
+      }
+      return;
+    }
+    if (e.button === 1) e.preventDefault();
+    dragging = true;
+    moved = false;
+    dragBtn = e.button;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    try { dom.setPointerCapture?.(e.pointerId); } catch (_) {}
+  });
+  dom.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (!activeTouches.has(e.pointerId)) return;
+      e.preventDefault();
+      const prev = activeTouches.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 1 && !touchMultiUsed) {
+        if (Math.abs(dx) + Math.abs(dy) > 4) touchMoved = true;
+        orbit.theta -= dx * 0.008;
+        orbit.phi = Math.max(0.25, Math.min(2.85, orbit.phi - dy * 0.008));
+        updateCam();
+      } else if (activeTouches.size >= 2) {
+        touchMultiUsed = true;
+        const m = getTouchPairMetrics();
+        if (lastPinchDist > 1 && m.dist > 1) {
+          orbit.radius = Math.max(12, Math.min(170, orbit.radius * (lastPinchDist / m.dist)));
+        }
+        const panScale = Math.max(0.025, orbit.radius * 0.0012);
+        orbit.target.x -= (m.midX - lastPinchMidX) * panScale;
+        orbit.target.y += (m.midY - lastPinchMidY) * panScale;
+        lastPinchDist = m.dist;
+        lastPinchMidX = m.midX;
+        lastPinchMidY = m.midY;
+        updateCam();
+      }
+      return;
+    }
+    if (dragging) {
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dragBtn === 1) {
+        orbit.target.x -= dx * 0.055;
+        orbit.target.y += dy * 0.055;
+        updateCam();
+      } else if (dragBtn === 2) {
+        orbit.theta -= dx * 0.008;
+        orbit.phi = Math.max(0.25, Math.min(2.85, orbit.phi - dy * 0.008));
+        updateCam();
+      }
+      return;
+    }
+    // Live hover highlight on 3D Pin Anchors
+    const rect = dom.getBoundingClientRect();
+    const mouse = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(mouse, camera);
+    const pinHits = ray.intersectObjects(pinAnchorMeshes, false);
+    if (pinHits.length > 0) {
+      const info = pinHits[0].object.userData;
+      const p = DATA.components[info.cid]?.pins?.[info.pid];
+      if (hoveredPin !== info.pinRef) {
+        hoveredPin = info.pinRef;
+        syncSelection();
+      }
+      dom.style.cursor = wiringTestMode ? "crosshair" : "pointer";
+      pinHoverTip.textContent = `🔩 ${info.pinRef} · ${p?.voltage ?? 0}V (max ${p?.max_voltage ?? 0}V) · ${p?.gnd_domain || ""}`;
+      pinHoverTip.style.left = `${Math.min(rect.width - 240, e.clientX - rect.left + 14)}px`;
+      pinHoverTip.style.top = `${Math.max(12, e.clientY - rect.top - 26)}px`;
+      pinHoverTip.style.display = "block";
+    } else {
+      if (hoveredPin) {
+        hoveredPin = null;
+        syncSelection();
+      }
+      dom.style.cursor = wiringTestMode ? "crosshair" : "default";
+      pinHoverTip.style.display = "none";
+    }
+  });
+  dom.addEventListener("pointerleave", () => {
+    clearHoverPinTip();
+  });
+  dom.addEventListener("pointercancel", e => {
+    if (e.pointerType === "touch") {
+      activeTouches.delete(e.pointerId);
+      if (activeTouches.size < 2) lastPinchDist = 0;
+      if (activeTouches.size === 0) {
+        touchMoved = false;
+        touchMultiUsed = false;
+      }
+      return;
+    }
+    dragging = false;
+    dragBtn = -1;
+  });
+  dom.addEventListener("pointerup", e => {
+    if (e.pointerType === "touch") {
+      const wasTap = activeTouches.size === 1 && !touchMoved && !touchMultiUsed;
+      activeTouches.delete(e.pointerId);
+      if (activeTouches.size < 2) lastPinchDist = 0;
+      if (activeTouches.size === 0) {
+        touchMoved = false;
+        touchMultiUsed = false;
+      }
+      if (wasTap) handleSelectAt(e.clientX, e.clientY);
+      return;
+    }
+    const btn = e.button;
+    dragging = false;
+    dragBtn = -1;
+    if (moved || btn !== 0) return;
+    handleSelectAt(e.clientX, e.clientY);
   });
   dom.addEventListener("wheel", e => {
     e.preventDefault();
@@ -2897,6 +2998,7 @@ function init3DViewer() {
     wiringTestMode: false,
     activeFaultType: "none",
     mouseControls: { select: "left", rotate: "right", pan: "middle", zoom: "wheel" },
+    touchControls: { tap: "select", oneFinger: "rotate", twoFinger: "pinch-zoom+pan" },
     selectComp(cid) {
       selectedPin = null; selectedWire = null; selectedComp = cid;
       showCompInspector(cid); applyFilters(); renderChecklist();
